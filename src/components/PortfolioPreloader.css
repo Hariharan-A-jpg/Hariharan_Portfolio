@@ -1,0 +1,23 @@
+/* Premium Preloader Styles */
+.preloader-overlay {
+  will-change: transform;
+}
+
+.preloader-glow {
+  background: radial-gradient(circle at 50% 50%, rgba(85, 64, 255, 0.22) 0%, rgba(34, 184, 255, 0.12) 40%, transparent 70%);
+}
+
+.preloader-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  background-size: 200% 100%;
+  animation: preloader-shimmer-anim 2s infinite linear;
+}
+
+@keyframes preloader-shimmer-anim {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
