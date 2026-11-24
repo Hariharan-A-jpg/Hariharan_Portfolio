@@ -4,7 +4,6 @@ import { useTheme } from './context/themeContext';
 import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
 import BackgroundParticles3D from './components/three/BackgroundParticles3D';
-import SpiderSwingManager from './components/spider/SpiderSwingManager';
 import Hero from './components/Hero';
 import About from './components/About';
 import Experience from './components/Experience';
@@ -15,6 +14,7 @@ import EducationCerts from './components/EducationCerts';
 import Contact from './components/Contact';
 import ResumeModal from './components/ResumeModal';
 import BackToTop from './components/BackToTop';
+import SpiderAssistant from './components/chatbot/SpiderAssistant';
 import Footer from './components/Footer';
 
 function PortfolioContent() {
@@ -61,7 +61,9 @@ function PortfolioContent() {
 
       {/* Floating Controls */}
       <BackToTop />
-      <SpiderSwingManager />
+
+      {/* 3D Spider-Man-Inspired AI Assistant */}
+      <SpiderAssistant />
 
       {/* Modals */}
       <ProjectModal

@@ -97,13 +97,51 @@ export const experiences = [
 
 export const projects = [
   {
+    id: "bias-mitra",
+    title: "BiasMitra",
+    category: "AI & Machine Learning",
+    badge: "AI Dataset Auditing & Ethics",
+    tagline: "Pre-deployment AI training dataset auditing platform to eliminate demographic bias",
+    description: "Intelligent pre-deployment AI dataset auditing platform to inspect historical datasets before model training. It identifies potential demographic disparity in scholarship and public welfare datasets using a two-stage auditing framework to improve trustworthiness in AI decision systems.",
+    techStack: ["Python", "Flask", "Pandas", "Scikit-Learn", "Fairness Metrics", "Data Visualization", "REST APIs"],
+    features: [
+      "Two-Stage AI Dataset Auditing Framework (Distribution Analysis + Disparity Scoring)",
+      "Demographic Disparity & Bias Detection across sensitive attributes (Gender, Caste/Community, Income)",
+      "Automated Fairness Report Generation with actionable dataset re-weighting suggestions",
+      "Interactive Visualization Dashboard showing class balance and bias metrics before training",
+    ],
+    problem: "When biased historical data is fed directly into machine learning models, automated systems perpetuate systemic demographic disparities. Most auditing tools only test trained models after deployment, when harm has already occurred.",
+    solution: "A proactive pre-training auditing platform with statistical fairness metrics (Disparate Impact, Equal Opportunity, Demographic Parity) that audits historical training datasets and recommends sample balancing before model training commences.",
+    outcomes: [
+      { metric: "Pre-Train", label: "Dataset Auditing", detail: "Identifies systemic bias before model weights are trained" },
+      { metric: "2-Stage", label: "Auditing Framework", detail: "Distribution parity inspection + disparity score computation" },
+      { metric: "3+", label: "Fairness Metrics", detail: "Evaluates Disparate Impact, Demographic Parity, & Equal Opportunity" },
+      { metric: "100%", label: "Remediation Guidance", detail: "Actionable re-weighting and sampling mitigation recommendations" }
+    ],
+    architecture: {
+      type: "Two-Stage AI Dataset Auditing Framework",
+      steps: [
+        { title: "Dataset Ingestion", detail: "Historical training data ingested and parsed into feature matrices" },
+        { title: "Attribute Isolation", detail: "Sensitive demographic attributes (gender, community, income) extracted" },
+        { title: "Stage 1: Distribution Analysis", detail: "Statistical parity and class balance evaluated across subgroups" },
+        { title: "Stage 2: Disparity Scoring", detail: "Disparate Impact and Equal Opportunity ratios computed" },
+        { title: "Remediation Report", detail: "Generates actionable data re-weighting and balance recommendations" },
+      ]
+    },
+    challenges: "Handling sparse representations of marginalized demographic groups without introducing synthetic overfitting into the underlying training distribution.",
+    githubUrl: null,
+    liveUrl: null,
+    statusText: "Research Architecture & Auditing Framework",
+    previewType: "dashboard-analytics",
+  },
+  {
     id: "seamless-attendance",
     title: "Seamless Attendance using AI",
     category: "AI & Machine Learning",
     badge: "Computer Vision & IoT",
     tagline: "Automated real-time face-recognition attendance on Raspberry Pi",
     description: "Automated face-recognition-based attendance system using Raspberry Pi that identifies student faces in real time, eliminates proxy attendance, and stores attendance data for administrative reporting.",
-    techStack: ["Raspberry Pi", "OpenCV", "Python", "Computer Vision", "Deep Learning", "Edge Computing", "Database"],
+    techStack: ["OpenCV", "Python", "Computer Vision", "Deep Learning", "Edge Computing", "Database"],
     features: [
       "Real-time student face detection and identity verification at classroom entry",
       "Elimination of manual paper roll calls and proxy attendance abuse",

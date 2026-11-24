@@ -31,15 +31,15 @@ export default function HeroVisual({ onSelectCapability }) {
     // Orbital configuration around Hariharan's portrait
     const orbits = isDark
       ? [
-          { radiusX: 160, radiusY: 70, speed: 0.007, angle: 0, color: 'rgba(99, 102, 241, 0.45)', nodeColor: '#818cf8', tilt: -0.2 },
-          { radiusX: 230, radiusY: 95, speed: -0.005, angle: Math.PI / 3, color: 'rgba(56, 189, 248, 0.4)', nodeColor: '#38bdf8', tilt: 0.3 },
-          { radiusX: 295, radiusY: 125, speed: 0.0035, angle: (Math.PI * 4) / 3, color: 'rgba(168, 85, 247, 0.35)', nodeColor: '#c084fc', tilt: -0.1 },
-        ]
+        { radiusX: 160, radiusY: 70, speed: 0.007, angle: 0, color: 'rgba(99, 102, 241, 0.45)', nodeColor: '#818cf8', tilt: -0.2 },
+        { radiusX: 230, radiusY: 95, speed: -0.005, angle: Math.PI / 3, color: 'rgba(56, 189, 248, 0.4)', nodeColor: '#38bdf8', tilt: 0.3 },
+        { radiusX: 295, radiusY: 125, speed: 0.0035, angle: (Math.PI * 4) / 3, color: 'rgba(168, 85, 247, 0.35)', nodeColor: '#c084fc', tilt: -0.1 },
+      ]
       : [
-          { radiusX: 160, radiusY: 70, speed: 0.007, angle: 0, color: 'rgba(79, 70, 229, 0.35)', nodeColor: '#4f46e5', tilt: -0.2 },
-          { radiusX: 230, radiusY: 95, speed: -0.005, angle: Math.PI / 3, color: 'rgba(2, 132, 199, 0.3)', nodeColor: '#0284c7', tilt: 0.3 },
-          { radiusX: 295, radiusY: 125, speed: 0.0035, angle: (Math.PI * 4) / 3, color: 'rgba(147, 51, 234, 0.25)', nodeColor: '#9333ea', tilt: -0.1 },
-        ];
+        { radiusX: 160, radiusY: 70, speed: 0.007, angle: 0, color: 'rgba(79, 70, 229, 0.35)', nodeColor: '#4f46e5', tilt: -0.2 },
+        { radiusX: 230, radiusY: 95, speed: -0.005, angle: Math.PI / 3, color: 'rgba(2, 132, 199, 0.3)', nodeColor: '#0284c7', tilt: 0.3 },
+        { radiusX: 295, radiusY: 125, speed: 0.0035, angle: (Math.PI * 4) / 3, color: 'rgba(147, 51, 234, 0.25)', nodeColor: '#9333ea', tilt: -0.1 },
+      ];
 
     const particles = Array.from({ length: 40 }, () => ({
       x: Math.random() * width,
@@ -185,12 +185,11 @@ export default function HeroVisual({ onSelectCapability }) {
           transition: 'transform 0.15s ease-out',
         }}
       >
-        <div className={`relative group p-2 sm:p-2.5 rounded-3xl border transition-all duration-300 ${
-          isDark
-            ? 'bg-gradient-to-b from-[#131a30]/90 to-[#0a0d18]/95 border-indigo-500/40 shadow-[0_0_50px_rgba(99,102,241,0.35)]'
-            : 'bg-white border-indigo-200 shadow-[0_15px_40px_-5px_rgba(79,70,229,0.22)]'
-        } ${isPhotoHovered ? 'scale-105 shadow-[0_0_60px_rgba(99,102,241,0.5)]' : ''}`}>
-          
+        <div className={`relative group p-2 sm:p-2.5 rounded-3xl border transition-all duration-300 ${isDark
+          ? 'bg-gradient-to-b from-[#131a30]/90 to-[#0a0d18]/95 border-indigo-500/40 shadow-[0_0_50px_rgba(99,102,241,0.35)]'
+          : 'bg-white border-indigo-200 shadow-[0_15px_40px_-5px_rgba(79,70,229,0.22)]'
+          } ${isPhotoHovered ? 'scale-105 shadow-[0_0_60px_rgba(99,102,241,0.5)]' : ''}`}>
+
           {/* Animated gradient ring aura */}
           <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-indigo-500 via-cyan-400 to-purple-600 opacity-60 blur-md group-hover:opacity-90 transition-opacity -z-10 animate-pulse-slow" />
 
@@ -209,17 +208,16 @@ export default function HeroVisual({ onSelectCapability }) {
                 <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
               </span>
               <span className="text-[11px] font-mono text-cyan-300">
-                CSE (AI &amp; ML) Undergraduate
+                CSE (AI &amp; ML)
               </span>
             </div>
           </div>
 
           {/* Live Status Pill below photo */}
-          <div className={`mt-2 px-3 py-1 rounded-full border flex items-center justify-center gap-2 text-[10px] font-mono ${
-            isDark
-              ? 'bg-[#0a0e1c] border-white/[0.08] text-slate-300'
-              : 'bg-slate-50 border-slate-200 text-slate-700'
-          }`}>
+          <div className={`mt-2 px-3 py-1 rounded-full border flex items-center justify-center gap-2 text-[10px] font-mono ${isDark
+            ? 'bg-[#0a0e1c] border-white/[0.08] text-slate-300'
+            : 'bg-slate-50 border-slate-200 text-slate-700'
+            }`}>
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -234,43 +232,38 @@ export default function HeroVisual({ onSelectCapability }) {
         onMouseEnter={() => setHoveredCard(0)}
         onMouseLeave={() => setHoveredCard(null)}
         onClick={() => onSelectCapability && onSelectCapability('Full-Stack')}
-        className={`absolute top-2 sm:top-6 left-1 sm:left-2 z-20 max-w-[200px] sm:max-w-[220px] p-3 rounded-xl backdrop-blur-md border transition-all duration-300 cursor-pointer shadow-lg ${
-          isDark
-            ? hoveredCard === 0
-              ? 'bg-[#0e1322]/90 border-indigo-400/80 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(99,102,241,0.35)]'
-              : 'bg-[#0e1322]/85 border-white/[0.08] hover:border-indigo-500/40'
-            : hoveredCard === 0
-              ? 'bg-white border-indigo-400 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(79,70,229,0.2)]'
-              : 'bg-white/95 border-slate-200 hover:border-indigo-300'
-        }`}
+        className={`absolute top-2 sm:top-6 left-1 sm:left-2 z-20 max-w-[200px] sm:max-w-[220px] p-3 rounded-xl backdrop-blur-md border transition-all duration-300 cursor-pointer shadow-lg ${isDark
+          ? hoveredCard === 0
+            ? 'bg-[#0e1322]/90 border-indigo-400/80 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(99,102,241,0.35)]'
+            : 'bg-[#0e1322]/85 border-white/[0.08] hover:border-indigo-500/40'
+          : hoveredCard === 0
+            ? 'bg-white border-indigo-400 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(79,70,229,0.2)]'
+            : 'bg-white/95 border-slate-200 hover:border-indigo-300'
+          }`}
       >
         <div className="flex items-center justify-between gap-2 mb-1">
           <div className="flex items-center gap-1.5">
-            <div className={`p-1.5 rounded-lg border ${
-              isDark
-                ? 'bg-indigo-500/15 text-indigo-400 border-indigo-500/20'
-                : 'bg-indigo-50 text-indigo-600 border-indigo-200'
-            }`}>
+            <div className={`p-1.5 rounded-lg border ${isDark
+              ? 'bg-indigo-500/15 text-indigo-400 border-indigo-500/20'
+              : 'bg-indigo-50 text-indigo-600 border-indigo-200'
+              }`}>
               <Layers className="w-3.5 h-3.5" />
             </div>
-            <span className={`text-xs font-display font-bold ${
-              isDark ? 'text-white' : 'text-slate-900'
-            }`}>
+            <span className={`text-xs font-display font-bold ${isDark ? 'text-white' : 'text-slate-900'
+              }`}>
               Full-Stack
             </span>
           </div>
-          <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
-            isDark
-              ? 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20'
-              : 'bg-indigo-50 text-indigo-700 border-indigo-200'
-          }`}>
-            MERN
+          <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${isDark
+            ? 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20'
+            : 'bg-indigo-50 text-indigo-700 border-indigo-200'
+            }`}>
+
           </span>
         </div>
-        <p className={`text-[11px] leading-relaxed ${
-          isDark ? 'text-slate-400' : 'text-slate-600'
-        }`}>
-          Full-cycle web apps, REST APIs, and AWS cloud deployment.
+        <p className={`text-[11px] leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'
+          }`}>
+
         </p>
       </div>
 
@@ -279,43 +272,38 @@ export default function HeroVisual({ onSelectCapability }) {
         onMouseEnter={() => setHoveredCard(1)}
         onMouseLeave={() => setHoveredCard(null)}
         onClick={() => onSelectCapability && onSelectCapability('AI/ML')}
-        className={`absolute top-8 sm:top-12 right-1 sm:right-2 z-20 max-w-[200px] sm:max-w-[220px] p-3 rounded-xl backdrop-blur-md border transition-all duration-300 cursor-pointer shadow-lg ${
-          isDark
-            ? hoveredCard === 1
-              ? 'bg-[#0e1322]/90 border-cyan-400/80 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(56,189,248,0.35)]'
-              : 'bg-[#0e1322]/85 border-white/[0.08] hover:border-cyan-500/40'
-            : hoveredCard === 1
-              ? 'bg-white border-cyan-500 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(2,132,199,0.2)]'
-              : 'bg-white/95 border-slate-200 hover:border-cyan-300'
-        }`}
+        className={`absolute top-8 sm:top-12 right-1 sm:right-2 z-20 max-w-[200px] sm:max-w-[220px] p-3 rounded-xl backdrop-blur-md border transition-all duration-300 cursor-pointer shadow-lg ${isDark
+          ? hoveredCard === 1
+            ? 'bg-[#0e1322]/90 border-cyan-400/80 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(56,189,248,0.35)]'
+            : 'bg-[#0e1322]/85 border-white/[0.08] hover:border-cyan-500/40'
+          : hoveredCard === 1
+            ? 'bg-white border-cyan-500 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(2,132,199,0.2)]'
+            : 'bg-white/95 border-slate-200 hover:border-cyan-300'
+          }`}
       >
         <div className="flex items-center justify-between gap-2 mb-1">
           <div className="flex items-center gap-1.5">
-            <div className={`p-1.5 rounded-lg border ${
-              isDark
-                ? 'bg-cyan-500/15 text-cyan-400 border-cyan-500/20'
-                : 'bg-cyan-50 text-cyan-600 border-cyan-200'
-            }`}>
+            <div className={`p-1.5 rounded-lg border ${isDark
+              ? 'bg-cyan-500/15 text-cyan-400 border-cyan-500/20'
+              : 'bg-cyan-50 text-cyan-600 border-cyan-200'
+              }`}>
               <Cpu className="w-3.5 h-3.5" />
             </div>
-            <span className={`text-xs font-display font-bold ${
-              isDark ? 'text-white' : 'text-slate-900'
-            }`}>
+            <span className={`text-xs font-display font-bold ${isDark ? 'text-white' : 'text-slate-900'
+              }`}>
               AI / ML
             </span>
           </div>
-          <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
-            isDark
-              ? 'bg-cyan-500/10 text-cyan-300 border-cyan-500/20'
-              : 'bg-cyan-50 text-cyan-700 border-cyan-200'
-          }`}>
+          <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${isDark
+            ? 'bg-cyan-500/10 text-cyan-300 border-cyan-500/20'
+            : 'bg-cyan-50 text-cyan-700 border-cyan-200'
+            }`}>
             Vision
           </span>
         </div>
-        <p className={`text-[11px] leading-relaxed ${
-          isDark ? 'text-slate-400' : 'text-slate-600'
-        }`}>
-          Real-time face recognition on Raspberry Pi and predictive ML modeling.
+        <p className={`text-[11px] leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'
+          }`}>
+
         </p>
       </div>
 
@@ -324,43 +312,38 @@ export default function HeroVisual({ onSelectCapability }) {
         onMouseEnter={() => setHoveredCard(2)}
         onMouseLeave={() => setHoveredCard(null)}
         onClick={() => onSelectCapability && onSelectCapability('Agentic')}
-        className={`absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 z-20 w-[92%] sm:w-auto sm:min-w-[270px] p-3 rounded-xl backdrop-blur-md border transition-all duration-300 cursor-pointer shadow-lg ${
-          isDark
-            ? hoveredCard === 2
-              ? 'bg-[#0e1322]/90 border-purple-400/80 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(168,85,247,0.35)]'
-              : 'bg-[#0e1322]/85 border-white/[0.08] hover:border-purple-500/40'
-            : hoveredCard === 2
-              ? 'bg-white border-purple-500 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(147,51,234,0.2)]'
-              : 'bg-white/95 border-slate-200 hover:border-purple-300'
-        }`}
+        className={`absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 z-20 w-[92%] sm:w-auto sm:min-w-[270px] p-3 rounded-xl backdrop-blur-md border transition-all duration-300 cursor-pointer shadow-lg ${isDark
+          ? hoveredCard === 2
+            ? 'bg-[#0e1322]/90 border-purple-400/80 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(168,85,247,0.35)]'
+            : 'bg-[#0e1322]/85 border-white/[0.08] hover:border-purple-500/40'
+          : hoveredCard === 2
+            ? 'bg-white border-purple-500 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(147,51,234,0.2)]'
+            : 'bg-white/95 border-slate-200 hover:border-purple-300'
+          }`}
       >
         <div className="flex items-center justify-between gap-3 mb-1">
           <div className="flex items-center gap-1.5">
-            <div className={`p-1.5 rounded-lg border ${
-              isDark
-                ? 'bg-purple-500/15 text-purple-400 border-purple-500/20'
-                : 'bg-purple-50 text-purple-600 border-purple-200'
-            }`}>
+            <div className={`p-1.5 rounded-lg border ${isDark
+              ? 'bg-purple-500/15 text-purple-400 border-purple-500/20'
+              : 'bg-purple-50 text-purple-600 border-purple-200'
+              }`}>
               <Bot className="w-3.5 h-3.5" />
             </div>
-            <span className={`text-xs font-display font-bold ${
-              isDark ? 'text-white' : 'text-slate-900'
-            }`}>
+            <span className={`text-xs font-display font-bold ${isDark ? 'text-white' : 'text-slate-900'
+              }`}>
               Agentic AI
             </span>
           </div>
-          <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
-            isDark
-              ? 'bg-purple-500/10 text-purple-300 border-purple-500/20'
-              : 'bg-purple-50 text-purple-700 border-purple-200'
-          }`}>
+          <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${isDark
+            ? 'bg-purple-500/10 text-purple-300 border-purple-500/20'
+            : 'bg-purple-50 text-purple-700 border-purple-200'
+            }`}>
             Multi-Agent
           </span>
         </div>
-        <p className={`text-[11px] leading-relaxed ${
-          isDark ? 'text-slate-400' : 'text-slate-600'
-        }`}>
-          Autonomous multi-agent workflows for venture strategy &amp; decision-making.
+        <p className={`text-[11px] leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'
+          }`}>
+
         </p>
       </div>
     </div>

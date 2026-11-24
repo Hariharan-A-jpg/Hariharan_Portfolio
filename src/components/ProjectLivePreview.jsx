@@ -11,9 +11,8 @@ export default function ProjectLivePreview({ project }) {
   // 1. Vision HUD Preview for "Seamless Attendance using AI"
   if (project.previewType === 'vision-hud') {
     return (
-      <div className={`relative w-full h-[320px] sm:h-[400px] rounded-2xl overflow-hidden border font-mono select-none flex flex-col justify-between p-4 sm:p-6 transition-all ${
-        isDark ? 'bg-[#060a14] border-cyan-500/30 text-cyan-300' : 'bg-slate-900 border-indigo-400 text-cyan-300'
-      }`}>
+      <div className={`relative w-full h-[320px] sm:h-[400px] rounded-2xl overflow-hidden border font-mono select-none flex flex-col justify-between p-4 sm:p-6 transition-all ${isDark ? 'bg-[#060a14] border-cyan-500/30 text-cyan-300' : 'bg-slate-900 border-indigo-400 text-cyan-300'
+        }`}>
         {/* Background Grid & Scanline */}
         <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/5 via-transparent to-cyan-500/10 pointer-events-none" />
@@ -24,7 +23,7 @@ export default function ProjectLivePreview({ project }) {
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
             <span className="font-bold text-white tracking-wider flex items-center gap-1">
               <Camera className="w-3.5 h-3.5 text-cyan-400" />
-              <span>RASPBERRY_PI_CAM_01</span>
+              <span>CAM_01</span>
             </span>
             <span className="text-[10px] text-cyan-400/80 bg-cyan-950/60 px-2 py-0.5 rounded border border-cyan-500/30">
               FPS: 28.4
@@ -79,9 +78,8 @@ export default function ProjectLivePreview({ project }) {
   // 2. Mobile Preview for "Ungal Thittam"
   if (project.previewType === 'mobile-mockup') {
     return (
-      <div className={`relative w-full h-[320px] sm:h-[400px] rounded-2xl overflow-hidden border flex items-center justify-center p-4 transition-all ${
-        isDark ? 'bg-[#080d1a] border-indigo-500/30' : 'bg-slate-100 border-indigo-200'
-      }`}>
+      <div className={`relative w-full h-[320px] sm:h-[400px] rounded-2xl overflow-hidden border flex items-center justify-center p-4 transition-all ${isDark ? 'bg-[#080d1a] border-indigo-500/30' : 'bg-slate-100 border-indigo-200'
+        }`}>
         <div className="w-full max-w-sm h-full rounded-2xl border-2 border-slate-700 bg-white dark:bg-[#0c1222] shadow-2xl overflow-hidden flex flex-col justify-between font-sans text-left">
           {/* Mobile Header */}
           <div className="bg-gradient-to-r from-indigo-600 to-blue-600 text-white px-4 py-3 flex items-center justify-between">
@@ -156,9 +154,8 @@ export default function ProjectLivePreview({ project }) {
   // 3. Analytics Dashboard Preview for "Trackify"
   if (project.previewType === 'dashboard-analytics') {
     return (
-      <div className={`relative w-full h-[320px] sm:h-[400px] rounded-2xl overflow-hidden border p-4 sm:p-6 flex flex-col justify-between font-sans transition-all ${
-        isDark ? 'bg-[#080d1a] border-blue-500/30 text-slate-200' : 'bg-slate-900 border-indigo-300 text-slate-200'
-      }`}>
+      <div className={`relative w-full h-[320px] sm:h-[400px] rounded-2xl overflow-hidden border p-4 sm:p-6 flex flex-col justify-between font-sans transition-all ${isDark ? 'bg-[#080d1a] border-blue-500/30 text-slate-200' : 'bg-slate-900 border-indigo-300 text-slate-200'
+        }`}>
         {/* Dashboard Top Header */}
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 text-xs">
           <div className="flex items-center gap-2">
@@ -216,9 +213,8 @@ export default function ProjectLivePreview({ project }) {
 
   // 4. Autonomous Multi-Agent Workspace Preview for "AI-powered Startup OS"
   return (
-    <div className={`relative w-full h-[320px] sm:h-[400px] rounded-2xl overflow-hidden border p-4 sm:p-6 flex flex-col justify-between font-mono transition-all ${
-      isDark ? 'bg-[#090b16] border-purple-500/30 text-purple-200' : 'bg-slate-900 border-purple-400 text-purple-200'
-    }`}>
+    <div className={`relative w-full h-[320px] sm:h-[400px] rounded-2xl overflow-hidden border p-4 sm:p-6 flex flex-col justify-between font-mono transition-all ${isDark ? 'bg-[#090b16] border-purple-500/30 text-purple-200' : 'bg-slate-900 border-purple-400 text-purple-200'
+      }`}>
       {/* Top Agent Pipeline Status */}
       <div className="flex items-center justify-between border-b border-purple-500/20 pb-3 text-xs">
         <div className="flex items-center gap-2">
@@ -241,9 +237,8 @@ export default function ProjectLivePreview({ project }) {
           <div
             key={agent.id}
             onClick={() => setActiveAgent(agent.id)}
-            className={`p-3 rounded-xl border bg-black/40 cursor-pointer transition-all ${
-              activeAgent === agent.id ? `${agent.color} scale-105 shadow-lg` : 'border-white/[0.08] text-slate-400'
-            }`}
+            className={`p-3 rounded-xl border bg-black/40 cursor-pointer transition-all ${activeAgent === agent.id ? `${agent.color} scale-105 shadow-lg` : 'border-white/[0.08] text-slate-400'
+              }`}
           >
             <span className="text-[10px] text-slate-500 block mb-1">NODE // 0{agent.id}</span>
             <h5 className="font-display font-bold text-xs text-white mb-1">{agent.name}</h5>

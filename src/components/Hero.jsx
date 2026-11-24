@@ -35,18 +35,16 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
       className="relative min-h-screen pt-28 pb-16 lg:pt-36 lg:pb-24 flex flex-col justify-center overflow-hidden bg-grid-pattern"
     >
       {/* Ambient background light orbs */}
-      <div className={`absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] blur-[120px] pointer-events-none -z-10 ${
-        isDark
-          ? 'bg-gradient-to-tr from-indigo-600/20 via-blue-600/15 to-transparent'
-          : 'bg-gradient-to-tr from-indigo-200/40 via-blue-100/30 to-transparent'
-      }`} />
-      <div className={`absolute top-1/3 right-10 w-[350px] h-[350px] blur-[100px] pointer-events-none -z-10 ${
-        isDark ? 'bg-cyan-500/10' : 'bg-sky-200/40'
-      }`} />
+      <div className={`absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] blur-[120px] pointer-events-none -z-10 ${isDark
+        ? 'bg-gradient-to-tr from-indigo-600/20 via-blue-600/15 to-transparent'
+        : 'bg-gradient-to-tr from-indigo-200/40 via-blue-100/30 to-transparent'
+        }`} />
+      <div className={`absolute top-1/3 right-10 w-[350px] h-[350px] blur-[100px] pointer-events-none -z-10 ${isDark ? 'bg-cyan-500/10' : 'bg-sky-200/40'
+        }`} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
+
           {/* Left Column: Hero Content */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -54,17 +52,16 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7 text-left space-y-6"
           >
-            
+
             {/* Status & Location Pill */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.1, duration: 0.5 }}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md shadow-sm ${
-                isDark
-                  ? 'bg-white/[0.04] border-white/[0.08]'
-                  : 'bg-white/90 border-slate-200 text-slate-700'
-              }`}
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md shadow-sm ${isDark
+                ? 'bg-white/[0.04] border-white/[0.08]'
+                : 'bg-white/90 border-slate-200 text-slate-700'
+                }`}
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -82,10 +79,9 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
 
             {/* Interactive & Attractive Name Treatment for HARIHARAN */}
             <div className="space-y-1">
-              <span className={`font-mono text-xs sm:text-sm uppercase tracking-widest block font-semibold ${
-                isDark ? 'text-indigo-400' : 'text-indigo-600'
-              }`}>
-                Software Engineer &amp; Researcher
+              <span className={`font-mono text-xs sm:text-sm uppercase tracking-widest block font-semibold ${isDark ? 'text-indigo-400' : 'text-indigo-600'
+                }`}>
+                Software Engineer
               </span>
 
               {/* Interactive Name Component */}
@@ -93,19 +89,17 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
 
               {/* Main Positioning Badges */}
               <div className="flex flex-wrap items-center gap-2 pt-2">
-                <span className={`px-3 py-1 rounded-md border font-mono text-xs sm:text-sm font-semibold shadow-xs ${
-                  isDark
-                    ? 'bg-indigo-500/10 border-indigo-500/25 text-indigo-300'
-                    : 'bg-indigo-50 border-indigo-200 text-indigo-700'
-                }`}>
+                <span className={`px-3 py-1 rounded-md border font-mono text-xs sm:text-sm font-semibold shadow-xs ${isDark
+                  ? 'bg-indigo-500/10 border-indigo-500/25 text-indigo-300'
+                  : 'bg-indigo-50 border-indigo-200 text-indigo-700'
+                  }`}>
                   Full-Stack Developer
                 </span>
                 <span className={isDark ? 'text-slate-500 hidden sm:inline' : 'text-slate-400 hidden sm:inline'}>|</span>
-                <span className={`px-3 py-1 rounded-md border font-mono text-xs sm:text-sm font-semibold shadow-xs ${
-                  isDark
-                    ? 'bg-cyan-500/10 border-cyan-500/25 text-cyan-300'
-                    : 'bg-sky-50 border-sky-200 text-sky-700'
-                }`}>
+                <span className={`px-3 py-1 rounded-md border font-mono text-xs sm:text-sm font-semibold shadow-xs ${isDark
+                  ? 'bg-cyan-500/10 border-cyan-500/25 text-cyan-300'
+                  : 'bg-sky-50 border-sky-200 text-sky-700'
+                  }`}>
                   AI/ML Engineer
                 </span>
               </div>
@@ -116,9 +110,8 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25, duration: 0.6 }}
-              className={`font-display text-2xl sm:text-3xl font-semibold leading-snug ${
-                isDark ? 'text-slate-100' : 'text-slate-900'
-              }`}
+              className={`font-display text-2xl sm:text-3xl font-semibold leading-snug ${isDark ? 'text-slate-100' : 'text-slate-900'
+                }`}
             >
               "{personalInfo.headline}"
             </motion.p>
@@ -128,15 +121,9 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35, duration: 0.6 }}
-              className={`text-sm sm:text-base leading-relaxed max-w-2xl ${
-                isDark ? 'text-slate-400' : 'text-slate-600'
-              }`}
+              className={`text-sm sm:text-base leading-relaxed max-w-2xl ${isDark ? 'text-slate-400' : 'text-slate-600'
+                }`}
             >
-              Computer Science undergraduate at{' '}
-              <span className={`font-semibold ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
-                Sri Eshwar College of Engineering
-              </span>. 
-              Hands-on experience architecting full-stack MERN applications, assisting with AWS cloud deployments, and designing autonomous agentic AI systems.
             </motion.p>
 
             {/* Primary & Secondary CTAs */}
@@ -161,11 +148,10 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
                 <button
                   type="button"
                   onClick={onOpenResume}
-                  className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 shadow-sm cursor-pointer border ${
-                    isDark
-                      ? 'text-slate-200 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] border-white/[0.12]'
-                      : 'text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border-slate-300'
-                  }`}
+                  className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 shadow-sm cursor-pointer border ${isDark
+                    ? 'text-slate-200 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] border-white/[0.12]'
+                    : 'text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border-slate-300'
+                    }`}
                 >
                   <FileText className="w-4 h-4 text-indigo-500" />
                   <span>View Resume</span>
@@ -174,35 +160,31 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
             </motion.div>
 
             {/* Recruiter Email / Contact Shortcut */}
-            <div className={`pt-3 border-t flex flex-wrap items-center gap-3 text-xs ${
-              isDark ? 'border-white/[0.08]' : 'border-slate-200'
-            }`}>
+            <div className={`pt-3 border-t flex flex-wrap items-center gap-3 text-xs ${isDark ? 'border-white/[0.08]' : 'border-slate-200'
+              }`}>
               <span className={`font-mono ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
                 Quick Connect:
               </span>
-              
-              <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border shadow-sm ${
-                isDark
-                  ? 'bg-white/[0.03] border-white/[0.07]'
-                  : 'bg-white border-slate-200 text-slate-800'
-              }`}>
+
+              <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border shadow-sm ${isDark
+                ? 'bg-white/[0.03] border-white/[0.07]'
+                : 'bg-white border-slate-200 text-slate-800'
+                }`}>
                 <Mail className="w-3.5 h-3.5 text-indigo-500" />
                 <a
                   href={`mailto:${personalInfo.email}`}
-                  className={`transition-colors font-mono font-medium ${
-                    isDark ? 'text-slate-300 hover:text-white' : 'text-slate-700 hover:text-indigo-600'
-                  }`}
+                  className={`transition-colors font-mono font-medium ${isDark ? 'text-slate-300 hover:text-white' : 'text-slate-700 hover:text-indigo-600'
+                    }`}
                 >
                   {personalInfo.email}
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className={`ml-1 p-1 rounded transition-colors cursor-pointer ${
-                    isDark
-                      ? 'hover:bg-white/[0.08] text-slate-400 hover:text-indigo-300'
-                      : 'hover:bg-slate-100 text-slate-500 hover:text-indigo-600'
-                  }`}
+                  className={`ml-1 p-1 rounded transition-colors cursor-pointer ${isDark
+                    ? 'hover:bg-white/[0.08] text-slate-400 hover:text-indigo-300'
+                    : 'hover:bg-slate-100 text-slate-500 hover:text-indigo-600'
+                    }`}
                   title="Copy email to clipboard"
                   aria-label="Copy email address"
                 >
