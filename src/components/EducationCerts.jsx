@@ -30,7 +30,7 @@ export default function EducationCerts() {
           <p className={`text-sm sm:text-base mt-3 ${
             isDark ? 'text-slate-400' : 'text-slate-600'
           }`}>
-            Academic degree, high school qualifications, and industry-recognized certifications.
+            
           </p>
           <div className="w-16 h-1 bg-gradient-to-r from-emerald-500 to-indigo-500 mx-auto mt-4 rounded-full" />
         </AnimatedSection>
@@ -57,7 +57,7 @@ export default function EducationCerts() {
                 <p className={`text-xs font-mono ${
                   isDark ? 'text-slate-400' : 'text-slate-500'
                 }`}>
-                  Engineering degree &amp; secondary education
+                 
                 </p>
               </div>
             </div>
@@ -149,7 +149,7 @@ export default function EducationCerts() {
                 <p className={`text-xs font-mono ${
                   isDark ? 'text-slate-400' : 'text-slate-500'
                 }`}>
-                  Cloud, AI, Design &amp; Software Engineering
+                  
                 </p>
               </div>
             </div>

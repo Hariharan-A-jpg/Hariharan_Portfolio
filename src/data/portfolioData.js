@@ -291,7 +291,7 @@ export const skillCategories = [
   {
     category: "Programming",
     icon: "Terminal",
-    description: "Core languages utilized across algorithmic problem solving, backend systems, and application logic.",
+    
     skills: [
       { name: "Java", focus: "OOP, Enterprise Architecture, Data Structures" },
       { name: "Python", focus: "AI/ML Workflows, Agent Systems, Scripting" },
@@ -303,7 +303,7 @@ export const skillCategories = [
   {
     category: "Web Development",
     icon: "Globe",
-    description: "Modern full-stack technologies for building responsive, robust, and scalable client-server applications.",
+    
     skills: [
       { name: "React.js", focus: "Component Architecture, State, Hooks, Modern UI" },
       { name: "Node.js", focus: "Asynchronous Runtime, Microservices, Event Loop" },
@@ -317,7 +317,7 @@ export const skillCategories = [
   {
     category: "Core Concepts",
     icon: "Brain",
-    description: "Fundamental computer science principles underpinning robust software engineering and system design.",
+    
     skills: [
       { name: "Data Structures & Algorithms", focus: "Time & Space Complexity, Trees, Graphs, Sorting" },
       { name: "DBMS", focus: "Relational Modeling, Normalization, Query Optimization" },
@@ -329,7 +329,7 @@ export const skillCategories = [
   {
     category: "Databases",
     icon: "Database",
-    description: "Relational and document databases utilized across web applications and data stores.",
+   
     skills: [
       { name: "MySQL", focus: "Relational Tables, ACID Transactions, Foreign Keys" },
       { name: "PostgreSQL", focus: "Advanced Relational Queries, Indexing, JSONB" },
@@ -339,7 +339,7 @@ export const skillCategories = [
   {
     category: "Deployment",
     icon: "Cloud",
-    description: "Cloud hosting environments and continuous deployment pipelines for production web apps.",
+    
     skills: [
       { name: "Vercel", focus: "Serverless Frontend & API Deployment, Edge Network" },
       { name: "Render", focus: "Cloud Web Services, Background Workers, Managed DBs" },
@@ -355,8 +355,7 @@ export const educationList = [
     period: "Undergraduate",
     score: "CGPA: 7.65 (up to 5th semester)",
     location: "Coimbatore, Tamil Nadu, India",
-    description: "Specialized undergraduate program focusing on Artificial Intelligence, Machine Learning, Data Structures, and Modern Software Engineering methodologies.",
-    badge: "Current Degree",
+    
   },
   {
     institution: "N.A. Annapparaja Memorial Higher Secondary School",
@@ -364,34 +363,41 @@ export const educationList = [
     period: "2021 – 2024",
     score: "HSC: 77.5% (2023–2024) | SSLC: 89.8% (2021–2022)",
     location: "Tamil Nadu, India",
-    description: "Completed secondary and higher secondary schooling with strong foundations in mathematics and computer science.",
+   
     badge: "Schooling",
   },
 ];
 
 export const certifications = [
   {
+    title: " AWS Cloud Practitioner Essentials",
+    issuer: "AWS",
+    badge: "Cloud & AI",
+    
+  },
+  {
     title: "Introduction to GenAI",
     issuer: "AWS",
     badge: "Cloud & AI",
-    description: "Foundational concepts of Large Language Models, prompt design, and enterprise AI applications on Amazon Web Services.",
+    
   },
   {
     title: "Design Thinking",
     issuer: "NPTEL",
     badge: "Product Strategy",
-    description: "User-centric problem solving methodology, empathetic research, rapid prototyping, and user journey optimization.",
+    
   },
   {
     title: "Project Management",
     issuer: "IBM",
     badge: "Engineering Workflow",
-    description: "Agile methodologies, sprint planning, risk assessment, milestone tracking, and stakeholder communication in software projects.",
+    
   },
   {
     title: "Oracle Java Developer",
     issuer: "Udemy",
     badge: "Programming",
-    description: "Core Java programming, Object-Oriented Design, Collections Framework, Multithreading, and Exception Handling.",
+    
   },
+  
 ];

@@ -91,7 +91,7 @@ export default function Contact() {
           <p className={`text-base sm:text-lg mt-4 max-w-xl mx-auto leading-relaxed ${
             isDark ? 'text-slate-400' : 'text-slate-600'
           }`}>
-            I'm actively open to software engineering internships, full-time developer roles, and AI/ML collaborations.
+           
           </p>
 
           <div className="w-16 h-1 bg-gradient-to-r from-indigo-500 to-cyan-400 mx-auto mt-6 rounded-full" />
@@ -344,7 +344,7 @@ export default function Contact() {
                 <p className={`text-xs font-mono mb-6 ${
                   isDark ? 'text-slate-400' : 'text-slate-500'
                 }`}>
-                  Fill in your inquiry below. It automatically prepares a direct email dispatched to Hariharan.
+                  
                 </p>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -454,7 +454,7 @@ export default function Contact() {
               <div className={`pt-6 mt-6 border-t text-xs font-mono flex flex-wrap items-center justify-between gap-2 ${
                 isDark ? 'border-white/[0.06] text-slate-500' : 'border-slate-100 text-slate-500'
               }`}>
-                <span>Response time: Within 24 hours</span>
+                
                 <span>Location: India (Open to remote / relocation)</span>
               </div>
             </div>

@@ -197,7 +197,7 @@ export default function HeroVisual({ onSelectCapability }) {
           <div className="relative w-48 sm:w-56 h-60 sm:h-68 rounded-2xl overflow-hidden bg-slate-900 border border-white/[0.1]">
             <img
               src="/hariharan.jpg"
-              alt="Hariharan A — Full-Stack Developer & AI/ML Engineer"
+              alt="Hariharan A — Stack Developer & AI/ML Engineer"
               className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-108"
             />
 

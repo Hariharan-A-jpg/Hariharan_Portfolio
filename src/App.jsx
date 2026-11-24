@@ -15,6 +15,7 @@ import Contact from './components/Contact';
 import ResumeModal from './components/ResumeModal';
 import BackToTop from './components/BackToTop';
 import SpiderAssistant from './components/chatbot/SpiderAssistant';
+import PixelPuppy from './components/puppy/PixelPuppy';
 import Footer from './components/Footer';
 
 function PortfolioContent() {
@@ -64,6 +65,9 @@ function PortfolioContent() {
 
       {/* 3D Spider-Man-Inspired AI Assistant */}
       <SpiderAssistant />
+
+      {/* Interactive Pixel Puppy Cursor Companion */}
+      <PixelPuppy />
 
       {/* Modals */}
       <ProjectModal
