@@ -3,6 +3,7 @@ import { ArrowDown, FileText, Copy, Check, Mail, MapPin } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import { useTheme } from '../context/themeContext';
 import HeroVisual from './HeroVisual';
+import InteractiveName from './InteractiveName';
 
 export default function Hero({ onOpenResume, onSelectCategory }) {
   const [copied, setCopied] = useState(false);
@@ -48,7 +49,7 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
           <div className="lg:col-span-7 text-left space-y-6">
             
             {/* Status & Location Pill */}
-            <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border backdrop-blur-md shadow-sm ${
+            <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md shadow-sm ${
               isDark
                 ? 'bg-white/[0.04] border-white/[0.08]'
                 : 'bg-white/90 border-slate-200 text-slate-700'
@@ -67,26 +68,20 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
               </span>
             </div>
 
-            {/* Name with memorable visual treatment */}
-            <div className="space-y-2">
-              <h1 className="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight">
-                <span className={`font-light block text-lg sm:text-xl font-mono tracking-widest uppercase mb-1 ${
-                  isDark ? 'text-slate-400' : 'text-slate-500'
-                }`}>
-                  Hello, I'm
-                </span>
-                <span className={`bg-gradient-to-r bg-clip-text text-transparent ${
-                  isDark
-                    ? 'from-white via-slate-100 to-indigo-200'
-                    : 'from-slate-950 via-indigo-950 to-indigo-800'
-                }`}>
-                  {personalInfo.name}
-                </span>
-              </h1>
+            {/* Interactive & Attractive Name Treatment for HARIHARAN */}
+            <div className="space-y-1">
+              <span className={`font-mono text-xs sm:text-sm uppercase tracking-widest block font-semibold ${
+                isDark ? 'text-indigo-400' : 'text-indigo-600'
+              }`}>
+                Software Engineer &amp; Researcher
+              </span>
 
-              {/* Main Positioning */}
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <span className={`px-3 py-1 rounded-md border font-mono text-xs sm:text-sm font-semibold ${
+              {/* Interactive Name Component */}
+              <InteractiveName />
+
+              {/* Main Positioning Badges */}
+              <div className="flex flex-wrap items-center gap-2 pt-2">
+                <span className={`px-3 py-1 rounded-md border font-mono text-xs sm:text-sm font-semibold shadow-xs ${
                   isDark
                     ? 'bg-indigo-500/10 border-indigo-500/25 text-indigo-300'
                     : 'bg-indigo-50 border-indigo-200 text-indigo-700'
@@ -94,7 +89,7 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
                   Full-Stack Developer
                 </span>
                 <span className={isDark ? 'text-slate-500 hidden sm:inline' : 'text-slate-400 hidden sm:inline'}>|</span>
-                <span className={`px-3 py-1 rounded-md border font-mono text-xs sm:text-sm font-semibold ${
+                <span className={`px-3 py-1 rounded-md border font-mono text-xs sm:text-sm font-semibold shadow-xs ${
                   isDark
                     ? 'bg-cyan-500/10 border-cyan-500/25 text-cyan-300'
                     : 'bg-sky-50 border-sky-200 text-sky-700'
@@ -197,7 +192,7 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
 
           </div>
 
-          {/* Right Column: Hero Visual */}
+          {/* Right Column: Hero Visual with Hariharan's Portrait & Orbital System */}
           <div className="lg:col-span-5 flex items-center justify-center">
             <HeroVisual
               onSelectCapability={(cap) => {

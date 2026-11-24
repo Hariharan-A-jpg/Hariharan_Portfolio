@@ -56,7 +56,7 @@ export default function About() {
           <div className="w-16 h-1 bg-gradient-to-r from-indigo-500 to-cyan-400 mx-auto mt-4 rounded-full" />
         </div>
 
-        {/* Primary Resume Quote Box */}
+        {/* Primary Resume Quote Box with Integrated Portrait Avatar */}
         <div className="max-w-4xl mx-auto mb-16">
           <div className={`relative p-6 sm:p-8 rounded-2xl border backdrop-blur-xl shadow-lg transition-all ${
             isDark
@@ -71,11 +71,28 @@ export default function About() {
               Professional Summary
             </div>
 
-            <blockquote className={`text-base sm:text-lg leading-relaxed font-sans mb-6 ${
-              isDark ? 'text-slate-200' : 'text-slate-700'
-            }`}>
-              "{personalInfo.bio}"
-            </blockquote>
+            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-6">
+              {/* Portrait Thumbnail */}
+              <div className="relative shrink-0">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-indigo-500/40 shadow-md">
+                  <img
+                    src="/hariharan.jpg"
+                    alt="Hariharan A"
+                    className="w-full h-full object-cover object-top hover:scale-110 transition-transform duration-300"
+                  />
+                </div>
+                <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0a0d18] flex items-center justify-center shadow-xs" title="Online & Available">
+                  <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                </div>
+              </div>
+
+              {/* Quote Content */}
+              <blockquote className={`text-base sm:text-lg leading-relaxed font-sans ${
+                isDark ? 'text-slate-200' : 'text-slate-700'
+              }`}>
+                "{personalInfo.bio}"
+              </blockquote>
+            </div>
 
             <div className={`flex flex-wrap items-center justify-between gap-4 pt-4 border-t text-xs font-mono ${
               isDark ? 'border-white/[0.08] text-slate-400' : 'border-slate-100 text-slate-600'
