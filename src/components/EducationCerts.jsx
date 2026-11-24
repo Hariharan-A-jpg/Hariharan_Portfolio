@@ -1,22 +1,33 @@
 import React from 'react';
 import { GraduationCap, Award, Calendar, MapPin, BookOpen } from 'lucide-react';
 import { educationList, certifications } from '../data/portfolioData';
+import { useTheme } from '../context/themeContext';
 
 export default function EducationCerts() {
+  const { isDark } = useTheme();
+
   return (
     <section id="education" className="py-20 lg:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono uppercase tracking-wider mb-4">
+          <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider mb-4 border ${
+            isDark
+              ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
+              : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+          }`}>
             <GraduationCap className="w-3.5 h-3.5" />
             <span>Academic &amp; Professional Growth</span>
           </div>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+          <h2 className={`font-display font-bold text-3xl sm:text-4xl tracking-tight ${
+            isDark ? 'text-white' : 'text-slate-900'
+          }`}>
             Education &amp; Certifications
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base mt-3">
+          <p className={`text-sm sm:text-base mt-3 ${
+            isDark ? 'text-slate-400' : 'text-slate-600'
+          }`}>
             Academic degree, high school qualifications, and industry-recognized certifications.
           </p>
           <div className="w-16 h-1 bg-gradient-to-r from-emerald-500 to-indigo-500 mx-auto mt-4 rounded-full" />
@@ -28,14 +39,22 @@ export default function EducationCerts() {
           {/* Left: Education Timeline */}
           <div className="lg:col-span-6 space-y-6">
             <div className="flex items-center gap-3 mb-2">
-              <div className="p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
+              <div className={`p-2.5 rounded-xl border ${
+                isDark
+                  ? 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400'
+                  : 'bg-indigo-50 border-indigo-100 text-indigo-600'
+              }`}>
                 <BookOpen className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-xl text-white">
+                <h3 className={`font-display font-bold text-xl ${
+                  isDark ? 'text-white' : 'text-slate-900'
+                }`}>
                   Academic Journey
                 </h3>
-                <p className="text-xs font-mono text-slate-400">
+                <p className={`text-xs font-mono ${
+                  isDark ? 'text-slate-400' : 'text-slate-500'
+                }`}>
                   Engineering degree &amp; secondary education
                 </p>
               </div>
@@ -45,38 +64,62 @@ export default function EducationCerts() {
               {educationList.map((edu, idx) => (
                 <div
                   key={idx}
-                  className="relative p-6 rounded-2xl bg-[#0c1020]/70 border border-white/[0.08] hover:border-indigo-500/30 transition-all duration-300 shadow-lg"
+                  className={`relative p-6 rounded-2xl border transition-all duration-300 ${
+                    isDark
+                      ? 'bg-[#0c1020]/70 border-white/[0.08] hover:border-indigo-500/30 shadow-lg'
+                      : 'bg-white border-slate-200/90 hover:border-indigo-300 shadow-sm hover:shadow-md'
+                  }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                    <span className={`text-[11px] font-mono px-2.5 py-0.5 rounded-full border ${
+                      isDark
+                        ? 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'
+                        : 'bg-indigo-50 text-indigo-700 border-indigo-200 font-medium'
+                    }`}>
                       {edu.badge}
                     </span>
-                    <span className="text-xs font-mono text-slate-400 flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 text-indigo-400" />
+                    <span className={`text-xs font-mono flex items-center gap-1 ${
+                      isDark ? 'text-slate-400' : 'text-slate-500'
+                    }`}>
+                      <Calendar className="w-3.5 h-3.5 text-indigo-500" />
                       {edu.period}
                     </span>
                   </div>
 
-                  <h4 className="font-display font-bold text-lg text-white mb-1">
+                  <h4 className={`font-display font-bold text-lg mb-1 ${
+                    isDark ? 'text-white' : 'text-slate-900'
+                  }`}>
                     {edu.institution}
                   </h4>
 
-                  <p className="text-sm font-semibold text-indigo-300 mb-3">
+                  <p className={`text-sm font-semibold mb-3 ${
+                    isDark ? 'text-indigo-300' : 'text-indigo-600'
+                  }`}>
                     {edu.degree}
                   </p>
 
-                  <div className="p-3 rounded-xl bg-black/30 border border-white/[0.05] mb-3">
-                    <span className="text-xs font-mono font-bold text-emerald-400">
+                  <div className={`p-3 rounded-xl border mb-3 ${
+                    isDark
+                      ? 'bg-black/30 border-white/[0.05]'
+                      : 'bg-slate-50 border-slate-200/80'
+                  }`}>
+                    <span className={`text-xs font-mono font-bold ${
+                      isDark ? 'text-emerald-400' : 'text-emerald-700'
+                    }`}>
                       {edu.score}
                     </span>
                   </div>
 
-                  <p className="text-xs text-slate-400 leading-relaxed font-sans mb-3">
+                  <p className={`text-xs leading-relaxed font-sans mb-3 ${
+                    isDark ? 'text-slate-400' : 'text-slate-600'
+                  }`}>
                     {edu.description}
                   </p>
 
-                  <div className="flex items-center gap-1 text-[11px] text-slate-500 font-mono">
-                    <MapPin className="w-3 h-3 text-slate-400" />
+                  <div className={`flex items-center gap-1 text-[11px] font-mono ${
+                    isDark ? 'text-slate-500' : 'text-slate-500'
+                  }`}>
+                    <MapPin className="w-3 h-3 text-indigo-500" />
                     <span>{edu.location}</span>
                   </div>
                 </div>
@@ -87,14 +130,22 @@ export default function EducationCerts() {
           {/* Right: Industry Certifications */}
           <div className="lg:col-span-6 space-y-6">
             <div className="flex items-center gap-3 mb-2">
-              <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+              <div className={`p-2.5 rounded-xl border ${
+                isDark
+                  ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
+                  : 'bg-emerald-50 border-emerald-100 text-emerald-600'
+              }`}>
                 <Award className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-xl text-white">
+                <h3 className={`font-display font-bold text-xl ${
+                  isDark ? 'text-white' : 'text-slate-900'
+                }`}>
                   Industry Certifications
                 </h3>
-                <p className="text-xs font-mono text-slate-400">
+                <p className={`text-xs font-mono ${
+                  isDark ? 'text-slate-400' : 'text-slate-500'
+                }`}>
                   Cloud, AI, Design &amp; Software Engineering
                 </p>
               </div>
@@ -104,29 +155,49 @@ export default function EducationCerts() {
               {certifications.map((cert, idx) => (
                 <div
                   key={idx}
-                  className="p-5 rounded-2xl bg-[#0c1020]/70 border border-white/[0.08] hover:border-emerald-500/40 transition-all duration-300 shadow-md group"
+                  className={`p-5 rounded-2xl border transition-all duration-300 group ${
+                    isDark
+                      ? 'bg-[#0c1020]/70 border-white/[0.08] hover:border-emerald-500/40 shadow-md'
+                      : 'bg-white border-slate-200/90 hover:border-emerald-300 shadow-sm hover:shadow-md'
+                  }`}
                 >
                   <div className="flex items-start justify-between gap-4 mb-2">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center font-display font-bold text-xs text-emerald-400 group-hover:bg-emerald-500/10 transition-colors">
+                      <div className={`w-10 h-10 rounded-xl border flex items-center justify-center font-display font-bold text-xs transition-colors ${
+                        isDark
+                          ? 'bg-white/[0.04] border-white/[0.08] text-emerald-400 group-hover:bg-emerald-500/10'
+                          : 'bg-emerald-50 border-emerald-100 text-emerald-700 group-hover:bg-emerald-100'
+                      }`}>
                         {cert.issuer}
                       </div>
                       <div>
-                        <h4 className="font-display font-bold text-base text-white group-hover:text-emerald-300 transition-colors">
+                        <h4 className={`font-display font-bold text-base transition-colors ${
+                          isDark
+                            ? 'text-white group-hover:text-emerald-300'
+                            : 'text-slate-900 group-hover:text-emerald-700'
+                        }`}>
                           {cert.title}
                         </h4>
-                        <span className="text-xs font-mono text-slate-400">
+                        <span className={`text-xs font-mono ${
+                          isDark ? 'text-slate-400' : 'text-slate-500'
+                        }`}>
                           Issued by {cert.issuer}
                         </span>
                       </div>
                     </div>
 
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 shrink-0">
+                    <span className={`text-[10px] font-mono px-2 py-0.5 rounded border shrink-0 ${
+                      isDark
+                        ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
+                        : 'bg-emerald-50 text-emerald-700 border-emerald-200 font-medium'
+                    }`}>
                       {cert.badge}
                     </span>
                   </div>
 
-                  <p className="text-xs text-slate-400 leading-relaxed font-sans pt-2 border-t border-white/[0.04]">
+                  <p className={`text-xs leading-relaxed font-sans pt-2 border-t ${
+                    isDark ? 'border-white/[0.04] text-slate-400' : 'border-slate-100 text-slate-600'
+                  }`}>
                     {cert.description}
                   </p>
                 </div>

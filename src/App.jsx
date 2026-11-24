@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import ThemeProvider from './context/ThemeProvider';
+import { useTheme } from './context/themeContext';
 import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -13,13 +15,18 @@ import ResumeModal from './components/ResumeModal';
 import BackToTop from './components/BackToTop';
 import Footer from './components/Footer';
 
-export default function App() {
+function PortfolioContent() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const { isDark } = useTheme();
 
   return (
-    <div className="relative min-h-screen bg-[#07090e] text-slate-300 selection:bg-indigo-500/30 selection:text-indigo-200">
+    <div className={`relative min-h-screen transition-colors duration-300 ${
+      isDark
+        ? 'bg-[#07090e] text-slate-300 selection:bg-indigo-500/30 selection:text-indigo-200'
+        : 'bg-[#f8fafc] text-slate-700 selection:bg-indigo-500/20 selection:text-indigo-900'
+    }`}>
       {/* Top Scroll Indicator */}
       <ScrollProgress />
 
@@ -61,5 +68,13 @@ export default function App() {
         onClose={() => setResumeOpen(false)}
       />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <PortfolioContent />
+    </ThemeProvider>
   );
 }
