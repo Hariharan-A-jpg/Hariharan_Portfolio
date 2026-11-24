@@ -4,6 +4,7 @@ import { useTheme } from './context/themeContext';
 import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
 import BackgroundParticles3D from './components/three/BackgroundParticles3D';
+import SpiderSwingManager from './components/spider/SpiderSwingManager';
 import Hero from './components/Hero';
 import About from './components/About';
 import Experience from './components/Experience';
@@ -60,6 +61,7 @@ function PortfolioContent() {
 
       {/* Floating Controls */}
       <BackToTop />
+      <SpiderSwingManager />
 
       {/* Modals */}
       <ProjectModal
