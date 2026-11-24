@@ -1,23 +1,21 @@
-/* Premium Preloader Styles */
-.preloader-overlay {
-  will-change: transform;
+/* Cinematic Dialogue Intro Styles */
+.cinematic-overlay {
+  will-change: transform, opacity;
+  background-color: #06080e;
 }
 
-.preloader-glow {
-  background: radial-gradient(circle at 50% 50%, rgba(85, 64, 255, 0.22) 0%, rgba(34, 184, 255, 0.12) 40%, transparent 70%);
+.cinematic-spotlight {
+  pointer-events: none;
+  background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(85, 64, 255, 0.12), transparent 60%);
+  transition: opacity 0.3s ease;
 }
 
-.preloader-shimmer {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
-  background-size: 200% 100%;
-  animation: preloader-shimmer-anim 2s infinite linear;
+.cinematic-vignette {
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(6, 8, 14, 0.85) 100%);
 }
 
-@keyframes preloader-shimmer-anim {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
+.cinematic-highlight {
+  background: linear-gradient(135deg, #a78bfa 0%, #38bdf8 50%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
