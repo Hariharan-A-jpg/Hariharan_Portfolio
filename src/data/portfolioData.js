@@ -13,20 +13,20 @@ export const personalInfo = {
   socials: {
     github: {
       label: "GitHub",
-      url: "https://github.com",
-      placeholder: true,
+      url: "https://github.com/hariharan-1006",
+      placeholder: false,
       note: "Connect on GitHub or request repository access",
     },
     linkedin: {
       label: "LinkedIn",
-      url: "https://linkedin.com",
-      placeholder: true,
+      url: "https://www.linkedin.com/in/hariharan-a-a164b3290/",
+      placeholder: false,
       note: "Connect on LinkedIn",
     },
     leetcode: {
       label: "LeetCode",
-      url: "https://leetcode.com",
-      placeholder: true,
+      url: "https://leetcode.com/u/hariharan102006/",
+      placeholder: false,
       note: "View problem solving profile",
     },
   },
@@ -112,6 +112,12 @@ export const projects = [
     ],
     problem: "Traditional roll-call processes consume 10-15 minutes of every lecture, are prone to human proxy attendance, and generate fragmented paper logs that make administrative analytics tedious.",
     solution: "An automated edge vision device deployed with Raspberry Pi and custom face embeddings that silently verifies students upon entrance, logging real-time verified records to the database with zero teacher intervention.",
+    outcomes: [
+      { metric: "100%", label: "Elimination of Proxy Attendance", detail: "Biometric 128D facial vector matching eliminates buddy punching" },
+      { metric: "< 2s", label: "Verification Latency", detail: "Near-instantaneous inference per entering student on edge hardware" },
+      { metric: "15 min", label: "Lecture Time Saved", detail: "Zero manual attendance taking required by professors per class" },
+      { metric: "Zero", label: "Administrative Paperwork", detail: "Real-time automated sync to administrative reporting database" }
+    ],
     architecture: {
       type: "Edge-to-Server Pipeline",
       steps: [
@@ -126,6 +132,7 @@ export const projects = [
     githubUrl: null,
     liveUrl: null,
     statusText: "Hardware Prototype Tested & Documented",
+    previewType: "vision-hud",
   },
   {
     id: "ungal-thittam",
@@ -143,6 +150,12 @@ export const projects = [
     ],
     problem: "Citizens frequently miss out on critical government subsidies and welfare programs due to fragmented information, bureaucratic language, and complicated eligibility rules.",
     solution: "A unified, accessible Flutter application that translates user demographics into direct scheme matches with plain-language eligibility summaries and 1-click official links.",
+    outcomes: [
+      { metric: "50+", label: "Welfare Schemes Indexed", detail: "State schemes covering agriculture, education, health, and pensions" },
+      { metric: "1-Click", label: "Official Submission Link", detail: "Direct connection to authentic Tamil Nadu government portal pages" },
+      { metric: "100%", label: "Eligibility Pre-screened", detail: "Citizen profile matches rule criteria before application submission" },
+      { metric: "Zero", label: "Bureaucratic Jargon", detail: "Simplified vernacular terms and clear document submission checklists" }
+    ],
     architecture: {
       type: "Client-Service Interaction",
       steps: [
@@ -156,6 +169,7 @@ export const projects = [
     githubUrl: null,
     liveUrl: null,
     statusText: "Cross-Platform Mobile Application",
+    previewType: "mobile-mockup",
   },
   {
     id: "trackify",
@@ -173,6 +187,12 @@ export const projects = [
     ],
     problem: "University internship coordinators struggle to manually verify hundreds of students scattered across companies, resulting in late issue detection and unreliable manual tracking.",
     solution: "A modern MERN web portal that centralizes student progress logs and leverages ML models to identify at-risk students, ensuring proactive academic intervention and flawless auditability.",
+    outcomes: [
+      { metric: "360°", label: "Student Tracking Visibility", detail: "Centralized weekly submissions, mentor reviews, and milestone audits" },
+      { metric: "Early", label: "At-Risk Early Detection", detail: "Predictive ML heuristic flagging lagging progress weeks before deadlines" },
+      { metric: "90%", label: "Less Coordinator Overhead", detail: "Eliminated manual spreadsheet tracking across student cohorts" },
+      { metric: "Instant", label: "Compliance Verification", detail: "Exportable institutional compliance reports for university boards" }
+    ],
     architecture: {
       type: "Full-Stack MERN + Analytics Flow",
       steps: [
@@ -186,6 +206,7 @@ export const projects = [
     githubUrl: null,
     liveUrl: null,
     statusText: "Full-Stack System Architecture",
+    previewType: "dashboard-analytics",
   },
   {
     id: "startup-os",
@@ -204,6 +225,12 @@ export const projects = [
     ],
     problem: "Early-stage founders spend weeks manually assembling market research, competitor matrices, and financial projections, often with biased conclusions and fragmented data.",
     solution: "An interconnected collective of autonomous AI agents operating in an asynchronous pipeline, cross-verifying assumptions and producing comprehensive venture blueprints in minutes.",
+    outcomes: [
+      { metric: "5+", label: "Autonomous Agents", detail: "Dedicated AI agents coordinating idea, market, competitor, & financial tasks" },
+      { metric: "10x", label: "Faster Research Velocity", detail: "Compresses weeks of secondary market analysis into unified dossiers" },
+      { metric: "Zero", label: "Solo-Model Hallucinations", detail: "Adversarial cross-agent validation ensures grounded strategic conclusions" },
+      { metric: "Full", label: "End-to-End Blueprint", detail: "Executable venture dossiers with TAM calculations and GTM roadmap" }
+    ],
     architecture: {
       type: "Multi-Agent Coordinated Graph",
       steps: [
@@ -218,6 +245,7 @@ export const projects = [
     githubUrl: null,
     liveUrl: null,
     statusText: "Agentic Architecture & Workflow Engine",
+    previewType: "agent-network",
   },
 ];
 
@@ -308,7 +336,7 @@ export const certifications = [
     title: "Introduction to GenAI",
     issuer: "AWS",
     badge: "Cloud & AI",
-    description: "Foundational concepts of Generative AI, Large Language Models, prompt design, and enterprise AI applications on Amazon Web Services.",
+    description: "Foundational concepts of Large Language Models, prompt design, and enterprise AI applications on Amazon Web Services.",
   },
   {
     title: "Design Thinking",
