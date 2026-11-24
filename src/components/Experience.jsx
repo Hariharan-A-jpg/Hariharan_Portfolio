@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Building2, CheckCircle2, Sparkles } from 'lucide-react';
 import { experiences } from '../data/portfolioData';
 import { useTheme } from '../context/themeContext';
+import AnimatedSection from './animations/AnimatedSection';
 
 export default function Experience() {
   const [selectedExp, setSelectedExp] = useState(experiences[0].id);
@@ -14,7 +16,7 @@ export default function Experience() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
           <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider mb-4 border ${
             isDark
               ? 'bg-blue-500/10 border-blue-500/20 text-blue-400'
@@ -34,28 +36,32 @@ export default function Experience() {
             Hands-on full-stack development, AWS cloud infrastructure assistance, and autonomous agent systems.
           </p>
           <div className="w-16 h-1 bg-gradient-to-r from-blue-500 to-indigo-500 mx-auto mt-4 rounded-full" />
-        </div>
+        </AnimatedSection>
 
         {/* Experience Cards / Timeline */}
         <div className="max-w-5xl mx-auto space-y-8">
-          {experiences.map((exp) => {
+          {experiences.map((exp, idx) => {
             const isSelected = selectedExp === exp.id;
             const isEduCentro = exp.id === 'educentro';
 
             return (
-              <div
+              <AnimatedSection
                 key={exp.id}
-                onClick={() => setSelectedExp(exp.id)}
-                className={`relative rounded-2xl p-6 sm:p-8 transition-all duration-300 cursor-pointer border ${
-                  isSelected
-                    ? isDark
-                      ? 'bg-gradient-to-br from-[#0f1426] to-[#0a0e1c] border-indigo-500/40 shadow-[0_10px_35px_-10px_rgba(99,102,241,0.25)]'
-                      : 'bg-white border-indigo-200/90 shadow-[0_10px_30px_-5px_rgba(79,70,229,0.1)]'
-                    : isDark
-                      ? 'bg-[#0a0d18]/70 border-white/[0.07] hover:border-white/[0.15] hover:bg-[#0c1020]'
-                      : 'bg-white/80 border-slate-200 hover:border-slate-300 hover:bg-white shadow-sm'
-                }`}
+                delay={idx * 0.15}
               >
+                <motion.div
+                  whileHover={{ y: -3, transition: { duration: 0.2 } }}
+                  onClick={() => setSelectedExp(exp.id)}
+                  className={`relative rounded-2xl p-6 sm:p-8 transition-all duration-300 cursor-pointer border ${
+                    isSelected
+                      ? isDark
+                        ? 'bg-gradient-to-br from-[#0f1426] to-[#0a0e1c] border-indigo-500/40 shadow-[0_10px_35px_-10px_rgba(99,102,241,0.25)]'
+                        : 'bg-white border-indigo-200/90 shadow-[0_10px_30px_-5px_rgba(79,70,229,0.1)]'
+                      : isDark
+                        ? 'bg-[#0a0d18]/70 border-white/[0.07] hover:border-white/[0.15] hover:bg-[#0c1020]'
+                        : 'bg-white/80 border-slate-200 hover:border-slate-300 hover:bg-white shadow-sm'
+                  }`}
+                >
                 {/* Header Row */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                   <div className="flex items-start gap-4">
@@ -168,7 +174,8 @@ export default function Experience() {
                   ))}
                 </div>
 
-              </div>
+                </motion.div>
+              </AnimatedSection>
             );
           })}
         </div>

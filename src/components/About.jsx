@@ -1,7 +1,9 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { personalInfo } from '../data/portfolioData';
 import { Code2, Cloud, Sparkles, GraduationCap, CheckCircle2 } from 'lucide-react';
 import { useTheme } from '../context/themeContext';
+import AnimatedSection from './animations/AnimatedSection';
 
 export default function About() {
   const { isDark } = useTheme();
@@ -39,7 +41,7 @@ export default function About() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
           <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider mb-4 border ${
             isDark
               ? 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400'
@@ -54,10 +56,10 @@ export default function About() {
             About Hariharan
           </h2>
           <div className="w-16 h-1 bg-gradient-to-r from-indigo-500 to-cyan-400 mx-auto mt-4 rounded-full" />
-        </div>
+        </AnimatedSection>
 
         {/* Primary Resume Quote Box with Integrated Portrait Avatar */}
-        <div className="max-w-4xl mx-auto mb-16">
+        <AnimatedSection delay={0.15} className="max-w-4xl mx-auto mb-16">
           <div className={`relative p-6 sm:p-8 rounded-2xl border backdrop-blur-xl shadow-lg transition-all ${
             isDark
               ? 'bg-gradient-to-br from-[#0e1322]/90 via-[#0a0d18]/95 to-[#0e1322]/90 border-white/[0.08]'
@@ -106,16 +108,17 @@ export default function About() {
               </div>
             </div>
           </div>
-        </div>
+        </AnimatedSection>
 
         {/* 3 Core Engineering Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        <AnimatedSection delay={0.25} className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           {pillars.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
-              <div
+              <motion.div
                 key={idx}
-                className={`group relative p-6 rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
+                whileHover={{ y: -6, transition: { duration: 0.2 } }}
+                className={`group relative p-6 rounded-2xl border transition-all duration-300 ${
                   isDark
                     ? 'bg-[#0b0f1d]/70 border-white/[0.07] hover:border-indigo-500/40 shadow-lg'
                     : 'bg-white border-slate-200 hover:border-indigo-400 shadow-sm hover:shadow-md'
@@ -150,16 +153,17 @@ export default function About() {
                 }`}>
                   {pillar.description}
                 </p>
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+        </AnimatedSection>
 
         {/* Quick Verified Academic & Experience Metrics */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <AnimatedSection delay={0.35} className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {quickStats.map((item, idx) => (
-            <div
+            <motion.div
               key={idx}
+              whileHover={{ y: -3, transition: { duration: 0.2 } }}
               className={`p-4 sm:p-5 rounded-xl border text-center transition-all ${
                 isDark
                   ? 'bg-white/[0.02] border-white/[0.06]'
@@ -181,9 +185,9 @@ export default function About() {
               }`}>
                 {item.sub}
               </span>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </AnimatedSection>
 
       </div>
     </section>

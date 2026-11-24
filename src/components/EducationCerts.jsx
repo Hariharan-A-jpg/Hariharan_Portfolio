@@ -1,7 +1,9 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { GraduationCap, Award, Calendar, MapPin, BookOpen } from 'lucide-react';
 import { educationList, certifications } from '../data/portfolioData';
 import { useTheme } from '../context/themeContext';
+import AnimatedSection from './animations/AnimatedSection';
 
 export default function EducationCerts() {
   const { isDark } = useTheme();
@@ -11,7 +13,7 @@ export default function EducationCerts() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
           <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider mb-4 border ${
             isDark
               ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
@@ -31,13 +33,13 @@ export default function EducationCerts() {
             Academic degree, high school qualifications, and industry-recognized certifications.
           </p>
           <div className="w-16 h-1 bg-gradient-to-r from-emerald-500 to-indigo-500 mx-auto mt-4 rounded-full" />
-        </div>
+        </AnimatedSection>
 
         {/* 2-Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           
           {/* Left: Education Timeline */}
-          <div className="lg:col-span-6 space-y-6">
+          <AnimatedSection delay={0.15} className="lg:col-span-6 space-y-6">
             <div className="flex items-center gap-3 mb-2">
               <div className={`p-2.5 rounded-xl border ${
                 isDark
@@ -62,8 +64,9 @@ export default function EducationCerts() {
 
             <div className="space-y-6">
               {educationList.map((edu, idx) => (
-                <div
+                <motion.div
                   key={idx}
+                  whileHover={{ y: -3, transition: { duration: 0.2 } }}
                   className={`relative p-6 rounded-2xl border transition-all duration-300 ${
                     isDark
                       ? 'bg-[#0c1020]/70 border-white/[0.08] hover:border-indigo-500/30 shadow-lg'
@@ -122,13 +125,13 @@ export default function EducationCerts() {
                     <MapPin className="w-3 h-3 text-indigo-500" />
                     <span>{edu.location}</span>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
+          </AnimatedSection>
 
           {/* Right: Industry Certifications */}
-          <div className="lg:col-span-6 space-y-6">
+          <AnimatedSection delay={0.25} className="lg:col-span-6 space-y-6">
             <div className="flex items-center gap-3 mb-2">
               <div className={`p-2.5 rounded-xl border ${
                 isDark
@@ -153,8 +156,9 @@ export default function EducationCerts() {
 
             <div className="space-y-4">
               {certifications.map((cert, idx) => (
-                <div
+                <motion.div
                   key={idx}
+                  whileHover={{ y: -3, transition: { duration: 0.2 } }}
                   className={`p-5 rounded-2xl border transition-all duration-300 group ${
                     isDark
                       ? 'bg-[#0c1020]/70 border-white/[0.08] hover:border-emerald-500/40 shadow-md'
@@ -200,11 +204,11 @@ export default function EducationCerts() {
                   }`}>
                     {cert.description}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
 
-          </div>
+          </AnimatedSection>
 
         </div>
 

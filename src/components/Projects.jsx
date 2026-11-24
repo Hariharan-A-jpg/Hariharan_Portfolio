@@ -3,6 +3,8 @@ import { ChevronLeft, ChevronRight, ArrowUpRight, AlertCircle, CheckCircle2, Tre
 import { projects } from '../data/portfolioData';
 import { useTheme } from '../context/themeContext';
 import ProjectLivePreview from './ProjectLivePreview';
+import AnimatedSection from './animations/AnimatedSection';
+import MagneticButton from './animations/MagneticButton';
 
 export default function Projects({ onOpenProject, selectedCategory }) {
   const [prevCategory, setPrevCategory] = useState(selectedCategory);
@@ -51,7 +53,7 @@ export default function Projects({ onOpenProject, selectedCategory }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
+        <AnimatedSection className="text-center max-w-3xl mx-auto mb-10">
           <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider mb-4 border ${
             isDark
               ? 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400'
@@ -71,10 +73,10 @@ export default function Projects({ onOpenProject, selectedCategory }) {
             Explore intelligent applications through our interactive cylindrical 3D showcase. Select any project to inspect live preview, problem, stack, and outcomes.
           </p>
           <div className="w-16 h-1 bg-gradient-to-r from-cyan-500 to-indigo-500 mx-auto mt-4 rounded-full" />
-        </div>
+        </AnimatedSection>
 
         {/* 3D CYLINDRICAL CAROUSEL (Inspired by Reference Design) */}
-        <div className="relative w-full max-w-5xl mx-auto h-[260px] sm:h-[300px] flex items-center justify-center select-none perspective-[1200px]">
+        <AnimatedSection delay={0.15} className="relative w-full max-w-5xl mx-auto h-[260px] sm:h-[300px] flex items-center justify-center select-none perspective-[1200px]">
           
           {/* Navigation Controls Left / Right */}
           <button
@@ -175,7 +177,7 @@ export default function Projects({ onOpenProject, selectedCategory }) {
               );
             })}
           </div>
-        </div>
+        </AnimatedSection>
 
         {/* Carousel Indicators / Dots */}
         <div className="flex items-center justify-center gap-2 mb-14">
@@ -195,7 +197,8 @@ export default function Projects({ onOpenProject, selectedCategory }) {
         </div>
 
         {/* LARGE FEATURED SPOTLIGHT STAGE */}
-        <div className={`w-full max-w-6xl mx-auto rounded-3xl border shadow-2xl p-6 sm:p-10 transition-all duration-300 ${
+        <AnimatedSection delay={0.25}>
+          <div className={`w-full max-w-6xl mx-auto rounded-3xl border shadow-2xl p-6 sm:p-10 transition-all duration-300 ${
           isDark
             ? 'bg-[#0a0e1c]/90 border-white/[0.1] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.7)]'
             : 'bg-white border-slate-200/90 shadow-[0_15px_45px_-10px_rgba(0,0,0,0.08)]'
@@ -234,14 +237,16 @@ export default function Projects({ onOpenProject, selectedCategory }) {
             </div>
 
             <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onOpenProject(activeProject)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition-all duration-200 cursor-pointer shadow-md"
-              >
-                <span>Full Case Study Architecture</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
+              <MagneticButton strength={0.25}>
+                <button
+                  type="button"
+                  onClick={() => onOpenProject(activeProject)}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition-all duration-200 cursor-pointer shadow-md"
+                >
+                  <span>Full Case Study Architecture</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </MagneticButton>
             </div>
           </div>
 
@@ -366,6 +371,7 @@ export default function Projects({ onOpenProject, selectedCategory }) {
           )}
 
         </div>
+        </AnimatedSection>
 
       </div>
     </section>

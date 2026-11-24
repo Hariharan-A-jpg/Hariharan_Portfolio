@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, FileText, Send, Sparkles, Sun, Moon } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { personalInfo } from '../data/portfolioData';
 import { useTheme } from '../context/themeContext';
 
@@ -105,16 +106,27 @@ export default function Navbar({ onOpenResume }) {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link.href)}
-                  className={`px-3.5 py-1.5 text-xs font-medium rounded-full transition-all duration-200 ${
+                  className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors duration-200 ${
                     isActive
                       ? isDark
-                        ? 'text-white bg-indigo-500/20 shadow-[0_0_12px_rgba(99,102,241,0.25)] border border-indigo-500/30'
-                        : 'text-indigo-700 bg-indigo-50 shadow-sm border border-indigo-200/80 font-semibold'
+                        ? 'text-white'
+                        : 'text-indigo-700 font-semibold'
                       : isDark
-                        ? 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
+                        ? 'text-slate-400 hover:text-slate-200'
+                        : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeNavIndicator"
+                      className={`absolute inset-0 rounded-full -z-10 ${
+                        isDark
+                          ? 'bg-indigo-500/25 border border-indigo-500/40 shadow-[0_0_12px_rgba(99,102,241,0.3)]'
+                          : 'bg-indigo-50 border border-indigo-200/90 shadow-xs'
+                      }`}
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    />
+                  )}
                   {link.name}
                 </a>
               );

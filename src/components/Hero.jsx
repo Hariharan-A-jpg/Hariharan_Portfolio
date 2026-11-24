@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { ArrowDown, FileText, Copy, Check, Mail, MapPin } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { personalInfo } from '../data/portfolioData';
 import { useTheme } from '../context/themeContext';
 import HeroVisual from './HeroVisual';
 import InteractiveName from './InteractiveName';
+import MagneticButton from './animations/MagneticButton';
 
 export default function Hero({ onOpenResume, onSelectCategory }) {
   const [copied, setCopied] = useState(false);
@@ -46,14 +48,24 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
           {/* Left Column: Hero Content */}
-          <div className="lg:col-span-7 text-left space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 text-left space-y-6"
+          >
             
             {/* Status & Location Pill */}
-            <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md shadow-sm ${
-              isDark
-                ? 'bg-white/[0.04] border-white/[0.08]'
-                : 'bg-white/90 border-slate-200 text-slate-700'
-            }`}>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.1, duration: 0.5 }}
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md shadow-sm ${
+                isDark
+                  ? 'bg-white/[0.04] border-white/[0.08]'
+                  : 'bg-white/90 border-slate-200 text-slate-700'
+              }`}
+            >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -63,10 +75,10 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
               </span>
               <span className={isDark ? 'text-slate-600' : 'text-slate-400'}>•</span>
               <span className={`inline-flex items-center gap-1 text-xs ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                <MapPin className="w-3 h-3 text-indigo-500" />
+                <MapPin className="w-3.5 h-3.5 text-indigo-500" />
                 {personalInfo.location}
               </span>
-            </div>
+            </motion.div>
 
             {/* Interactive & Attractive Name Treatment for HARIHARAN */}
             <div className="space-y-1">
@@ -100,47 +112,66 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
             </div>
 
             {/* Headline */}
-            <p className={`font-display text-2xl sm:text-3xl font-semibold leading-snug ${
-              isDark ? 'text-slate-100' : 'text-slate-900'
-            }`}>
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25, duration: 0.6 }}
+              className={`font-display text-2xl sm:text-3xl font-semibold leading-snug ${
+                isDark ? 'text-slate-100' : 'text-slate-900'
+              }`}
+            >
               "{personalInfo.headline}"
-            </p>
+            </motion.p>
 
             {/* Concise Resume-based introduction */}
-            <p className={`text-sm sm:text-base leading-relaxed max-w-2xl ${
-              isDark ? 'text-slate-400' : 'text-slate-600'
-            }`}>
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.35, duration: 0.6 }}
+              className={`text-sm sm:text-base leading-relaxed max-w-2xl ${
+                isDark ? 'text-slate-400' : 'text-slate-600'
+              }`}
+            >
               Computer Science undergraduate at{' '}
               <span className={`font-semibold ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
                 Sri Eshwar College of Engineering
               </span>. 
               Hands-on experience architecting full-stack MERN applications, assisting with AWS cloud deployments, and designing autonomous agentic AI systems.
-            </p>
+            </motion.p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a
-                href="#projects"
-                onClick={handleExploreClick}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md hover:shadow-lg transition-all duration-300 group cursor-pointer"
-              >
-                <span>Explore My Work</span>
-                <ArrowDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
-              </a>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.45, duration: 0.6 }}
+              className="flex flex-wrap items-center gap-3 pt-2"
+            >
+              <MagneticButton strength={0.2}>
+                <a
+                  href="#projects"
+                  onClick={handleExploreClick}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md hover:shadow-lg transition-all duration-300 group cursor-pointer"
+                >
+                  <span>Explore My Work</span>
+                  <ArrowDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
+                </a>
+              </MagneticButton>
 
-              <button
-                type="button"
-                onClick={onOpenResume}
-                className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 shadow-sm cursor-pointer border ${
-                  isDark
-                    ? 'text-slate-200 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] border-white/[0.12]'
-                    : 'text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border-slate-300'
-                }`}
-              >
-                <FileText className="w-4 h-4 text-indigo-500" />
-                <span>View Resume</span>
-              </button>
-            </div>
+              <MagneticButton strength={0.2}>
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 shadow-sm cursor-pointer border ${
+                    isDark
+                      ? 'text-slate-200 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] border-white/[0.12]'
+                      : 'text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border-slate-300'
+                  }`}
+                >
+                  <FileText className="w-4 h-4 text-indigo-500" />
+                  <span>View Resume</span>
+                </button>
+              </MagneticButton>
+            </motion.div>
 
             {/* Recruiter Email / Contact Shortcut */}
             <div className={`pt-3 border-t flex flex-wrap items-center gap-3 text-xs ${
@@ -190,7 +221,7 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
               )}
             </div>
 
-          </div>
+          </motion.div>
 
           {/* Right Column: Hero Visual with Hariharan's Portrait & Orbital System */}
           <div className="lg:col-span-5 flex items-center justify-center">

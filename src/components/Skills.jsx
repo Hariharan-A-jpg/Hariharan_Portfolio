@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Terminal, Globe, Brain, Database, Cloud, Check, Code2 } from 'lucide-react';
 import { skillCategories } from '../data/portfolioData';
 import { useTheme } from '../context/themeContext';
+import AnimatedSection from './animations/AnimatedSection';
 
 export default function Skills() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -37,7 +39,7 @@ export default function Skills() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <AnimatedSection className="text-center max-w-3xl mx-auto mb-12">
           <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider mb-4 border ${
             isDark
               ? 'bg-purple-500/10 border-purple-500/20 text-purple-400'
@@ -57,16 +59,18 @@ export default function Skills() {
             Core engineering foundations, full-stack frameworks, databases, and deployment pipelines.
           </p>
           <div className="w-16 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 mx-auto mt-4 rounded-full" />
-        </div>
+        </AnimatedSection>
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+        <AnimatedSection delay={0.1} className="flex flex-wrap items-center justify-center gap-2 mb-12">
           {categories.map((cat) => {
             const isActive = activeCategory === cat;
             return (
-              <button
+              <motion.button
                 key={cat}
                 type="button"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer border ${
                   isActive
@@ -77,19 +81,20 @@ export default function Skills() {
                 }`}
               >
                 {cat}
-              </button>
+              </motion.button>
             );
           })}
-        </div>
+        </AnimatedSection>
 
         {/* Categories Stack */}
         <div className="space-y-10 max-w-6xl mx-auto">
-          {displayedCategories.map((catGroup) => {
+          {displayedCategories.map((catGroup, idx) => {
             const CategoryIcon = getCategoryIcon(catGroup.category);
 
             return (
-              <div
+              <AnimatedSection
                 key={catGroup.category}
+                delay={idx * 0.1}
                 className={`p-6 sm:p-8 rounded-2xl border transition-all ${
                   isDark
                     ? 'bg-[#0c1020]/70 border-white/[0.07] shadow-xl'
@@ -134,9 +139,10 @@ export default function Skills() {
                 {/* Skill Cards Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                   {catGroup.skills.map((skill) => (
-                    <div
+                    <motion.div
                       key={skill.name}
-                      className={`group p-4 rounded-xl border transition-all duration-200 hover:-translate-y-0.5 ${
+                      whileHover={{ y: -3, transition: { duration: 0.15 } }}
+                      className={`group p-4 rounded-xl border transition-all duration-200 ${
                         isDark
                           ? 'bg-[#080b16] border-white/[0.06] hover:border-indigo-500/40 hover:bg-[#0e1428]'
                           : 'bg-slate-50/80 border-slate-200/80 hover:bg-white hover:border-indigo-300 shadow-2xs hover:shadow-sm'
@@ -157,11 +163,11 @@ export default function Skills() {
                       }`}>
                         {skill.focus}
                       </p>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
 
-              </div>
+              </AnimatedSection>
             );
           })}
         </div>

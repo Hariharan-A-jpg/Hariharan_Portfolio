@@ -3,6 +3,7 @@ import ThemeProvider from './context/ThemeProvider';
 import { useTheme } from './context/themeContext';
 import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
+import BackgroundParticles3D from './components/three/BackgroundParticles3D';
 import Hero from './components/Hero';
 import About from './components/About';
 import Experience from './components/Experience';
@@ -29,6 +30,9 @@ function PortfolioContent() {
     }`}>
       {/* Top Scroll Indicator */}
       <ScrollProgress />
+
+      {/* 3D Background Particles Layer */}
+      <BackgroundParticles3D />
 
       {/* Navigation */}
       <Navbar onOpenResume={() => setResumeOpen(true)} />

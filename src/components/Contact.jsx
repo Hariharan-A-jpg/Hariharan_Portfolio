@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Mail, Phone, Copy, Check, Send, MessageSquare, Sparkles, ArrowRight } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon, LeetCodeIcon } from './BrandIcons';
 import { useTheme } from '../context/themeContext';
+import AnimatedSection from './animations/AnimatedSection';
+import MagneticButton from './animations/MagneticButton';
 
 export default function Contact() {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -69,7 +72,7 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
           <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider mb-4 border ${
             isDark
               ? 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400'
@@ -92,20 +95,23 @@ export default function Contact() {
           </p>
 
           <div className="w-16 h-1 bg-gradient-to-r from-indigo-500 to-cyan-400 mx-auto mt-6 rounded-full" />
-        </div>
+        </AnimatedSection>
 
         {/* Contact Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-6xl mx-auto">
           
           {/* Left Column: Direct Contact Info & Socials */}
-          <div className="lg:col-span-5 space-y-6">
+          <AnimatedSection delay={0.15} className="lg:col-span-5 space-y-6">
             
             {/* Email Card */}
-            <div className={`p-6 rounded-2xl border transition-all duration-300 shadow-sm group ${
-              isDark
-                ? 'bg-[#0c1020]/90 border-white/[0.08] hover:border-indigo-500/40'
-                : 'bg-white border-slate-200/90 hover:border-indigo-300 hover:shadow-md'
-            }`}>
+            <motion.div
+              whileHover={{ y: -3, transition: { duration: 0.2 } }}
+              className={`p-6 rounded-2xl border transition-all duration-300 shadow-sm group ${
+                isDark
+                  ? 'bg-[#0c1020]/90 border-white/[0.08] hover:border-indigo-500/40'
+                  : 'bg-white border-slate-200/90 hover:border-indigo-300 hover:shadow-md'
+              }`}
+            >
               <div className="flex items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-3">
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${
@@ -150,14 +156,17 @@ export default function Contact() {
                   ✓ Email copied to clipboard!
                 </span>
               )}
-            </div>
+            </motion.div>
 
             {/* Phone Card */}
-            <div className={`p-6 rounded-2xl border transition-all duration-300 shadow-sm group ${
-              isDark
-                ? 'bg-[#0c1020]/90 border-white/[0.08] hover:border-cyan-500/40'
-                : 'bg-white border-slate-200/90 hover:border-sky-300 hover:shadow-md'
-            }`}>
+            <motion.div
+              whileHover={{ y: -3, transition: { duration: 0.2 } }}
+              className={`p-6 rounded-2xl border transition-all duration-300 shadow-sm group ${
+                isDark
+                  ? 'bg-[#0c1020]/90 border-white/[0.08] hover:border-cyan-500/40'
+                  : 'bg-white border-slate-200/90 hover:border-sky-300 hover:shadow-md'
+              }`}
+            >
               <div className="flex items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-3">
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${
@@ -210,7 +219,7 @@ export default function Contact() {
                 <span className={isDark ? 'text-slate-600' : 'text-slate-300'}>•</span>
                 <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>Available 9 AM - 7 PM IST</span>
               </div>
-            </div>
+            </motion.div>
 
             {/* Professional Profiles */}
             <div className={`p-6 rounded-2xl border space-y-4 shadow-sm ${
@@ -317,10 +326,10 @@ export default function Contact() {
               </div>
             </div>
 
-          </div>
+          </AnimatedSection>
 
           {/* Right Column: Direct Message Form */}
-          <div className="lg:col-span-7">
+          <AnimatedSection delay={0.25} className="lg:col-span-7">
             <div className={`p-6 sm:p-8 rounded-2xl border shadow-sm h-full flex flex-col justify-between ${
               isDark
                 ? 'bg-[#0c1020]/90 border-white/[0.08]'
@@ -424,13 +433,15 @@ export default function Contact() {
                     />
                   </div>
 
-                  <button
-                    type="submit"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
-                  >
-                    <Send className="w-4 h-4" />
-                    <span>Send Inquiry</span>
-                  </button>
+                  <MagneticButton strength={0.2}>
+                    <button
+                      type="submit"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
+                    >
+                      <Send className="w-4 h-4" />
+                      <span>Send Inquiry</span>
+                    </button>
+                  </MagneticButton>
 
                   {formSubmitted && (
                     <p className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-medium pt-2 animate-fade-in">
@@ -447,7 +458,7 @@ export default function Contact() {
                 <span>Location: India (Open to remote / relocation)</span>
               </div>
             </div>
-          </div>
+          </AnimatedSection>
 
         </div>
 
