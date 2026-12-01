@@ -197,6 +197,22 @@ export default function Navbar({ onOpenResume, onOpenCommandPalette }) {
 
           {/* Mobile Menu & Theme Toggle */}
           <div className="flex sm:hidden items-center gap-2">
+            {onOpenCommandPalette && (
+              <button
+                type="button"
+                onClick={onOpenCommandPalette}
+                className={`p-2 rounded-lg border transition-colors ${
+                  isDark
+                    ? 'bg-white/[0.05] text-slate-300 border-white/[0.1]'
+                    : 'bg-white text-slate-700 border-slate-200 shadow-sm'
+                }`}
+                aria-label="Open Command Palette"
+                title="Quick Command Palette"
+              >
+                <Search className="w-4 h-4 text-indigo-500" />
+              </button>
+            )}
+
             <button
               type="button"
               onClick={toggleTheme}

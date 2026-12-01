@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, Award, Calendar, MapPin, BookOpen } from 'lucide-react';
+import { GraduationCap, Award, Calendar, MapPin, BookOpen, Trophy } from 'lucide-react';
 import { educationList, certifications } from '../data/portfolioData';
 import { useTheme } from '../context/themeContext';
 import AnimatedSection from './animations/AnimatedSection';
@@ -211,6 +211,49 @@ export default function EducationCerts() {
           </AnimatedSection>
 
         </div>
+
+        {/* Verified Achievement Spotlight */}
+        <AnimatedSection delay={0.3} className="mt-10">
+          <div className={`p-6 sm:p-7 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all ${
+            isDark
+              ? 'bg-gradient-to-r from-amber-500/10 via-[#0c1020] to-indigo-500/10 border-amber-500/30 shadow-lg'
+              : 'bg-gradient-to-r from-amber-50/90 via-white to-indigo-50/70 border-amber-200/90 shadow-sm'
+          }`}>
+            <div className="flex items-start sm:items-center gap-4">
+              <div className={`w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 ${
+                isDark
+                  ? 'bg-amber-500/15 border-amber-500/30 text-amber-400'
+                  : 'bg-amber-100/80 border-amber-300 text-amber-700'
+              }`}>
+                <Trophy className="w-6 h-6" />
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-1">
+                  <span className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full border font-semibold ${
+                    isDark
+                      ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                      : 'bg-amber-100 text-amber-800 border-amber-300'
+                  }`}>
+                    First Prize Award
+                  </span>
+                  <span className={`text-xs font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                    RVS Technical Campus
+                  </span>
+                </div>
+                <h4 className={`font-display font-bold text-base sm:text-lg ${
+                  isDark ? 'text-white' : 'text-slate-900'
+                }`}>
+                  Technical Project Symposium — Seamless Attendance Using AI
+                </h4>
+                <p className={`text-xs sm:text-sm mt-0.5 ${
+                  isDark ? 'text-slate-400' : 'text-slate-600'
+                }`}>
+                  Awarded 1st Prize for real-time edge face-recognition attendance automation on Raspberry Pi hardware.
+                </p>
+              </div>
+            </div>
+          </div>
+        </AnimatedSection>
 
       </div>
     </section>

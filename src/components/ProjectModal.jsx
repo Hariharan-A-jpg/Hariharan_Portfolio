@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { X, CheckCircle2, ArrowRight, Cpu, AlertCircle, Sparkles } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
 import { useTheme } from '../context/themeContext';
+import TechIcon from './TechIcon';
 
 export default function ProjectModal({ project, onClose }) {
   const { isDark } = useTheme();
@@ -230,13 +231,14 @@ export default function ProjectModal({ project, onClose }) {
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className={`text-xs font-mono px-3 py-1.5 rounded-lg border ${
+                className={`inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-lg border ${
                   isDark
                     ? 'bg-white/[0.04] text-slate-200 border-white/[0.08]'
                     : 'bg-slate-100 text-slate-700 border-slate-200'
                 }`}
               >
-                {tech}
+                <TechIcon name={tech} className="w-3.5 h-3.5" />
+                <span>{tech}</span>
               </span>
             ))}
           </div>
