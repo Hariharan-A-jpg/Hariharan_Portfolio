@@ -1,32 +1,31 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { ThemeContext } from './themeContext';
 
+/**
+ * Light-Theme-Only Provider
+ * Enforces the editorial light visual system across the entire portfolio.
+ */
 export default function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('portfolio-theme');
-    return saved ? saved : 'light';
-  });
-
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-      root.classList.remove('light');
-    } else {
-      root.classList.add('light');
-      root.classList.remove('dark');
+    root.classList.add('light');
+    root.classList.remove('dark');
+    try {
+      localStorage.setItem('portfolio-theme', 'light');
+    } catch {
+      // Ignore storage access errors
     }
-    localStorage.setItem('portfolio-theme', theme);
-  }, [theme]);
+  }, []);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  const value = {
+    theme: 'light',
+    setTheme: () => {},
+    toggleTheme: () => {},
+    isDark: false,
   };
 
-  const isDark = theme === 'dark';
-
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme, isDark }}>
+    <ThemeContext.Provider value={value}>
       {children}
     </ThemeContext.Provider>
   );

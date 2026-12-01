@@ -4,6 +4,7 @@ import { Terminal, Globe, Brain, Database, Cloud, Check, Code2 } from 'lucide-re
 import { skillCategories } from '../data/portfolioData';
 import { useTheme } from '../context/themeContext';
 import AnimatedSection from './animations/AnimatedSection';
+import SectionHeader from './ui/SectionHeader';
 
 export default function Skills() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -38,24 +39,13 @@ export default function Skills() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
-        <AnimatedSection className="text-center max-w-3xl mx-auto mb-12">
-          <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider mb-4 border ${isDark
-              ? 'bg-purple-500/10 border-purple-500/20 text-purple-400'
-              : 'bg-purple-50 border-purple-200 text-purple-700'
-            }`}>
-            <Brain className="w-3.5 h-3.5" />
-            <span>Technical Capabilities</span>
-          </div>
-          <h2 className={`font-display font-bold text-3xl sm:text-4xl tracking-tight ${isDark ? 'text-white' : 'text-slate-900'
-            }`}>
-            Skills &amp; Technologies
-          </h2>
-          <p className={`text-sm sm:text-base mt-3 ${isDark ? 'text-slate-400' : 'text-slate-600'
-            }`}>
-
-          </p>
-          <div className="w-16 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 mx-auto mt-4 rounded-full" />
-        </AnimatedSection>
+        <SectionHeader
+          eyebrow="Technical Capabilities"
+          icon={Brain}
+          title="Skills & Technologies"
+          subtitle="Core engineering foundations, full-stack frameworks, databases, and cloud deployment pipelines."
+          accentClass="bg-purple-50 border-purple-200/80 text-purple-700"
+        />
 
         {/* Filter Tabs */}
         <AnimatedSection delay={0.1} className="flex flex-wrap items-center justify-center gap-2 mb-12">
