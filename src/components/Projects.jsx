@@ -7,7 +7,7 @@ import AnimatedSection from './animations/AnimatedSection';
 import MagneticButton from './animations/MagneticButton';
 import TechIcon from './TechIcon';
 
-export default function Projects({ onOpenProject, selectedCategory }) {
+export default function Projects({ onOpenProject, selectedCategory, onSelectCategory }) {
   const [prevCategory, setPrevCategory] = useState(selectedCategory);
   const [activeIndex, setActiveIndex] = useState(() => {
     if (selectedCategory && selectedCategory !== 'All') {
@@ -17,6 +17,8 @@ export default function Projects({ onOpenProject, selectedCategory }) {
     return 0;
   });
   const { isDark } = useTheme();
+
+  const categories = ['All', ...new Set(projects.map((p) => p.category))];
 
   // Adjust activeIndex if selectedCategory changed from parent
   if (selectedCategory !== prevCategory) {
@@ -68,9 +70,40 @@ export default function Projects({ onOpenProject, selectedCategory }) {
           </h2>
           <p className={`text-sm sm:text-base mt-3 max-w-xl mx-auto ${isDark ? 'text-slate-400' : 'text-slate-600'
             }`}>
-
+            Explore intelligent applications through the interactive 3D showcase. Select any project to inspect live simulations, architecture, and outcomes.
           </p>
           <div className="w-16 h-1 bg-gradient-to-r from-cyan-500 to-indigo-500 mx-auto mt-4 rounded-full" />
+
+          {/* Interactive Category Filter Pills */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
+            {categories.map((cat) => {
+              const isCatActive = (selectedCategory || 'All') === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => {
+                    if (onSelectCategory) onSelectCategory(cat);
+                    if (cat === 'All') {
+                      setActiveIndex(0);
+                    } else {
+                      const idx = projects.findIndex((p) => p.category === cat);
+                      if (idx !== -1) setActiveIndex(idx);
+                    }
+                  }}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer border ${
+                    isCatActive
+                      ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm'
+                      : isDark
+                        ? 'bg-white/[0.04] text-slate-300 border-white/[0.08] hover:border-indigo-400/50'
+                        : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-700 shadow-2xs'
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
         </AnimatedSection>
 
         {/* 3D CYLINDRICAL CAROUSEL (Inspired by Reference Design) */}

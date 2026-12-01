@@ -1,4 +1,4 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import ThemeProvider from './context/ThemeProvider';
 import { useTheme } from './context/themeContext';
 import PortfolioPreloader from './components/PortfolioPreloader';
@@ -6,6 +6,7 @@ import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
 import CustomCursor from './components/animations/CustomCursor';
 import Hero from './components/Hero';
+import TechMarquee from './components/TechMarquee';
 import About from './components/About';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
@@ -19,12 +20,25 @@ const BackgroundParticles3D = lazy(() => import('./components/three/BackgroundPa
 const SpiderAssistant = lazy(() => import('./components/chatbot/SpiderAssistant'));
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const ResumeModal = lazy(() => import('./components/ResumeModal'));
+const CommandPalette = lazy(() => import('./components/CommandPalette'));
 
 function PortfolioContent() {
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const { isDark } = useTheme();
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   return (
     <div className={`relative min-h-screen transition-colors duration-300 ${
@@ -47,7 +61,10 @@ function PortfolioContent() {
       </Suspense>
 
       {/* Navigation */}
-      <Navbar onOpenResume={() => setResumeOpen(true)} />
+      <Navbar
+        onOpenResume={() => setResumeOpen(true)}
+        onOpenCommandPalette={() => setCommandOpen(true)}
+      />
 
       {/* Main Content Sections */}
       <main>
@@ -55,6 +72,7 @@ function PortfolioContent() {
           onOpenResume={() => setResumeOpen(true)}
           onSelectCategory={(cat) => setSelectedCategory(cat)}
         />
+        <TechMarquee />
         <About />
         <Experience />
         <Projects
@@ -87,6 +105,12 @@ function PortfolioContent() {
         <ResumeModal
           isOpen={resumeOpen}
           onClose={() => setResumeOpen(false)}
+        />
+        <CommandPalette
+          isOpen={commandOpen}
+          onClose={() => setCommandOpen(false)}
+          onOpenResume={() => setResumeOpen(true)}
+          onOpenProject={(proj) => setActiveProject(proj)}
         />
       </Suspense>
     </div>

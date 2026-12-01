@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, FileText, Send, Sparkles, Sun, Moon } from 'lucide-react';
+import { Menu, X, FileText, Send, Sparkles, Sun, Moon, Search } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { personalInfo } from '../data/portfolioData';
 import { useTheme } from '../context/themeContext';
 
-export default function Navbar({ onOpenResume }) {
+export default function Navbar({ onOpenResume, onOpenCommandPalette }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -135,6 +135,28 @@ export default function Navbar({ onOpenResume }) {
 
           {/* Action CTAs & Theme Toggle */}
           <div className="hidden sm:flex items-center gap-2.5">
+            {/* Command Palette Trigger */}
+            {onOpenCommandPalette && (
+              <button
+                type="button"
+                onClick={onOpenCommandPalette}
+                className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl border text-xs font-mono transition-all duration-200 cursor-pointer ${
+                  isDark
+                    ? 'bg-white/[0.04] hover:bg-white/[0.09] text-slate-300 border-white/[0.1]'
+                    : 'bg-white hover:bg-slate-50 text-slate-600 border-slate-200 shadow-sm'
+                }`}
+                title="Quick Command Palette (Ctrl+K)"
+                aria-label="Open Command Palette"
+              >
+                <Search className="w-3.5 h-3.5 text-indigo-500" />
+                <span className={`px-1.5 py-0.5 text-[10px] rounded border ${
+                  isDark ? 'bg-white/[0.06] border-white/[0.1] text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-500'
+                }`}>
+                  Ctrl K
+                </span>
+              </button>
+            )}
+
             {/* Theme Toggle Button */}
             <button
               type="button"
