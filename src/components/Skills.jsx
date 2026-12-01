@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Terminal, Globe, Brain, Database, Cloud, Check, Code2 } from 'lucide-react';
+import { Terminal, Globe, Brain, Database, Cloud, Code2 } from 'lucide-react';
 import { skillCategories } from '../data/portfolioData';
 import { useTheme } from '../context/themeContext';
 import AnimatedSection from './animations/AnimatedSection';
-import SectionHeader from './ui/SectionHeader';
+import TechIcon from './TechIcon';
 
 export default function Skills() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -39,13 +39,24 @@ export default function Skills() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
-        <SectionHeader
-          eyebrow="Technical Capabilities"
-          icon={Brain}
-          title="Skills & Technologies"
-          subtitle="Core engineering foundations, full-stack frameworks, databases, and cloud deployment pipelines."
-          accentClass="bg-purple-50 border-purple-200/80 text-purple-700"
-        />
+        <AnimatedSection className="text-center max-w-3xl mx-auto mb-12">
+          <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider mb-4 border ${isDark
+              ? 'bg-purple-500/10 border-purple-500/20 text-purple-400'
+              : 'bg-purple-50 border-purple-200 text-purple-700'
+            }`}>
+            <Brain className="w-3.5 h-3.5" />
+            <span>Technical Capabilities</span>
+          </div>
+          <h2 className={`font-display font-bold text-3xl sm:text-4xl tracking-tight ${isDark ? 'text-white' : 'text-slate-900'
+            }`}>
+            Skills &amp; Technologies
+          </h2>
+          <p className={`text-sm sm:text-base mt-3 ${isDark ? 'text-slate-400' : 'text-slate-600'
+            }`}>
+
+          </p>
+          <div className="w-16 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 mx-auto mt-4 rounded-full" />
+        </AnimatedSection>
 
         {/* Filter Tabs */}
         <AnimatedSection delay={0.1} className="flex flex-wrap items-center justify-center gap-2 mb-12">
@@ -126,14 +137,22 @@ export default function Skills() {
                           : 'bg-slate-50/80 border-slate-200/80 hover:bg-white hover:border-indigo-300 shadow-2xs hover:shadow-sm'
                         }`}
                     >
-                      <div className="flex items-center justify-between mb-1.5">
-                        <span className={`font-display font-semibold text-sm transition-colors ${isDark
-                            ? 'text-white group-hover:text-indigo-300'
-                            : 'text-slate-900 group-hover:text-indigo-600'
+                      <div className="flex items-center justify-between gap-3 mb-2">
+                        <div className="flex items-center gap-2.5">
+                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center border shrink-0 ${
+                            isDark
+                              ? 'bg-white/[0.04] border-white/[0.08]'
+                              : 'bg-white border-slate-200/90 shadow-2xs'
                           }`}>
-                          {skill.name}
-                        </span>
-                        <Check className="w-3.5 h-3.5 text-indigo-500 opacity-70 group-hover:opacity-100 transition-opacity" />
+                            <TechIcon name={skill.name} className="w-5 h-5" />
+                          </div>
+                          <span className={`font-display font-semibold text-sm transition-colors ${isDark
+                              ? 'text-white group-hover:text-indigo-300'
+                              : 'text-slate-900 group-hover:text-indigo-600'
+                            }`}>
+                            {skill.name}
+                          </span>
+                        </div>
                       </div>
                       <p className={`text-xs leading-relaxed font-sans ${isDark ? 'text-slate-400' : 'text-slate-600'
                         }`}>

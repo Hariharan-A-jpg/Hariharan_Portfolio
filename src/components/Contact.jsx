@@ -1,38 +1,25 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Mail, Phone, Copy, Check, Send, MessageSquare, Sparkles, ArrowRight, AlertCircle } from 'lucide-react';
+import { Mail, Phone, Copy, Check, Send, MessageSquare, Sparkles, ArrowRight } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon, LeetCodeIcon } from './BrandIcons';
 import { useTheme } from '../context/themeContext';
 import AnimatedSection from './animations/AnimatedSection';
 import MagneticButton from './animations/MagneticButton';
-import SectionHeader from './ui/SectionHeader';
-
-const contactSchema = z.object({
-  name: z.string().trim().min(2, 'Please enter at least 2 characters.'),
-  email: z.string().trim().email('Please enter a valid email address.'),
-  subject: z.string().trim().max(120, 'Subject is too long.').optional(),
-  message: z.string().trim().min(10, 'Please provide at least 10 characters of context.'),
-});
 
 export default function Contact() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const { isDark } = useTheme();
-  const [formSubmitted, setFormSubmitted] = useState(false);
 
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isSubmitting },
-  } = useForm({
-    resolver: zodResolver(contactSchema),
-    defaultValues: { name: '', email: '', subject: '', message: '' },
+  // Form state
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
   });
+  const [formSubmitted, setFormSubmitted] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
@@ -54,18 +41,22 @@ export default function Contact() {
     }
   };
 
-  const onSubmit = (data) => {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) return;
+
+    // Generate prefilled mailto
     const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(
-      data.subject || `Inquiry from ${data.name}`
+      formData.subject || `Inquiry from ${formData.name}`
     )}&body=${encodeURIComponent(
-      `Name: ${data.name}\nEmail: ${data.email}\n\nMessage:\n${data.message}`
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
     )}`;
 
-    window.location.assign(mailtoUrl);
+    window.location.href = mailtoUrl;
     setFormSubmitted(true);
     setTimeout(() => {
       setFormSubmitted(false);
-      reset();
+      setFormData({ name: '', email: '', subject: '', message: '' });
     }, 4000);
   };
 
@@ -81,12 +72,30 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <SectionHeader
-          eyebrow="Get In Touch"
-          icon={Sparkles}
-          title="Have a project or opportunity in mind?"
-          subtitle="Open to software engineering internships, full-stack developer roles, and AI/ML collaborations."
-        />
+        <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
+          <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider mb-4 border ${
+            isDark
+              ? 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400'
+              : 'bg-indigo-50 border-indigo-200 text-indigo-700'
+          }`}>
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Get In Touch</span>
+          </div>
+          
+          <h2 className={`font-display font-extrabold text-3xl sm:text-5xl tracking-tight ${
+            isDark ? 'text-white' : 'text-slate-900'
+          }`}>
+            Have a project or opportunity in mind?
+          </h2>
+
+          <p className={`text-base sm:text-lg mt-4 max-w-xl mx-auto leading-relaxed ${
+            isDark ? 'text-slate-400' : 'text-slate-600'
+          }`}>
+           
+          </p>
+
+          <div className="w-16 h-1 bg-gradient-to-r from-indigo-500 to-cyan-400 mx-auto mt-6 rounded-full" />
+        </AnimatedSection>
 
         {/* Contact Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-6xl mx-auto">
@@ -338,108 +347,104 @@ export default function Contact() {
                   
                 </p>
 
-                <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-mono mb-1.5 text-slate-600 font-medium" htmlFor="contact-name">
+                      <label className={`block text-xs font-mono mb-1.5 ${
+                        isDark ? 'text-slate-400' : 'text-slate-600 font-medium'
+                      }`} htmlFor="contact-name">
                         Your Name *
                       </label>
                       <input
                         id="contact-name"
                         type="text"
-                        aria-invalid={Boolean(errors.name)}
-                        {...register('name')}
+                        required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Alex Morgan"
-                        className={`w-full px-4 py-3 rounded-xl border text-sm font-sans transition-colors bg-slate-50 focus:bg-white text-slate-900 placeholder-slate-400 ${
-                          errors.name ? 'border-rose-400 focus:border-rose-500' : 'border-slate-200 focus:border-indigo-500'
+                        className={`w-full px-4 py-3 rounded-xl border text-sm font-sans transition-colors ${
+                          isDark
+                            ? 'bg-black/40 border-white/[0.08] focus:border-indigo-500 text-white placeholder-slate-600'
+                            : 'bg-slate-50 border-slate-200 focus:bg-white focus:border-indigo-500 text-slate-900 placeholder-slate-400'
                         }`}
                       />
-                      {errors.name && (
-                        <p role="alert" className="mt-1 text-xs text-rose-600 flex items-center gap-1">
-                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                          <span>{errors.name.message}</span>
-                        </p>
-                      )}
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono mb-1.5 text-slate-600 font-medium" htmlFor="contact-email">
+                      <label className={`block text-xs font-mono mb-1.5 ${
+                        isDark ? 'text-slate-400' : 'text-slate-600 font-medium'
+                      }`} htmlFor="contact-email">
                         Your Work Email *
                       </label>
                       <input
                         id="contact-email"
                         type="email"
-                        aria-invalid={Boolean(errors.email)}
-                        {...register('email')}
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="e.g. alex@company.com"
-                        className={`w-full px-4 py-3 rounded-xl border text-sm font-sans transition-colors bg-slate-50 focus:bg-white text-slate-900 placeholder-slate-400 ${
-                          errors.email ? 'border-rose-400 focus:border-rose-500' : 'border-slate-200 focus:border-indigo-500'
+                        className={`w-full px-4 py-3 rounded-xl border text-sm font-sans transition-colors ${
+                          isDark
+                            ? 'bg-black/40 border-white/[0.08] focus:border-indigo-500 text-white placeholder-slate-600'
+                            : 'bg-slate-50 border-slate-200 focus:bg-white focus:border-indigo-500 text-slate-900 placeholder-slate-400'
                         }`}
                       />
-                      {errors.email && (
-                        <p role="alert" className="mt-1 text-xs text-rose-600 flex items-center gap-1">
-                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                          <span>{errors.email.message}</span>
-                        </p>
-                      )}
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono mb-1.5 text-slate-600 font-medium" htmlFor="contact-subject">
+                    <label className={`block text-xs font-mono mb-1.5 ${
+                      isDark ? 'text-slate-400' : 'text-slate-600 font-medium'
+                    }`} htmlFor="contact-subject">
                       Subject / Topic
                     </label>
                     <input
                       id="contact-subject"
                       type="text"
-                      aria-invalid={Boolean(errors.subject)}
-                      {...register('subject')}
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       placeholder="e.g. Full-Stack / AI Developer Role"
-                      className="w-full px-4 py-3 rounded-xl border text-sm font-sans transition-colors bg-slate-50 border-slate-200 focus:bg-white focus:border-indigo-500 text-slate-900 placeholder-slate-400"
+                      className={`w-full px-4 py-3 rounded-xl border text-sm font-sans transition-colors ${
+                        isDark
+                          ? 'bg-black/40 border-white/[0.08] focus:border-indigo-500 text-white placeholder-slate-600'
+                          : 'bg-slate-50 border-slate-200 focus:bg-white focus:border-indigo-500 text-slate-900 placeholder-slate-400'
+                      }`}
                     />
-                    {errors.subject && (
-                      <p role="alert" className="mt-1 text-xs text-rose-600 flex items-center gap-1">
-                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                        <span>{errors.subject.message}</span>
-                      </p>
-                    )}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono mb-1.5 text-slate-600 font-medium" htmlFor="contact-message">
+                    <label className={`block text-xs font-mono mb-1.5 ${
+                      isDark ? 'text-slate-400' : 'text-slate-600 font-medium'
+                    }`} htmlFor="contact-message">
                       Project or Role Details *
                     </label>
                     <textarea
                       id="contact-message"
+                      required
                       rows={5}
-                      aria-invalid={Boolean(errors.message)}
-                      {...register('message')}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Share details about the role, project requirements, or team opportunity..."
-                      className={`w-full px-4 py-3 rounded-xl border text-sm font-sans transition-colors resize-none bg-slate-50 focus:bg-white text-slate-900 placeholder-slate-400 ${
-                        errors.message ? 'border-rose-400 focus:border-rose-500' : 'border-slate-200 focus:border-indigo-500'
+                      className={`w-full px-4 py-3 rounded-xl border text-sm font-sans transition-colors resize-none ${
+                        isDark
+                          ? 'bg-black/40 border-white/[0.08] focus:border-indigo-500 text-white placeholder-slate-600'
+                          : 'bg-slate-50 border-slate-200 focus:bg-white focus:border-indigo-500 text-slate-900 placeholder-slate-400'
                       }`}
                     />
-                    {errors.message && (
-                      <p role="alert" className="mt-1 text-xs text-rose-600 flex items-center gap-1">
-                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                        <span>{errors.message.message}</span>
-                      </p>
-                    )}
                   </div>
 
                   <MagneticButton strength={0.2}>
                     <button
                       type="submit"
-                      disabled={isSubmitting}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
                     >
                       <Send className="w-4 h-4" />
-                      <span>{isSubmitting ? 'Preparing...' : 'Send Inquiry'}</span>
+                      <span>Send Inquiry</span>
                     </button>
                   </MagneticButton>
 
                   {formSubmitted && (
-                    <p role="status" className="text-xs font-mono text-emerald-600 font-medium pt-2 animate-fade-in">
+                    <p className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-medium pt-2 animate-fade-in">
                       ✓ Opening your email client to dispatch the message directly!
                     </p>
                   )}

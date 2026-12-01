@@ -5,7 +5,7 @@ import { useTheme } from '../context/themeContext';
 import ProjectLivePreview from './ProjectLivePreview';
 import AnimatedSection from './animations/AnimatedSection';
 import MagneticButton from './animations/MagneticButton';
-import SectionHeader from './ui/SectionHeader';
+import TechIcon from './TechIcon';
 
 export default function Projects({ onOpenProject, selectedCategory }) {
   const [prevCategory, setPrevCategory] = useState(selectedCategory);
@@ -54,13 +54,24 @@ export default function Projects({ onOpenProject, selectedCategory }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
-        <SectionHeader
-          eyebrow="Interactive 3D Project Stage"
-          icon={Sparkles}
-          title="Featured Engineering Showcase"
-          subtitle="Select any project in the 3D stage to inspect live previews, problem statements, architectures, and outcomes."
-          accentClass="bg-sky-50 border-sky-200/80 text-sky-700"
-        />
+        <AnimatedSection className="text-center max-w-3xl mx-auto mb-10">
+          <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider mb-4 border ${isDark
+              ? 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400'
+              : 'bg-sky-50 border-sky-200 text-sky-700'
+            }`}>
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Interactive 3D Project Stage</span>
+          </div>
+          <h2 className={`font-display font-extrabold text-3xl sm:text-5xl tracking-tight ${isDark ? 'text-white' : 'text-slate-900'
+            }`}>
+            Featured Engineering Showcase
+          </h2>
+          <p className={`text-sm sm:text-base mt-3 max-w-xl mx-auto ${isDark ? 'text-slate-400' : 'text-slate-600'
+            }`}>
+
+          </p>
+          <div className="w-16 h-1 bg-gradient-to-r from-cyan-500 to-indigo-500 mx-auto mt-4 rounded-full" />
+        </AnimatedSection>
 
         {/* 3D CYLINDRICAL CAROUSEL (Inspired by Reference Design) */}
         <AnimatedSection delay={0.15} className="relative w-full max-w-5xl mx-auto h-[260px] sm:h-[300px] flex items-center justify-center select-none perspective-[1200px]">
@@ -280,12 +291,13 @@ export default function Projects({ onOpenProject, selectedCategory }) {
                     {activeProject.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className={`text-xs font-mono px-3 py-1.5 rounded-lg border transition-colors ${isDark
+                        className={`inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-lg border transition-colors ${isDark
                             ? 'bg-white/[0.04] text-slate-200 border-white/[0.08] hover:border-indigo-400/50'
                             : 'bg-slate-100 text-slate-800 border-slate-200 hover:border-indigo-300'
                           }`}
                       >
-                        {tech}
+                        <TechIcon name={tech} className="w-3.5 h-3.5" />
+                        <span>{tech}</span>
                       </span>
                     ))}
                   </div>

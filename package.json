@@ -7,7 +7,6 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "test": "vitest run",
     "preview": "vite preview"
   },
   "dependencies": {

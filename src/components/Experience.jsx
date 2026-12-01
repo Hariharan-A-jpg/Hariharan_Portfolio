@@ -4,7 +4,7 @@ import { Building2, CheckCircle2, Sparkles } from 'lucide-react';
 import { experiences } from '../data/portfolioData';
 import { useTheme } from '../context/themeContext';
 import AnimatedSection from './animations/AnimatedSection';
-import SectionHeader from './ui/SectionHeader';
+import TechIcon from './TechIcon';
 
 export default function Experience() {
   const [selectedExp, setSelectedExp] = useState(experiences[0].id);
@@ -17,13 +17,27 @@ export default function Experience() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <SectionHeader
-          eyebrow="Work & Applied Projects"
-          icon={Building2}
-          title="Industry Experience"
-          subtitle="Hands-on full-stack development, AWS cloud infrastructure assistance, and autonomous agent systems."
-          accentClass="bg-blue-50 border-blue-200/80 text-blue-700"
-        />
+        <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
+          <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider mb-4 border ${
+            isDark
+              ? 'bg-blue-500/10 border-blue-500/20 text-blue-400'
+              : 'bg-blue-50 border-blue-200 text-blue-700'
+          }`}>
+            <Building2 className="w-3.5 h-3.5" />
+            <span>Work &amp; Applied Projects</span>
+          </div>
+          <h2 className={`font-display font-bold text-3xl sm:text-4xl tracking-tight ${
+            isDark ? 'text-white' : 'text-slate-900'
+          }`}>
+            Industry Experience
+          </h2>
+          <p className={`text-sm sm:text-base mt-3 ${
+            isDark ? 'text-slate-400' : 'text-slate-600'
+          }`}>
+            Hands-on full-stack development, AWS cloud infrastructure assistance, and autonomous agent systems.
+          </p>
+          <div className="w-16 h-1 bg-gradient-to-r from-blue-500 to-indigo-500 mx-auto mt-4 rounded-full" />
+        </AnimatedSection>
 
         {/* Experience Cards / Timeline */}
         <div className="max-w-5xl mx-auto space-y-8">
@@ -150,13 +164,14 @@ export default function Experience() {
                   {exp.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className={`text-xs font-mono px-2.5 py-1 rounded-md border transition-colors ${
+                      className={`inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-md border transition-colors ${
                         isDark
                           ? 'bg-white/[0.04] text-slate-300 border-white/[0.07] hover:border-white/[0.2]'
                           : 'bg-slate-100 text-slate-700 border-slate-200 hover:border-slate-300'
                       }`}
                     >
-                      {tech}
+                      <TechIcon name={tech} className="w-3.5 h-3.5" />
+                      <span>{tech}</span>
                     </span>
                   ))}
                 </div>

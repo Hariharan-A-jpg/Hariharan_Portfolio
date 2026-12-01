@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, FileText, Send, Sparkles } from 'lucide-react';
+import { Menu, X, FileText, Send, Sparkles, Sun, Moon } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { personalInfo } from '../data/portfolioData';
+import { useTheme } from '../context/themeContext';
 
 export default function Navbar({ onOpenResume }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const isDark = false;
+  const { toggleTheme, isDark } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -132,33 +133,69 @@ export default function Navbar({ onOpenResume }) {
             })}
           </nav>
 
-          {/* Action CTAs */}
+          {/* Action CTAs & Theme Toggle */}
           <div className="hidden sm:flex items-center gap-2.5">
+            {/* Theme Toggle Button */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className={`p-2 rounded-xl border transition-all duration-200 cursor-pointer ${
+                isDark
+                  ? 'bg-white/[0.05] hover:bg-white/[0.1] text-amber-300 border-white/[0.1]'
+                  : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200 shadow-sm'
+              }`}
+              title={isDark ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
+              aria-label="Toggle theme"
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4 text-indigo-600" />}
+            </button>
+
             <button
               type="button"
               onClick={onOpenResume}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 shadow-xs cursor-pointer border text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border-slate-200"
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 shadow-sm cursor-pointer border ${
+                isDark
+                  ? 'text-slate-300 hover:text-white bg-white/[0.05] hover:bg-white/[0.09] border-white/[0.1]'
+                  : 'text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border-slate-200'
+              }`}
             >
-              <FileText className="w-3.5 h-3.5 text-indigo-600" />
+              <FileText className="w-3.5 h-3.5 text-indigo-500" />
               <span>Resume</span>
             </button>
 
             <a
               href="#contact"
               onClick={(e) => handleLinkClick(e, '#contact')}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-xs hover:shadow-sm transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm hover:shadow transition-all duration-200 cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Let's Talk</span>
             </a>
           </div>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile Menu & Theme Toggle */}
           <div className="flex sm:hidden items-center gap-2">
             <button
               type="button"
+              onClick={toggleTheme}
+              className={`p-2 rounded-lg border transition-colors ${
+                isDark
+                  ? 'bg-white/[0.05] text-amber-300 border-white/[0.1]'
+                  : 'bg-white text-slate-700 border-slate-200 shadow-sm'
+              }`}
+              aria-label="Toggle theme"
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4 text-indigo-600" />}
+            </button>
+
+            <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg border transition-colors text-slate-600 hover:text-slate-900 bg-white border-slate-200 shadow-xs"
+              className={`p-2 rounded-lg border transition-colors ${
+                isDark
+                  ? 'text-slate-400 hover:text-white bg-white/[0.05] border-white/[0.08]'
+                  : 'text-slate-600 hover:text-slate-900 bg-white border-slate-200 shadow-sm'
+              }`}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >

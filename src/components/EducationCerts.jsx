@@ -4,7 +4,6 @@ import { GraduationCap, Award, Calendar, MapPin, BookOpen } from 'lucide-react';
 import { educationList, certifications } from '../data/portfolioData';
 import { useTheme } from '../context/themeContext';
 import AnimatedSection from './animations/AnimatedSection';
-import SectionHeader from './ui/SectionHeader';
 
 export default function EducationCerts() {
   const { isDark } = useTheme();
@@ -14,13 +13,27 @@ export default function EducationCerts() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <SectionHeader
-          eyebrow="Academic & Professional Growth"
-          icon={GraduationCap}
-          title="Education & Certifications"
-          subtitle="Academic degree, secondary schooling, and industry-recognized certifications."
-          accentClass="bg-emerald-50 border-emerald-200/80 text-emerald-700"
-        />
+        <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
+          <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider mb-4 border ${
+            isDark
+              ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
+              : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+          }`}>
+            <GraduationCap className="w-3.5 h-3.5" />
+            <span>Academic &amp; Professional Growth</span>
+          </div>
+          <h2 className={`font-display font-bold text-3xl sm:text-4xl tracking-tight ${
+            isDark ? 'text-white' : 'text-slate-900'
+          }`}>
+            Education &amp; Certifications
+          </h2>
+          <p className={`text-sm sm:text-base mt-3 ${
+            isDark ? 'text-slate-400' : 'text-slate-600'
+          }`}>
+            
+          </p>
+          <div className="w-16 h-1 bg-gradient-to-r from-emerald-500 to-indigo-500 mx-auto mt-4 rounded-full" />
+        </AnimatedSection>
 
         {/* 2-Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
