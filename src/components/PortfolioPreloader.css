@@ -1,21 +1,26 @@
 /* Cinematic Dialogue Intro Styles */
 .cinematic-overlay {
   will-change: transform, opacity;
-  background-color: #06080e;
+  background-color: #f8fafc;
 }
 
 .cinematic-spotlight {
   pointer-events: none;
-  background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(85, 64, 255, 0.12), transparent 60%);
+  background: radial-gradient(
+    560px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(79, 70, 229, 0.08),
+    rgba(2, 132, 199, 0.04) 40%,
+    transparent 70%
+  );
   transition: opacity 0.3s ease;
 }
 
 .cinematic-vignette {
-  background: radial-gradient(ellipse at center, transparent 30%, rgba(6, 8, 14, 0.85) 100%);
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(226, 232, 240, 0.45) 100%);
 }
 
 .cinematic-highlight {
-  background: linear-gradient(135deg, #a78bfa 0%, #38bdf8 50%, #818cf8 100%);
+  background: linear-gradient(135deg, #4f46e5 0%, #0284c7 60%, #6366f1 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

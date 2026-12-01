@@ -1,7 +1,8 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useEffect, useState, lazy, Suspense } from 'react';
 import { Layers, Cpu, Bot, CheckCircle2 } from 'lucide-react';
 import { useTheme } from '../context/themeContext';
-import Hero3DCanvas from './three/Hero3DCanvas';
+
+const Hero3DCanvas = lazy(() => import('./three/Hero3DCanvas'));
 
 export default function HeroVisual({ onSelectCapability }) {
   const canvasRef = useRef(null);
@@ -172,7 +173,9 @@ export default function HeroVisual({ onSelectCapability }) {
 
       {/* 3D Geometric Scene (Three.js / R3F / Drei) */}
       <div className="absolute inset-0 pointer-events-none z-0 flex items-center justify-center opacity-70">
-        <Hero3DCanvas />
+        <Suspense fallback={null}>
+          <Hero3DCanvas />
+        </Suspense>
       </div>
 
       {/* Central Portrait Card of Hariharan A */}

@@ -10,6 +10,22 @@
   --color-brand-purple: #9333ea;
 }
 
+:root {
+  --surface-bg: #f8fafc;
+  --surface-card: #ffffff;
+  --surface-muted: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-subtle: #e2e8f0;
+  --accent-indigo: #4f46e5;
+  --accent-sky: #0284c7;
+  --radius-card: 1.25rem;
+  --radius-pill: 9999px;
+  --shadow-card: 0 4px 20px -4px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 14px 32px -8px rgba(79, 70, 229, 0.14);
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Light Theme (Default) */
 html.light {
   color-scheme: light;

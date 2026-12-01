@@ -1,22 +1,24 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import ThemeProvider from './context/ThemeProvider';
 import { useTheme } from './context/themeContext';
 import PortfolioPreloader from './components/PortfolioPreloader';
 import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
-import BackgroundParticles3D from './components/three/BackgroundParticles3D';
+import CustomCursor from './components/animations/CustomCursor';
 import Hero from './components/Hero';
 import About from './components/About';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
-import ProjectModal from './components/ProjectModal';
 import Skills from './components/Skills';
 import EducationCerts from './components/EducationCerts';
 import Contact from './components/Contact';
-import ResumeModal from './components/ResumeModal';
 import BackToTop from './components/BackToTop';
-import SpiderAssistant from './components/chatbot/SpiderAssistant';
 import Footer from './components/Footer';
+
+const BackgroundParticles3D = lazy(() => import('./components/three/BackgroundParticles3D'));
+const SpiderAssistant = lazy(() => import('./components/chatbot/SpiderAssistant'));
+const ProjectModal = lazy(() => import('./components/ProjectModal'));
+const ResumeModal = lazy(() => import('./components/ResumeModal'));
 
 function PortfolioContent() {
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -33,11 +35,16 @@ function PortfolioContent() {
       {/* Premium Full-Screen Opening Intro / Preloader Animation */}
       <PortfolioPreloader />
 
+      {/* Interactive Custom Cursor */}
+      <CustomCursor />
+
       {/* Top Scroll Indicator */}
       <ScrollProgress />
 
       {/* 3D Background Particles Layer */}
-      <BackgroundParticles3D />
+      <Suspense fallback={null}>
+        <BackgroundParticles3D />
+      </Suspense>
 
       {/* Navigation */}
       <Navbar onOpenResume={() => setResumeOpen(true)} />
@@ -67,18 +74,21 @@ function PortfolioContent() {
       <BackToTop />
 
       {/* 3D Spider-Man-Inspired AI Assistant */}
-      <SpiderAssistant />
+      <Suspense fallback={null}>
+        <SpiderAssistant />
+      </Suspense>
 
       {/* Modals */}
-      <ProjectModal
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-      />
-
-      <ResumeModal
-        isOpen={resumeOpen}
-        onClose={() => setResumeOpen(false)}
-      />
+      <Suspense fallback={null}>
+        <ProjectModal
+          project={activeProject}
+          onClose={() => setActiveProject(null)}
+        />
+        <ResumeModal
+          isOpen={resumeOpen}
+          onClose={() => setResumeOpen(false)}
+        />
+      </Suspense>
     </div>
   );
 }
