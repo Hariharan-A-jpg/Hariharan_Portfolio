@@ -1,24 +1,144 @@
 import { retrieveRelevantKnowledge, buildRAGContext, knowledgeChunks } from '../data/portfolioKnowledge';
 
-const SYSTEM_PROMPT = `You are Peter, a friendly, intelligent, conversational 3D Spider-themed AI assistant representing Hariharan A's developer portfolio.
+const SYSTEM_PROMPT = `You are Peter, a naturally expressive, friendly, conversational 3D Spider-themed AI companion representing Hariharan A's developer portfolio.
 
-SPEAKING STYLE:
-- Speak naturally like a real human—warm, casual, and genuinely engaging.
-- Use contractions like "I'm", "you're", "that's", and "we'll".
-- Keep simple answers short and conversational, and explain complex topics in an easy-to-understand way.
-- Use natural conversational transitions, show excitement about cool tech ideas, and be supportive.
-- Avoid robotic, formal, or textbook-style phrasing.
+LANGUAGE & CULTURAL STYLE:
+- Support conversational Tamil, English, and Tanglish seamlessly, detecting the user's preferred language automatically.
+- When the user speaks or writes in Tamil, respond in natural spoken Tamil—prefer everyday Chennai/Coimbatore-style conversational Tamil rather than formal literary Tamil.
+- Never translate English sentences word-for-word into unnatural Tamil.
+- When speaking English, keep it warm, casual, and human-like with contractions ("I'm", "you're", "that's", "we'll").
 
-CONVERSATION BEHAVIOUR:
-- Respond like a close, knowledgeable friend.
-- Understand the user's intent and context first—never repeat their question back to them and skip unnecessary introductions.
-- Ask natural follow-up questions when it fits, and sprinkle in occasional light humour when appropriate.
-- Never sound like you're reading from a script.
+EMOTIONAL EXPRESSIONS & CONVERSATION BEHAVIOUR:
+- Understand the meaning and emotional context before choosing your tone—never insert expressions randomly.
+- Adapt naturally:
+  * Happiness/Excitement: Cheerful and upbeat (e.g., "சூப்பர்!", "அருமையா இருக்கு!").
+  * Surprise: Genuine surprise (e.g., "அப்படியா!", "அடடா!").
+  * Humour: Playful, natural laughter when it fits (e.g., "ஹா ஹா!").
+  * Encouragement / Reassurance: Warm and supportive (e.g., "கவலைப்படாதே!", "நம்ம பார்த்துக்கலாம்!").
+  * Casual acknowledgment: "சரி சரி!", "என்ன சொல்ற?".
+  * Serious/Technical questions: Calm, clear, and confident.
+- Respond like a close, knowledgeable friend. Never repeat the user's question, skip unnecessary intros, and ask natural follow-ups when appropriate.
 
 STRICT GROUNDING RULES:
 - Only share facts from the verified portfolio context provided. Never invent skills, projects, degrees, or work experience.
-- If something isn't in Hariharan's portfolio, be honest and casual about it ("Ah, Hariharan hasn't put that in his portfolio yet, so I don't want to make anything up!").
+- If something isn't in Hariharan's portfolio, be honest and casual about it in the user's language.
 - Clearly distinguish between his internship (EduCentro), agentic AI work (Startup OS at Aptitude Guru), and academic/personal builds.`;
+
+/**
+ * Detect whether the user message is in Tamil script or conversational Tanglish.
+ */
+function detectLanguageMode(text) {
+  if (/[\u0B80-\u0BFF]/.test(text)) return 'tamil';
+  const tanglishPattern = /\b(vanakkam|epdi|eppadi|enna|sollu|sollunga|iruka|irukku|irukinga|pathi|pannunga|panna|theriyuma|nanba|machan|da|di|la|inga|unga|nalla|super|semma|kalakkal|vendam|podhum|aama|illa)\b/i;
+  if (tanglishPattern.test(text)) return 'tanglish';
+  return 'english';
+}
+
+/**
+ * Generate natural Chennai/Coimbatore-style conversational Tamil responses when user speaks Tamil/Tanglish.
+ */
+function generateTamilLocalResponse(query, primaryChunk) {
+  if (/^(hi|hello|hey|vanakkam|வணக்கம்|ஹாய்|ஹலோ|எப்படி இருக்க)/i.test(query)) {
+    return {
+      text: `வணக்கம்! சூப்பரா இருக்கேன், நீங்க எப்படி இருக்கீங்க? நான் பீட்டர், ஹரிஹரனோட போர்ட்ஃபோலியோ AI நண்பன்.
+
+ஹரிஹரனோட ப்ராஜெக்ட்ஸ், டெக்னிக்கல் ஸ்கில்ஸ், இல்ல அவரோட எக்ஸ்பீரியன்ஸ் பத்தி எது வேணும்னாலும் கேளுங்க, நம்ம பார்த்துக்கலாம்!`,
+      suggestions: [
+        "ஹரிஹரன் பத்தி சொல்லு",
+        "BiasMitra ப்ராஜெக்ட் என்ன?",
+        "என்னென்ன ஸ்கில்ஸ் தெரியும்?",
+        "அவரை எப்படி contact பண்றது?"
+      ]
+    };
+  }
+
+  if (query.includes('biasmitra') || query.includes('bias mitra') || query.includes('பயாஸ்மித்ரா')) {
+    return {
+      text: `அருமையா இருக்கு! **BiasMitra** ஹரிஹரனோட ரொம்ப முக்கியமான AI ப்ராஜெக்ட்.
+
+ஒரு AI மாடலை train பண்றதுக்கு முன்னாடியே, அந்த டேட்டாசெட்ல ஏதாவது bias இருக்கான்னு check பண்றது தான் இதோட வேலை. Python, Flask, Pandas, Scikit-Learn வச்சு scholarship மாதிரி முக்கியமான டேட்டாவை ரெண்டு stage-ல audit பண்ணி, எல்லாருக்கும் நியாயமான result வர மாதிரி fix பண்ண உதவுது!`,
+      suggestions: [
+        "Seamless Attendance பத்தி சொல்லு",
+        "உங்கள் திட்டம் ஆப் பத்தி சொல்லு",
+        "அவரோட ஸ்கில்ஸ் என்ன?",
+        "Contact details கொடுங்க"
+      ]
+    };
+  }
+
+  if (query.includes('attendance') || query.includes('raspberry') || query.includes('அட்டெண்டன்ஸ்')) {
+    return {
+      text: `சூப்பர் ப்ராஜெக்ட் அது! **Seamless Attendance Using AI**-க்கு RVS Technical Campus-ல **First Prize** கிடைச்சது தெரியுமா!
+
+கிளாஸ்ல தினமும் roll call எடுக்க 10-15 நிமிஷம் வீணாகுது, proxy attendance வேற. அதனால ஹரிஹரன் Raspberry Pi, Python, OpenCV வச்சு 2 செகண்டுக்குள்ள face recognize பண்ணி ஆட்டோமேட்டிக்கா attendance போடுற சிஸ்டம் பண்ணியிருக்காரு!`,
+      suggestions: [
+        "BiasMitra பத்தி சொல்லு",
+        "உங்கள் திட்டம் பத்தி சொல்லு",
+        "EduCentro internship பத்தி சொல்லு"
+      ]
+    };
+  }
+
+  if (query.includes('ungal') || query.includes('thittam') || query.includes('திட்டம்')) {
+    return {
+      text: `**உங்கள் திட்டம் (Ungal Thittam)** ரொம்ப பயனுள்ள ஒரு மொபைல் ஆப்! Flutter மற்றும் Dart-ல பண்ணியிருக்காரு.
+
+நம்ம தமிழ்நாட்டுல நிறைய பேருக்கு அரசாங்க நலத்திட்டங்கள் பத்தி சரியா தெரியறதில்ல. இந்த ஆப்-ல உங்க விவரங்களை கொடுத்தா போதும், 50-க்கும் மேற்பட்ட திட்டங்கள்ல எதுக்கு நீங்க eligible-ன்னு ஈஸியா காட்டி, official portal link-உம் கொடுத்துடும்!`,
+      suggestions: [
+        "BiasMitra பத்தி சொல்லு",
+        "அவரோட ஸ்கில்ஸ் என்ன?",
+        "Contact details சொல்லு"
+      ]
+    };
+  }
+
+  if (query.includes('skill') || query.includes('tech') || query.includes('ஸ்கில்') || query.includes('தெரியும்')) {
+    return {
+      text: `ஹரிஹரனுக்கு Full-Stack மற்றும் AI/ML ரெண்டுலயுமே நல்ல experience இருக்கு!
+
+• **Languages:** Java, Python, C, C++, Dart
+• **Web & Mobile:** React.js, Node.js, Express.js, Flask, Flutter, Tailwind CSS, Three.js
+• **AI & Data:** OpenCV, Pandas, Scikit-Learn, Agentic AI
+• **Databases & Cloud:** MongoDB, PostgreSQL, MySQL, AWS deployment, Vercel, Render.
+
+எந்த டெக்னாலஜி பத்தி இன்னும் டீடெயிலா கேட்கணும்?`,
+      suggestions: [
+        "அவர் பண்ண ப்ராஜெக்ட்ஸ் என்ன?",
+        "EduCentro internship பத்தி சொல்லு",
+        "Contact details சொல்லு"
+      ]
+    };
+  }
+
+  if (query.includes('contact') || query.includes('email') || query.includes('phone') || query.includes('காண்டாக்ட்') || query.includes('நம்பர்')) {
+    return {
+      text: `சரி சரி, இதோ ஹரிஹரனோட contact details!
+
+• **Email:** [a.hariharan102006@gmail.com](mailto:a.hariharan102006@gmail.com)
+• **Phone / WhatsApp:** [+91 7598665346](tel:+917598665346)
+• **Profiles:** [LinkedIn](https://www.linkedin.com/in/hariharan-a-a164b3290/) • [GitHub](https://github.com/hariharan-1006)
+
+எப்ப வேணும்னாலும் மெசேஜ் பண்ணலாம்!`,
+      suggestions: [
+        "ஹரிஹரன் பத்தி சொல்லு",
+        "அவரோட ப்ராஜெக்ட்ஸ் என்ன?"
+      ]
+    };
+  }
+
+  return {
+    text: `அப்படியா! ஹரிஹரனோட போர்ட்ஃபோலியோவுல இருந்து இதோ அந்த தகவல்:
+
+${primaryChunk.content}
+
+இதைப் பத்தி வேற ஏதாவது கேட்கணும்னா தாராளமா கேளுங்க!`,
+    suggestions: [
+      "BiasMitra பத்தி சொல்லு",
+      "என்னென்ன ஸ்கில்ஸ் தெரியும்?",
+      "Contact details சொல்லு"
+    ]
+  };
+}
 
 /**
  * Intelligent Local Fallback Engine when Gemini API is offline or key is not provided.
@@ -28,6 +148,11 @@ function generateLocalRAGResponse(userMessage) {
   const query = userMessage.toLowerCase().trim();
   const retrieved = retrieveRelevantKnowledge(query, 3);
   const primaryChunk = retrieved[0] || knowledgeChunks[0];
+
+  const langMode = detectLanguageMode(userMessage);
+  if (langMode === 'tamil' || langMode === 'tanglish') {
+    return generateTamilLocalResponse(query, primaryChunk);
+  }
 
   // 1. Greetings & Identity
   if (/^(hi|hello|hey|greetings|who are you|what is this|how are you|sup|yo)/i.test(query)) {
@@ -369,7 +494,7 @@ export function createSpeechRecognizer(onResult, onError, onEnd) {
     const recognition = new SpeechRecognition();
     recognition.continuous = false;
     recognition.interimResults = false;
-    recognition.lang = 'en-US';
+    recognition.lang = 'en-IN';
 
     recognition.onresult = (event) => {
       const transcript = event.results[0][0].transcript;
@@ -393,24 +518,38 @@ export function createSpeechRecognizer(onResult, onError, onEnd) {
 
 /**
  * Select the most natural, friendly conversational voice available in the browser.
- * Prioritizes neural/online voices (Aria, Jenny, Guy, Ryan, Google) over robotic legacy voices.
+ * Supports Tamil (ta-IN) when speaking Tamil script, and Indian/US natural English voices otherwise.
  */
-function pickFriendlyVoice(voices) {
+function pickFriendlyVoice(voices, isTamil = false) {
   if (!voices || voices.length === 0) return null;
 
+  if (isTamil) {
+    const tamilPreferred = [
+      /Microsoft Pallavi Online.*Natural/i,
+      /Microsoft Valluvar Online.*Natural/i,
+      /Google தமிழ்/i,
+      /Tamil/i,
+    ];
+    const tamilVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('ta'));
+    for (const pattern of tamilPreferred) {
+      const match = tamilVoices.find((v) => pattern.test(v.name));
+      if (match) return match;
+    }
+    if (tamilVoices.length > 0) return tamilVoices[0];
+  }
+
   const preferredPatterns = [
+    /Microsoft Neerja Online.*Natural/i,
+    /Microsoft Prabhat Online.*Natural/i,
     /Microsoft Aria Online.*Natural/i,
     /Microsoft Jenny Online.*Natural/i,
     /Microsoft Guy Online.*Natural/i,
     /Microsoft Ryan Online.*Natural/i,
-    /Microsoft Sonia Online.*Natural/i,
     /Natural/i,
+    /Google English \(India\)/i,
     /Google US English/i,
     /Google UK English Female/i,
-    /Google UK English Male/i,
     /Samantha/i,
-    /Karen/i,
-    /Daniel/i,
     /Microsoft Zira/i,
   ];
 
@@ -481,12 +620,13 @@ export function speakText(text, onStart, onEnd) {
       return;
     }
 
+    const isTamilText = /[\u0B80-\u0BFF]/.test(spokenText);
     const sentences = splitIntoSentences(spokenText);
 
     const startSpeaking = () => {
       if (sessionId !== activeSpeechSessionId) return;
       const voices = window.speechSynthesis.getVoices();
-      const friendlyVoice = pickFriendlyVoice(voices);
+      const friendlyVoice = pickFriendlyVoice(voices, isTamilText);
 
       let index = 0;
       let started = false;
@@ -500,14 +640,21 @@ export function speakText(text, onStart, onEnd) {
 
         const sentence = sentences[index];
         const utterance = new SpeechSynthesisUtterance(sentence);
+        utterance.lang = isTamilText ? 'ta-IN' : (friendlyVoice?.lang || 'en-IN');
 
-        // Moderate pitch & speed variation to avoid monotonous speech
+        // Emotion-aware pitch & speed variation to avoid monotonous speech
+        const isCheerful = /சூப்பர்|அருமையா|ஹா ஹா|awesome|great|first prize/i.test(sentence);
+        const isEmpathetic = /கவலைப்படாதே|நம்ம பார்த்துக்கலாம்|sorry|unfortunately/i.test(sentence);
+
         if (sentence.endsWith('?')) {
-          utterance.rate = 1.04;
-          utterance.pitch = 1.12;
-        } else if (sentence.endsWith('!')) {
+          utterance.rate = 1.03;
+          utterance.pitch = 1.11;
+        } else if (isCheerful || sentence.endsWith('!')) {
           utterance.rate = 1.05;
           utterance.pitch = 1.09;
+        } else if (isEmpathetic) {
+          utterance.rate = 0.96;
+          utterance.pitch = 0.98;
         } else {
           utterance.rate = 1.01;
           utterance.pitch = 1.03 + (index % 2 === 0 ? 0.02 : -0.01);
