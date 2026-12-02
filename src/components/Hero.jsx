@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { ArrowDown, FileText, Copy, Check, Mail, MapPin } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { ArrowDown, FileText, Copy, Check, Mail, MapPin, Briefcase } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { personalInfo } from '../data/portfolioData';
 import { useTheme } from '../context/themeContext';
 import HeroVisual from './HeroVisual';
@@ -10,6 +10,7 @@ import MagneticButton from './animations/MagneticButton';
 export default function Hero({ onOpenResume, onSelectCategory }) {
   const [copied, setCopied] = useState(false);
   const { isDark } = useTheme();
+  const shouldReduceMotion = useReducedMotion();
 
   const handleCopyEmail = async () => {
     try {
@@ -53,28 +54,41 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
             className="lg:col-span-7 text-left space-y-6"
           >
 
-            {/* Status & Location Pill */}
+            {/* Status, Freelance Availability & Location Pills */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.1, duration: 0.5 }}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md shadow-sm ${isDark
+              className="flex flex-wrap items-center gap-2.5"
+            >
+              <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md shadow-sm ${isDark
+                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                : 'bg-emerald-50/90 border-emerald-200 text-emerald-800'
+                }`}>
+                <span className="relative flex h-2 w-2">
+                  {!shouldReduceMotion && (
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  )}
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span className="text-xs font-mono font-semibold">
+                  Available for Freelance Projects
+                </span>
+              </div>
+
+              <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md shadow-sm ${isDark
                 ? 'bg-white/[0.04] border-white/[0.08]'
                 : 'bg-white/90 border-slate-200 text-slate-700'
-                }`}
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span className={`text-xs font-mono ${isDark ? 'text-slate-300' : 'text-slate-700 font-medium'}`}>
-                {personalInfo.subRole}
-              </span>
-              <span className={isDark ? 'text-slate-600' : 'text-slate-400'}>•</span>
-              <span className={`inline-flex items-center gap-1 text-xs ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                <MapPin className="w-3.5 h-3.5 text-indigo-500" />
-                {personalInfo.location}
-              </span>
+                }`}>
+                <span className={`text-xs font-mono ${isDark ? 'text-slate-300' : 'text-slate-700 font-medium'}`}>
+                  {personalInfo.subRole}
+                </span>
+                <span className={isDark ? 'text-slate-600' : 'text-slate-400'}>•</span>
+                <span className={`inline-flex items-center gap-1 text-xs ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                  <MapPin className="w-3.5 h-3.5 text-indigo-500" />
+                  {personalInfo.location}
+                </span>
+              </div>
             </motion.div>
 
             {/* Interactive & Attractive Name Treatment for HARIHARAN */}
@@ -116,7 +130,7 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
               "{personalInfo.headline}"
             </motion.p>
 
-            {/* Concise Resume-based introduction */}
+            {/* Concise Freelance & Engineering introduction */}
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -124,6 +138,7 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
               className={`text-sm sm:text-base leading-relaxed max-w-2xl ${isDark ? 'text-slate-400' : 'text-slate-600'
                 }`}
             >
+              I&apos;m currently open to freelance projects, collaborations, and exciting opportunities.
             </motion.p>
 
             {/* Primary & Secondary CTAs */}
@@ -141,6 +156,23 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
                 >
                   <span>Explore My Work</span>
                   <ArrowDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
+                </a>
+              </MagneticButton>
+
+              <MagneticButton strength={0.2}>
+                <a
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 shadow-sm cursor-pointer border ${isDark
+                    ? 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/35'
+                    : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300'
+                    }`}
+                >
+                  <Briefcase className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <span>Hire Me</span>
                 </a>
               </MagneticButton>
 

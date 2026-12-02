@@ -1,16 +1,25 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Phone, Copy, Check, Send, MessageSquare, Sparkles, ArrowRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Mail, Phone, Copy, Check, Send, MessageSquare, Sparkles, ArrowRight, Briefcase } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon, LeetCodeIcon } from './BrandIcons';
 import { useTheme } from '../context/themeContext';
 import AnimatedSection from './animations/AnimatedSection';
 import MagneticButton from './animations/MagneticButton';
 
+const FREELANCE_SERVICES = [
+  'Frontend Development',
+  'Full-Stack Web Development',
+  'AI Integration and Development',
+  'Backend and API Development',
+  'Custom Web Applications',
+];
+
 export default function Contact() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const { isDark } = useTheme();
+  const shouldReduceMotion = useReducedMotion();
 
   // Form state
   const [formData, setFormData] = useState({
@@ -91,10 +100,69 @@ export default function Contact() {
           <p className={`text-base sm:text-lg mt-4 max-w-xl mx-auto leading-relaxed ${
             isDark ? 'text-slate-400' : 'text-slate-600'
           }`}>
-           
+            I&apos;m currently open to freelance projects, collaborations, and exciting opportunities.
           </p>
 
           <div className="w-16 h-1 bg-gradient-to-r from-indigo-500 to-cyan-400 mx-auto mt-6 rounded-full" />
+        </AnimatedSection>
+
+        {/* Freelance Services Strip */}
+        <AnimatedSection delay={0.1} className="max-w-6xl mx-auto mb-8">
+          <div className={`p-5 sm:p-6 rounded-2xl border transition-all ${
+            isDark
+              ? 'bg-[#0c1020]/80 border-white/[0.08]'
+              : 'bg-white border-slate-200/90 shadow-sm'
+          }`}>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div className="flex items-center gap-2">
+                <Briefcase className="w-4 h-4 text-indigo-500" />
+                <span className={`font-display font-bold text-sm sm:text-base ${
+                  isDark ? 'text-white' : 'text-slate-900'
+                }`}>
+                  Freelance Services Offered
+                </span>
+              </div>
+              <span className={`inline-flex items-center gap-1.5 text-xs font-mono ${
+                isDark ? 'text-emerald-400' : 'text-emerald-700'
+              }`}>
+                <span className="relative flex h-2 w-2">
+                  {!shouldReduceMotion && (
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  )}
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                </span>
+                Available for Freelance Projects — click a service to inquire
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5">
+              {FREELANCE_SERVICES.map((service) => {
+                const isSelected = formData.subject === `Freelance Inquiry: ${service}`;
+                return (
+                  <button
+                    key={service}
+                    type="button"
+                    onClick={() => {
+                      setFormData((prev) => ({
+                        ...prev,
+                        subject: `Freelance Inquiry: ${service}`,
+                      }));
+                      document.getElementById('contact-message')?.focus();
+                    }}
+                    className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm'
+                        : isDark
+                          ? 'bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 border-white/[0.08] hover:border-indigo-400/50'
+                          : 'bg-slate-50 hover:bg-indigo-50/70 text-slate-700 hover:text-indigo-700 border-slate-200 hover:border-indigo-300'
+                    }`}
+                  >
+                    {service}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </AnimatedSection>
 
         {/* Contact Grid */}
@@ -250,7 +318,7 @@ export default function Contact() {
                     </div>
                   </div>
                   <a
-                    href="https://www.linkedin.com/in/hariharan-a-a164b3290/"
+                    href="https://www.linkedin.com/in/hariharan-a-9a8a6b333/"
                     target="_blank"
                     rel="noreferrer"
                     className={`p-2 rounded-lg transition-colors ${
@@ -280,7 +348,7 @@ export default function Contact() {
                     </div>
                   </div>
                   <a
-                    href="https://github.com/hariharan-1006"
+                    href="https://github.com/Hariharan-A-jpg"
                     target="_blank"
                     rel="noreferrer"
                     className={`p-2 rounded-lg transition-colors ${
@@ -310,7 +378,7 @@ export default function Contact() {
                     </div>
                   </div>
                   <a
-                    href="https://leetcode.com/u/hariharan102006/"
+                    href="https://leetcode.com/u/Hariharan_10102006/"
                     target="_blank"
                     rel="noreferrer"
                     className={`p-2 rounded-lg transition-colors ${
@@ -361,7 +429,7 @@ export default function Contact() {
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="e.g. Alex Morgan"
+                        
                         className={`w-full px-4 py-3 rounded-xl border text-sm font-sans transition-colors ${
                           isDark
                             ? 'bg-black/40 border-white/[0.08] focus:border-indigo-500 text-white placeholder-slate-600'
@@ -382,7 +450,7 @@ export default function Contact() {
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="e.g. alex@company.com"
+                        
                         className={`w-full px-4 py-3 rounded-xl border text-sm font-sans transition-colors ${
                           isDark
                             ? 'bg-black/40 border-white/[0.08] focus:border-indigo-500 text-white placeholder-slate-600'
@@ -455,7 +523,7 @@ export default function Contact() {
                 isDark ? 'border-white/[0.06] text-slate-500' : 'border-slate-100 text-slate-500'
               }`}>
                 
-                <span>Location: India (Open to remote / relocation)</span>
+                
               </div>
             </div>
           </AnimatedSection>
