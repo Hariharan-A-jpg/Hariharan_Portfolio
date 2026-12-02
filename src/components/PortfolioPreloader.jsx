@@ -42,11 +42,12 @@ const SCENES = [
     step: '06 / 06',
     text: 'Welcome to my world.',
     isFinal: true,
-    duration: 1800,
+    duration: 1900,
   },
 ];
 
 const PHILOSOPHY_WORDS = ['Good', 'backends', 'are', 'boring', 'on', 'purpose.'];
+const HARIHARAN_CHARS = ['H', 'a', 'r', 'i', 'h', 'a', 'r', 'a', 'n', '.'];
 
 export default function PortfolioPreloader({ onFinish }) {
   const [isVisible, setIsVisible] = useState(() => {
@@ -128,6 +129,7 @@ export default function PortfolioPreloader({ onFinish }) {
   };
 
   const activeScene = SCENES[currentSceneIdx];
+  const standardWords = activeScene.text.split(' ');
 
   return (
     <AnimatePresence>
@@ -153,15 +155,94 @@ export default function PortfolioPreloader({ onFinish }) {
           <div className="absolute inset-0 cinematic-vignette pointer-events-none" />
           <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
 
-          {/* Top Header Bar */}
+          {/* ================= 2D ANIMATED BACKGROUND RINGS & DOODLES ================= */}
+          <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+            {/* Rotating Outer Dashed 2D Ring */}
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
+              className="w-[340px] h-[340px] sm:w-[540px] sm:h-[540px] rounded-full border border-dashed border-indigo-300/40"
+            />
+            {/* Counter-Rotating Inner 2D Ring */}
+            <motion.div
+              animate={{ rotate: -360, scale: [1, 1.04, 1] }}
+              transition={{
+                rotate: { duration: 26, repeat: Infinity, ease: 'linear' },
+                scale: { duration: 4, repeat: Infinity, ease: 'easeInOut' },
+              }}
+              className="absolute w-[230px] h-[230px] sm:w-[370px] sm:h-[370px] rounded-full border border-sky-300/35"
+            />
+
+            {/* Floating 2D Code Brackets Doodle (Top-Left) */}
+            <motion.svg
+              width="90"
+              height="90"
+              viewBox="0 0 90 90"
+              fill="none"
+              className="hidden sm:block absolute top-24 left-12 opacity-30"
+              animate={{ y: [0, -10, 0], rotate: [-4, 4, -4] }}
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <path
+                d="M28 20C18 20 18 30 18 38C18 43 13 45 10 46C13 47 18 49 18 54C18 62 18 72 28 72"
+                stroke="#4f46e5"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+              <path
+                d="M62 20C72 20 72 30 72 38C72 43 77 45 80 46C77 47 72 49 72 54C72 62 72 72 62 72"
+                stroke="#0284c7"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+              <path d="M49 30L41 62" stroke="#4f46e5" strokeWidth="2.2" strokeLinecap="round" />
+            </motion.svg>
+
+            {/* Floating 2D Sparkle Cluster (Bottom-Right) */}
+            <motion.svg
+              width="86"
+              height="86"
+              viewBox="0 0 86 86"
+              fill="none"
+              className="hidden sm:block absolute bottom-24 right-14 opacity-35"
+              animate={{ scale: [1, 1.12, 1], rotate: [0, 8, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <path
+                d="M36 14C38 28 43 33 57 35C43 37 38 42 36 56C34 42 29 37 15 35C29 33 34 28 36 14Z"
+                stroke="#4f46e5"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M66 52C67 58 70 61 76 62C70 63 67 66 66 72C65 66 62 63 56 62C62 61 65 58 66 52Z"
+                stroke="#0284c7"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+              />
+            </motion.svg>
+          </div>
+
+          {/* ================= TOP HEADER BAR ================= */}
           <div className="relative z-10 flex items-center justify-between w-full">
             <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white font-display font-bold text-xs tracking-wider shadow-sm shadow-indigo-500/25">
+              <motion.div
+                key={activeScene.id + '-badge'}
+                initial={{ scale: 0.85, rotate: -8 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+                className="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white font-display font-bold text-xs tracking-wider shadow-sm shadow-indigo-500/25"
+              >
                 HA
-              </div>
-              <span className="font-mono text-xs text-slate-500 font-medium tracking-wider">
+              </motion.div>
+              <motion.span
+                key={activeScene.step}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="font-mono text-xs text-slate-500 font-medium tracking-wider"
+              >
                 {activeScene.step}
-              </span>
+              </motion.span>
             </div>
 
             <button
@@ -170,78 +251,161 @@ export default function PortfolioPreloader({ onFinish }) {
                 e.stopPropagation();
                 handleComplete();
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-slate-200 bg-white/90 hover:bg-white text-xs font-mono text-slate-700 hover:text-indigo-600 transition-all cursor-pointer shadow-xs"
+              className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-slate-200 bg-white/90 hover:bg-white text-xs font-mono text-slate-700 hover:text-indigo-600 transition-all cursor-pointer shadow-xs"
               title="Skip to portfolio"
               aria-label="Skip intro to portfolio"
             >
               <span>Skip Intro</span>
               <span className="text-[10px] text-slate-400 hidden sm:inline">[ESC]</span>
-              <ArrowRight className="w-3.5 h-3.5 text-indigo-600" />
+              <ArrowRight className="w-3.5 h-3.5 text-indigo-600 group-hover:translate-x-0.5 transition-transform" />
             </button>
           </div>
 
-          {/* Center Dialogue Stage */}
+          {/* ================= CENTER DIALOGUE STAGE ================= */}
           <div className="relative z-10 my-auto max-w-4xl mx-auto w-full flex flex-col items-center justify-center text-center px-4">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeScene.id}
-                initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, y: -20, filter: 'blur(8px)' }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-col items-center justify-center"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -18, filter: 'blur(6px)' }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="relative flex flex-col items-center justify-center"
               >
+                {/* Final Scene Expanding 2D Ripple Ring */}
+                {activeScene.isFinal && (
+                  <motion.div
+                    aria-hidden="true"
+                    initial={{ scale: 0.4, opacity: 0.7 }}
+                    animate={{ scale: 2.2, opacity: 0 }}
+                    transition={{ duration: 1.4, ease: 'easeOut' }}
+                    className="absolute w-40 h-40 rounded-full border-2 border-indigo-400/50 pointer-events-none"
+                  />
+                )}
+
                 {activeScene.isMajor ? (
+                  /* Scene 3: Word-by-word masked reveal */
                   <div className="space-y-4">
                     <h2 className="font-display font-black text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-tight text-slate-900 flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-1">
                       {PHILOSOPHY_WORDS.map((word, wIdx) => {
                         const isHighlight = wIdx >= 3; // "boring on purpose."
                         return (
-                          <motion.span
-                            key={word + wIdx}
-                            initial={{ opacity: 0, y: 18 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{
-                              duration: 0.45,
-                              delay: 0.1 + wIdx * 0.11,
-                              ease: [0.22, 1, 0.36, 1],
-                            }}
-                            className={
-                              isHighlight
-                                ? 'cinematic-highlight underline decoration-indigo-400/50 decoration-wavy decoration-2 underline-offset-8'
-                                : ''
-                            }
-                          >
-                            {word}
-                          </motion.span>
+                          <span key={word + wIdx} className="inline-block overflow-hidden py-1">
+                            <motion.span
+                              initial={{ y: '100%', opacity: 0 }}
+                              animate={{ y: 0, opacity: 1 }}
+                              transition={{
+                                duration: 0.5,
+                                delay: 0.08 + wIdx * 0.1,
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
+                              className={`inline-block ${
+                                isHighlight
+                                  ? 'cinematic-highlight underline decoration-indigo-400/50 decoration-wavy decoration-2 underline-offset-8'
+                                  : ''
+                              }`}
+                            >
+                              {word}
+                            </motion.span>
+                          </span>
                         );
                       })}
                     </h2>
                   </div>
                 ) : activeScene.followUp ? (
-                  <div className="space-y-4 max-w-2xl">
+                  /* Scene 5: Kinetic letter-by-letter reveal + 2D self-drawing underline */
+                  <div className="space-y-4 max-w-2xl flex flex-col items-center">
                     {activeScene.roleBadge && (
-                      <span className="inline-block text-xs font-mono uppercase tracking-widest px-3.5 py-1 rounded-full border border-indigo-200 bg-indigo-50 text-indigo-700 font-semibold">
+                      <motion.span
+                        initial={{ opacity: 0, scale: 0.88 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.4, delay: 0.05 }}
+                        className="inline-block text-xs font-mono uppercase tracking-widest px-3.5 py-1 rounded-full border border-indigo-200 bg-indigo-50 text-indigo-700 font-semibold"
+                      >
                         {activeScene.roleBadge}
-                      </span>
+                      </motion.span>
                     )}
-                    <h2 className="font-display font-extrabold text-4xl sm:text-6xl md:text-7xl tracking-tight text-slate-900">
-                      {activeScene.text}
+
+                    <h2 className="font-display font-extrabold text-4xl sm:text-6xl md:text-7xl tracking-tight text-slate-900 flex flex-wrap items-center justify-center gap-x-3">
+                      <motion.span
+                        initial={{ opacity: 0, y: 14 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.4, delay: 0.1 }}
+                      >
+                        I&apos;m
+                      </motion.span>
+                      <span className="inline-flex">
+                        {HARIHARAN_CHARS.map((ch, cIdx) => (
+                          <motion.span
+                            key={cIdx}
+                            initial={{ opacity: 0, y: 24, rotate: -8 }}
+                            animate={{ opacity: 1, y: 0, rotate: 0 }}
+                            transition={{
+                              type: 'spring',
+                              stiffness: 380,
+                              damping: 22,
+                              delay: 0.18 + cIdx * 0.04,
+                            }}
+                            className="inline-block text-indigo-600"
+                          >
+                            {ch}
+                          </motion.span>
+                        ))}
+                      </span>
                     </h2>
-                    <p className="font-sans text-base sm:text-xl md:text-2xl text-slate-600 font-normal leading-relaxed max-w-xl mx-auto pt-1">
+
+                    {/* 2D Self-Drawing Underline */}
+                    <svg width="140" height="12" viewBox="0 0 140 12" fill="none" aria-hidden="true">
+                      <motion.path
+                        d="M4 8C34 2 70 11 104 5C118 3 128 6 136 4"
+                        stroke="#4f46e5"
+                        strokeWidth="2.8"
+                        strokeLinecap="round"
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: 0.65, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                      />
+                    </svg>
+
+                    <motion.p
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.55, delay: 0.55 }}
+                      className="font-sans text-base sm:text-xl md:text-2xl text-slate-600 font-normal leading-relaxed max-w-xl mx-auto pt-1"
+                    >
                       {activeScene.followUp}
-                    </p>
+                    </motion.p>
                   </div>
                 ) : (
-                  <h2 className="font-display font-semibold text-2xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight leading-snug text-slate-900 max-w-3xl">
-                    {activeScene.text}
+                  /* Scenes 1, 2, 4, 6: Masked word-by-word 2D kinetic reveal */
+                  <h2 className="font-display font-semibold text-2xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight leading-snug text-slate-900 max-w-3xl flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-3.5 gap-y-1">
+                    {standardWords.map((word, wIdx) => (
+                      <span key={word + wIdx} className="inline-block overflow-hidden py-0.5">
+                        <motion.span
+                          initial={{ y: '100%', opacity: 0 }}
+                          animate={{ y: 0, opacity: 1 }}
+                          transition={{
+                            duration: 0.48,
+                            delay: 0.05 + wIdx * 0.065,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className={`inline-block ${
+                            activeScene.isFinal && wIdx >= standardWords.length - 1
+                              ? 'text-indigo-600 font-bold'
+                              : ''
+                          }`}
+                        >
+                          {word}
+                        </motion.span>
+                      </span>
+                    ))}
                   </h2>
                 )}
               </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* Bottom Bar with Scene Progress */}
+          {/* ================= BOTTOM BAR WITH CLICKABLE SCENE PROGRESS ================= */}
           <div className="relative z-10 w-full flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-200">
             <div className="flex items-center gap-1.5 w-full sm:w-auto">
               {SCENES.map((sc, idx) => {
@@ -249,9 +413,15 @@ export default function PortfolioPreloader({ onFinish }) {
                 const isCurrent = idx === currentSceneIdx;
 
                 return (
-                  <div
+                  <button
                     key={sc.id}
-                    className="relative flex-1 sm:w-12 h-1 bg-slate-200 rounded-full overflow-hidden"
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setCurrentSceneIdx(idx);
+                    }}
+                    aria-label={`Jump to intro scene ${idx + 1}`}
+                    className="relative flex-1 sm:w-12 h-1.5 bg-slate-200 rounded-full overflow-hidden cursor-pointer hover:bg-slate-300 transition-colors"
                   >
                     <motion.div
                       className={`h-full rounded-full ${
@@ -269,7 +439,7 @@ export default function PortfolioPreloader({ onFinish }) {
                           : { duration: 0.2 }
                       }
                     />
-                  </div>
+                  </button>
                 );
               })}
             </div>
