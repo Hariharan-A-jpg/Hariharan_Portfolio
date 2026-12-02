@@ -32,9 +32,9 @@ export default function HeroVisual({ onSelectCapability }) {
     // Orbital configuration around Hariharan's portrait
     const orbits = isDark
       ? [
-        { radiusX: 160, radiusY: 70, speed: 0.007, angle: 0, color: 'rgba(99, 102, 241, 0.45)', nodeColor: '#818cf8', tilt: -0.2 },
-        { radiusX: 230, radiusY: 95, speed: -0.005, angle: Math.PI / 3, color: 'rgba(56, 189, 248, 0.4)', nodeColor: '#38bdf8', tilt: 0.3 },
-        { radiusX: 295, radiusY: 125, speed: 0.0035, angle: (Math.PI * 4) / 3, color: 'rgba(168, 85, 247, 0.35)', nodeColor: '#c084fc', tilt: -0.1 },
+        { radiusX: 160, radiusY: 70, speed: 0.007, angle: 0, color: 'rgba(132, 169, 60, 0.45)', nodeColor: '#a3c460', tilt: -0.2 },
+        { radiusX: 230, radiusY: 95, speed: -0.005, angle: Math.PI / 3, color: 'rgba(101, 163, 13, 0.38)', nodeColor: '#84a93c', tilt: 0.3 },
+        { radiusX: 295, radiusY: 125, speed: 0.0035, angle: (Math.PI * 4) / 3, color: 'rgba(163, 196, 96, 0.3)', nodeColor: '#b4d474', tilt: -0.1 },
       ]
       : [
         { radiusX: 160, radiusY: 70, speed: 0.007, angle: 0, color: 'rgba(79, 70, 229, 0.35)', nodeColor: '#4f46e5', tilt: -0.2 },
@@ -62,7 +62,7 @@ export default function HeroVisual({ onSelectCapability }) {
       const centerY = height / 2 + mouseRef.current.y * 15 * dpr;
 
       // Draw faint background particles
-      ctx.fillStyle = isDark ? '#6366f1' : '#4f46e5';
+      ctx.fillStyle = isDark ? '#84a93c' : '#4f46e5';
       particles.forEach((p) => {
         p.x += p.vx;
         p.y += p.vy;
@@ -91,7 +91,7 @@ export default function HeroVisual({ onSelectCapability }) {
         ctx.beginPath();
         ctx.ellipse(0, 0, orbit.radiusX * dpr, orbit.radiusY * dpr, 0, 0, Math.PI * 2);
         ctx.strokeStyle = isOrbitHighlighted
-          ? (isDark ? 'rgba(255, 255, 255, 0.65)' : 'rgba(79, 70, 229, 0.75)')
+          ? (isDark ? 'rgba(163, 196, 96, 0.75)' : 'rgba(79, 70, 229, 0.75)')
           : orbit.color;
         ctx.lineWidth = (isOrbitHighlighted ? 2.2 : 1) * dpr;
         ctx.setLineDash([4 * dpr, 6 * dpr]);
@@ -189,7 +189,7 @@ export default function HeroVisual({ onSelectCapability }) {
         }}
       >
         <div className={`relative group p-2 sm:p-2.5 rounded-3xl border transition-all duration-300 ${isDark
-          ? 'bg-gradient-to-b from-[#131a30]/90 to-[#0a0d18]/95 border-indigo-500/40 shadow-[0_0_50px_rgba(99,102,241,0.35)]'
+          ? 'bg-gradient-to-b from-[#161c11]/90 to-[#0a0c08]/95 border-indigo-500/40 shadow-[0_0_50px_rgba(99,102,241,0.35)]'
           : 'bg-white border-indigo-200 shadow-[0_15px_40px_-5px_rgba(79,70,229,0.22)]'
           } ${isPhotoHovered ? 'scale-105 shadow-[0_0_60px_rgba(99,102,241,0.5)]' : ''}`}>
 
@@ -217,16 +217,7 @@ export default function HeroVisual({ onSelectCapability }) {
           </div>
 
           {/* Live Status Pill below photo */}
-          <div className={`mt-2 px-3 py-1 rounded-full border flex items-center justify-center gap-2 text-[10px] font-mono ${isDark
-            ? 'bg-[#0a0e1c] border-white/[0.08] text-slate-300'
-            : 'bg-slate-50 border-slate-200 text-slate-700'
-            }`}>
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span>Available for Roles • India</span>
-          </div>
+          
         </div>
       </div>
 
@@ -237,8 +228,8 @@ export default function HeroVisual({ onSelectCapability }) {
         onClick={() => onSelectCapability && onSelectCapability('Full-Stack')}
         className={`absolute top-2 sm:top-6 left-1 sm:left-2 z-20 max-w-[200px] sm:max-w-[220px] p-3 rounded-xl backdrop-blur-md border transition-all duration-300 cursor-pointer shadow-lg ${isDark
           ? hoveredCard === 0
-            ? 'bg-[#0e1322]/90 border-indigo-400/80 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(99,102,241,0.35)]'
-            : 'bg-[#0e1322]/85 border-white/[0.08] hover:border-indigo-500/40'
+            ? 'bg-[#10140d]/90 border-indigo-400/80 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(99,102,241,0.35)]'
+            : 'bg-[#10140d]/85 border-white/[0.08] hover:border-indigo-500/40'
           : hoveredCard === 0
             ? 'bg-white border-indigo-400 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(79,70,229,0.2)]'
             : 'bg-white/95 border-slate-200 hover:border-indigo-300'
@@ -277,8 +268,8 @@ export default function HeroVisual({ onSelectCapability }) {
         onClick={() => onSelectCapability && onSelectCapability('AI/ML')}
         className={`absolute top-8 sm:top-12 right-1 sm:right-2 z-20 max-w-[200px] sm:max-w-[220px] p-3 rounded-xl backdrop-blur-md border transition-all duration-300 cursor-pointer shadow-lg ${isDark
           ? hoveredCard === 1
-            ? 'bg-[#0e1322]/90 border-cyan-400/80 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(56,189,248,0.35)]'
-            : 'bg-[#0e1322]/85 border-white/[0.08] hover:border-cyan-500/40'
+            ? 'bg-[#10140d]/90 border-cyan-400/80 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(56,189,248,0.35)]'
+            : 'bg-[#10140d]/85 border-white/[0.08] hover:border-cyan-500/40'
           : hoveredCard === 1
             ? 'bg-white border-cyan-500 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(2,132,199,0.2)]'
             : 'bg-white/95 border-slate-200 hover:border-cyan-300'
@@ -317,8 +308,8 @@ export default function HeroVisual({ onSelectCapability }) {
         onClick={() => onSelectCapability && onSelectCapability('Agentic')}
         className={`absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 z-20 w-[92%] sm:w-auto sm:min-w-[270px] p-3 rounded-xl backdrop-blur-md border transition-all duration-300 cursor-pointer shadow-lg ${isDark
           ? hoveredCard === 2
-            ? 'bg-[#0e1322]/90 border-purple-400/80 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(168,85,247,0.35)]'
-            : 'bg-[#0e1322]/85 border-white/[0.08] hover:border-purple-500/40'
+            ? 'bg-[#10140d]/90 border-purple-400/80 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(168,85,247,0.35)]'
+            : 'bg-[#10140d]/85 border-white/[0.08] hover:border-purple-500/40'
           : hoveredCard === 2
             ? 'bg-white border-purple-500 -translate-y-1 shadow-[0_15px_30px_-5px_rgba(147,51,234,0.2)]'
             : 'bg-white/95 border-slate-200 hover:border-purple-300'

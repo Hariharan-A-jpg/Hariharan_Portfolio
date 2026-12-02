@@ -39,7 +39,7 @@ export default function ProjectModal({ project, onClose }) {
       {/* Modal Card */}
       <div className={`relative w-full max-w-4xl max-h-[90vh] overflow-y-auto my-auto border rounded-2xl shadow-2xl z-10 text-left p-6 sm:p-8 space-y-8 ${
         isDark
-          ? 'bg-[#0a0e1c] border-white/[0.12] text-slate-200'
+          ? 'bg-[#0a0d08] border-white/[0.12] text-slate-200'
           : 'bg-white border-slate-200 text-slate-800'
       }`}>
         
@@ -172,7 +172,7 @@ export default function ProjectModal({ project, onClose }) {
                     key={sIdx}
                     className={`relative p-3.5 rounded-xl border flex flex-col justify-between ${
                       isDark
-                        ? 'bg-[#101528] border-white/[0.08]'
+                        ? 'bg-[#12170e] border-white/[0.08]'
                         : 'bg-white border-slate-200 shadow-xs'
                     }`}
                   >

@@ -42,7 +42,7 @@ export default function BackToTop() {
       onClick={scrollToTop}
       className={`fixed bottom-6 right-6 z-40 p-2.5 rounded-full border transition-all duration-300 shadow-md hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-indigo-400 cursor-pointer group ${
         isDark
-          ? 'bg-[#0a0e1c]/90 border-indigo-500/30 text-indigo-400 hover:text-white hover:bg-indigo-600 shadow-[0_0_20px_rgba(99,102,241,0.25)] hover:shadow-[0_0_30px_rgba(99,102,241,0.5)]'
+          ? 'bg-[#0a0d08]/90 border-indigo-500/30 text-indigo-400 hover:text-white hover:bg-indigo-600 shadow-[0_0_20px_rgba(99,102,241,0.25)] hover:shadow-[0_0_30px_rgba(99,102,241,0.5)]'
           : 'bg-white border-slate-200 text-slate-700 hover:text-white hover:bg-indigo-600 shadow-md hover:shadow-indigo-200'
       }`}
       aria-label="Scroll back to top"

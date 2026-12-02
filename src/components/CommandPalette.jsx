@@ -158,7 +158,7 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume, onOpenPr
             onClick={(e) => e.stopPropagation()}
             className={`w-full max-w-xl rounded-2xl border shadow-2xl overflow-hidden ${
               isDark
-                ? 'bg-[#0b0f1d] border-white/[0.1] text-slate-200'
+                ? 'bg-[#0b0d09] border-white/[0.1] text-slate-200'
                 : 'bg-white border-slate-200 text-slate-800'
             }`}
           >

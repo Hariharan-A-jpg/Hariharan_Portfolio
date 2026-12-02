@@ -54,7 +54,7 @@ export default function Navbar({ onOpenResume, onOpenCommandPalette }) {
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
           ? isDark
-            ? 'py-3 bg-[#07090e]/85 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.7)]'
+            ? 'py-3 bg-[#050605]/85 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.7)]'
             : 'py-3 bg-white/85 backdrop-blur-xl border-b border-slate-200/80 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.06)]'
           : 'py-5 bg-transparent'
       }`}
@@ -77,7 +77,7 @@ export default function Navbar({ onOpenResume, onOpenCommandPalette }) {
                 {personalInfo.initials}
               </span>
               <span className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 ${
-                isDark ? 'border-[#07090e]' : 'border-white'
+                isDark ? 'border-[#050605]' : 'border-white'
               } shadow-[0_0_8px_#10b981]`} />
             </div>
             <div className="hidden sm:block text-left">
@@ -267,7 +267,7 @@ export default function Navbar({ onOpenResume, onOpenCommandPalette }) {
       {mobileMenuOpen && (
         <div className={`lg:hidden fixed inset-x-0 top-[60px] backdrop-blur-2xl border-b px-4 py-6 shadow-2xl transition-all ${
           isDark
-            ? 'bg-[#0a0d17]/95 border-white/[0.1]'
+            ? 'bg-[#0a0c08]/95 border-white/[0.1]'
             : 'bg-white/95 border-slate-200'
         }`}>
           <div className="flex flex-col gap-2">

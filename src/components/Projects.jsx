@@ -108,7 +108,7 @@ export default function Projects({ onOpenProject, selectedCategory, onSelectCate
             type="button"
             onClick={handlePrev}
             className={`absolute left-2 sm:left-6 z-30 p-3 rounded-full border shadow-lg transition-all duration-200 cursor-pointer hover:scale-110 focus:outline-none focus:ring-2 focus:ring-indigo-400 ${isDark
-                ? 'bg-[#0c1122]/90 border-white/[0.1] text-white hover:bg-indigo-600'
+                ? 'bg-[#0d100a]/90 border-white/[0.1] text-white hover:bg-indigo-600'
                 : 'bg-white/95 border-slate-200 text-slate-800 hover:bg-indigo-600 hover:text-white'
               }`}
             aria-label="Previous project"
@@ -120,7 +120,7 @@ export default function Projects({ onOpenProject, selectedCategory, onSelectCate
             type="button"
             onClick={handleNext}
             className={`absolute right-2 sm:right-6 z-30 p-3 rounded-full border shadow-lg transition-all duration-200 cursor-pointer hover:scale-110 focus:outline-none focus:ring-2 focus:ring-indigo-400 ${isDark
-                ? 'bg-[#0c1122]/90 border-white/[0.1] text-white hover:bg-indigo-600'
+                ? 'bg-[#0d100a]/90 border-white/[0.1] text-white hover:bg-indigo-600'
                 : 'bg-white/95 border-slate-200 text-slate-800 hover:bg-indigo-600 hover:text-white'
               }`}
             aria-label="Next project"
@@ -151,10 +151,10 @@ export default function Projects({ onOpenProject, selectedCategory, onSelectCate
                   onClick={() => setActiveIndex(idx)}
                   className={`absolute w-60 sm:w-72 h-36 sm:h-44 rounded-2xl border p-4 sm:p-5 flex flex-col justify-between transition-all duration-500 ease-out cursor-pointer ${isCurrent
                       ? isDark
-                        ? 'bg-gradient-to-br from-[#121932] to-[#0c1124] border-indigo-400/90 shadow-[0_0_35px_rgba(99,102,241,0.35)] ring-2 ring-indigo-500/40'
+                        ? 'bg-gradient-to-br from-[#151b10] to-[#0d100a] border-indigo-400/90 shadow-[0_0_35px_rgba(99,102,241,0.35)] ring-2 ring-indigo-500/40'
                         : 'bg-white border-indigo-500 shadow-[0_15px_35px_-5px_rgba(79,70,229,0.25)] ring-2 ring-indigo-200'
                       : isDark
-                        ? 'bg-[#0a0e1c]/80 border-white/[0.08] hover:border-white/[0.2]'
+                        ? 'bg-[#0a0d08]/80 border-white/[0.08] hover:border-white/[0.2]'
                         : 'bg-white/90 border-slate-200 hover:border-slate-300 shadow-sm'
                     }`}
                   style={{
@@ -217,7 +217,7 @@ export default function Projects({ onOpenProject, selectedCategory, onSelectCate
         {/* LARGE FEATURED SPOTLIGHT STAGE */}
         <AnimatedSection delay={0.25}>
           <div className={`w-full max-w-6xl mx-auto rounded-3xl border shadow-2xl p-6 sm:p-10 transition-all duration-300 ${isDark
-              ? 'bg-[#0a0e1c]/90 border-white/[0.1] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.7)]'
+              ? 'bg-[#0a0d08]/90 border-white/[0.1] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.7)]'
               : 'bg-white border-slate-200/90 shadow-[0_15px_45px_-10px_rgba(0,0,0,0.08)]'
             }`}>
 
@@ -351,7 +351,7 @@ export default function Projects({ onOpenProject, selectedCategory, onSelectCate
                     <div
                       key={oIdx}
                       className={`p-4 rounded-xl border transition-all ${isDark
-                          ? 'bg-[#080c18] border-white/[0.06] hover:border-emerald-500/30'
+                          ? 'bg-[#080a07] border-white/[0.06] hover:border-emerald-500/30'
                           : 'bg-slate-50 border-slate-200/80 hover:border-emerald-300 shadow-2xs'
                         }`}
                     >

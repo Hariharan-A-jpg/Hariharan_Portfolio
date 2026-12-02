@@ -71,7 +71,7 @@ export default function ChatInput({ onSendMessage, isLoading, onListeningChange 
     <form onSubmit={handleSubmit} className="relative flex items-center gap-2">
       <div className={`relative flex-1 rounded-2xl border transition-all ${
         isDark
-          ? 'bg-[#0b0e1b] border-white/[0.1] focus-within:border-indigo-500/70 focus-within:ring-2 focus-within:ring-indigo-500/20'
+          ? 'bg-[#0b0d09] border-white/[0.1] focus-within:border-indigo-500/70 focus-within:ring-2 focus-within:ring-indigo-500/20'
           : 'bg-white border-slate-200 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-100 shadow-sm'
       }`}>
         <input

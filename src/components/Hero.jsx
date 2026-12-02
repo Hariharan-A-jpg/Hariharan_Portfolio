@@ -61,20 +61,7 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
               transition={{ delay: 0.1, duration: 0.5 }}
               className="flex flex-wrap items-center gap-2.5"
             >
-              <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md shadow-sm ${isDark
-                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-                : 'bg-emerald-50/90 border-emerald-200 text-emerald-800'
-                }`}>
-                <span className="relative flex h-2 w-2">
-                  {!shouldReduceMotion && (
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  )}
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span className="text-xs font-mono font-semibold">
-                  Available for Freelance Projects
-                </span>
-              </div>
+              
 
               <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md shadow-sm ${isDark
                 ? 'bg-white/[0.04] border-white/[0.08]'
@@ -138,7 +125,7 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
               className={`text-sm sm:text-base leading-relaxed max-w-2xl ${isDark ? 'text-slate-400' : 'text-slate-600'
                 }`}
             >
-              I&apos;m currently open to freelance projects, collaborations, and exciting opportunities.
+             
             </motion.p>
 
             {/* Primary & Secondary CTAs */}
@@ -159,22 +146,7 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
                 </a>
               </MagneticButton>
 
-              <MagneticButton strength={0.2}>
-                <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 shadow-sm cursor-pointer border ${isDark
-                    ? 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/35'
-                    : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300'
-                    }`}
-                >
-                  <Briefcase className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  <span>Hire Me</span>
-                </a>
-              </MagneticButton>
+              
 
               <MagneticButton strength={0.2}>
                 <button
@@ -192,48 +164,7 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
             </motion.div>
 
             {/* Recruiter Email / Contact Shortcut */}
-            <div className={`pt-3 border-t flex flex-wrap items-center gap-3 text-xs ${isDark ? 'border-white/[0.08]' : 'border-slate-200'
-              }`}>
-              <span className={`font-mono ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
-                Quick Connect:
-              </span>
-
-              <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border shadow-sm ${isDark
-                ? 'bg-white/[0.03] border-white/[0.07]'
-                : 'bg-white border-slate-200 text-slate-800'
-                }`}>
-                <Mail className="w-3.5 h-3.5 text-indigo-500" />
-                <a
-                  href={`mailto:${personalInfo.email}`}
-                  className={`transition-colors font-mono font-medium ${isDark ? 'text-slate-300 hover:text-white' : 'text-slate-700 hover:text-indigo-600'
-                    }`}
-                >
-                  {personalInfo.email}
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className={`ml-1 p-1 rounded transition-colors cursor-pointer ${isDark
-                    ? 'hover:bg-white/[0.08] text-slate-400 hover:text-indigo-300'
-                    : 'hover:bg-slate-100 text-slate-500 hover:text-indigo-600'
-                    }`}
-                  title="Copy email to clipboard"
-                  aria-label="Copy email address"
-                >
-                  {copied ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-500" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5" />
-                  )}
-                </button>
-              </div>
-
-              {copied && (
-                <span className="text-emerald-600 dark:text-emerald-400 font-mono text-[11px] font-medium animate-fade-in">
-                  ✓ Email copied to clipboard!
-                </span>
-              )}
-            </div>
+            
 
           </motion.div>
 

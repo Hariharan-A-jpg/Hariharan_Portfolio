@@ -60,22 +60,13 @@ export default function Skills() {
     <section
       id="skills"
       className={`py-20 lg:py-28 relative transition-colors ${
-        isDark ? 'bg-[#06080e]/60' : 'bg-slate-100/40'
+        isDark ? 'bg-[#060705]/60' : 'bg-slate-100/40'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <AnimatedSection className="text-center max-w-3xl mx-auto mb-10">
-          <div
-            className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider mb-4 border ${
-              isDark
-                ? 'bg-purple-500/10 border-purple-500/20 text-purple-400'
-                : 'bg-purple-50 border-purple-200 text-purple-700'
-            }`}
-          >
-            <Brain className="w-3.5 h-3.5" />
-            <span>{totalTechCount} Verified Technologies</span>
-          </div>
+         
           <h2
             className={`font-display font-bold text-3xl sm:text-4xl tracking-tight ${
               isDark ? 'text-white' : 'text-slate-900'
@@ -83,9 +74,7 @@ export default function Skills() {
           >
             Skills &amp; Technologies
           </h2>
-          <p className={`text-sm sm:text-base mt-3 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-            Explore the full-stack, AI/ML, computer vision, and cloud ecosystem powering Hariharan&apos;s projects. Click any technology to inspect how it&apos;s applied.
-          </p>
+          
           <div className="w-16 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 mx-auto mt-4 rounded-full" />
         </AnimatedSection>
 
@@ -93,33 +82,7 @@ export default function Skills() {
         <AnimatedSection delay={0.1} className="max-w-6xl mx-auto mb-8 space-y-4">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             {/* Search Input */}
-            <div
-              className={`relative flex-1 max-w-md rounded-xl border transition-all ${
-                isDark
-                  ? 'bg-[#0c1020]/80 border-white/[0.08] focus-within:border-indigo-500/60'
-                  : 'bg-white border-slate-200 focus-within:border-indigo-500 shadow-2xs'
-              }`}
-            >
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Filter by tech, focus, or project (e.g. Python, BiasMitra)..."
-                aria-label="Filter technologies"
-                className="w-full py-2.5 pl-10 pr-9 text-xs sm:text-sm bg-transparent outline-none font-sans placeholder-slate-400"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                  aria-label="Clear search"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
-            </div>
+            
           </div>
 
           {/* Category Filter Tabs */}
@@ -160,7 +123,7 @@ export default function Skills() {
                 transition={{ duration: 0.2 }}
                 className={`p-5 sm:p-6 rounded-2xl border flex flex-col md:flex-row md:items-center justify-between gap-4 ${
                   isDark
-                    ? 'bg-gradient-to-r from-indigo-950/50 via-[#0c1020] to-cyan-950/30 border-indigo-500/30 shadow-lg'
+                    ? 'bg-gradient-to-r from-indigo-950/50 via-[#0d100a] to-cyan-950/30 border-indigo-500/30 shadow-lg'
                     : 'bg-gradient-to-r from-indigo-50/80 via-white to-sky-50/70 border-indigo-200/90 shadow-sm'
                 }`}
               >
@@ -168,7 +131,7 @@ export default function Skills() {
                   <div
                     className={`w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 ${
                       isDark
-                        ? 'bg-[#080b16] border-indigo-500/30'
+                        ? 'bg-[#080a07] border-indigo-500/30'
                         : 'bg-white border-indigo-200 shadow-xs'
                     }`}
                   >
@@ -234,7 +197,7 @@ export default function Skills() {
         {filteredCategories.length === 0 ? (
           <div
             className={`max-w-6xl mx-auto p-12 rounded-2xl border text-center ${
-              isDark ? 'bg-[#0c1020]/60 border-white/[0.07]' : 'bg-white border-slate-200'
+              isDark ? 'bg-[#0d100a]/60 border-white/[0.07]' : 'bg-white border-slate-200'
             }`}
           >
             <p className="font-mono text-sm text-slate-500">
@@ -256,7 +219,7 @@ export default function Skills() {
           <AnimatedSection
             className={`max-w-6xl mx-auto p-6 sm:p-10 rounded-3xl border relative overflow-hidden ${
               isDark
-                ? 'bg-[#080c18]/90 border-white/[0.08] shadow-2xl'
+                ? 'bg-[#080a07]/90 border-white/[0.08] shadow-2xl'
                 : 'bg-white border-slate-200/90 shadow-sm'
             }`}
           >

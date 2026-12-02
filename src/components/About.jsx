@@ -59,7 +59,7 @@ export default function About() {
         {/* Primary Resume Quote Box with Integrated Portrait Avatar */}
         <AnimatedSection delay={0.15} className="max-w-4xl mx-auto mb-16">
           <div className={`relative p-6 sm:p-8 rounded-2xl border backdrop-blur-xl shadow-lg transition-all ${isDark
-              ? 'bg-gradient-to-br from-[#0e1322]/90 via-[#0a0d18]/95 to-[#0e1322]/90 border-white/[0.08]'
+              ? 'bg-gradient-to-br from-[#10140d]/90 via-[#0a0c08]/95 to-[#10140d]/90 border-white/[0.08]'
               : 'bg-white border-slate-200/90 shadow-[0_4px_25px_-5px_rgba(0,0,0,0.05)]'
             }`}>
             <div className={`absolute -top-3 left-8 px-3 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest border ${isDark
@@ -79,7 +79,7 @@ export default function About() {
                     className="w-full h-full object-cover object-top hover:scale-110 transition-transform duration-300"
                   />
                 </div>
-                <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0a0d18] flex items-center justify-center shadow-xs" title="Online & Available">
+                <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0a0c08] flex items-center justify-center shadow-xs" title="Online & Available">
                   <span className="w-1.5 h-1.5 rounded-full bg-white" />
                 </div>
               </div>
@@ -93,13 +93,8 @@ export default function About() {
 
             <div className={`flex flex-wrap items-center justify-between gap-4 pt-4 border-t text-xs font-mono ${isDark ? 'border-white/[0.08] text-slate-400' : 'border-slate-100 text-slate-600'
               }`}>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                <span>Specialization: Artificial Intelligence &amp; Machine Learning</span>
-              </div>
-              <div>
-                Location: <span className={`font-medium ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>{personalInfo.location}</span>
-              </div>
+              
+              
             </div>
           </div>
         </AnimatedSection>
@@ -113,7 +108,7 @@ export default function About() {
                 key={idx}
                 whileHover={{ y: -6, transition: { duration: 0.2 } }}
                 className={`group relative p-6 rounded-2xl border transition-all duration-300 ${isDark
-                    ? 'bg-[#0b0f1d]/70 border-white/[0.07] hover:border-indigo-500/40 shadow-lg'
+                    ? 'bg-[#0b0d09]/70 border-white/[0.07] hover:border-indigo-500/40 shadow-lg'
                     : 'bg-white border-slate-200 hover:border-indigo-400 shadow-sm hover:shadow-md'
                   }`}
               >

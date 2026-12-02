@@ -10,7 +10,7 @@ export default function Footer({ onOpenResume }) {
   return (
     <footer className={`border-t py-12 relative text-xs transition-colors ${
       isDark
-        ? 'border-white/[0.08] bg-[#05070c] text-slate-400'
+        ? 'border-white/[0.08] bg-[#040504] text-slate-400'
         : 'border-slate-200 bg-slate-50 text-slate-600'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -45,7 +45,7 @@ export default function Footer({ onOpenResume }) {
             {/* Social links */}
             <div className="flex items-center gap-2 pt-2">
               <a
-                href="https://www.linkedin.com/in/hariharan-a-a164b3290/"
+                href="https://www.linkedin.com/in/hariharan-a-9a8a6b333/"
                 target="_blank"
                 rel="noreferrer"
                 className={`p-2 rounded-lg border transition-colors ${
@@ -59,7 +59,7 @@ export default function Footer({ onOpenResume }) {
                 <LinkedinIcon className="w-4 h-4 text-blue-600" />
               </a>
               <a
-                href="https://github.com/hariharan-1006"
+                href="https://github.com/Hariharan-A-jpg"
                 target="_blank"
                 rel="noreferrer"
                 className={`p-2 rounded-lg border transition-colors ${
@@ -73,7 +73,7 @@ export default function Footer({ onOpenResume }) {
                 <GithubIcon className={`w-4 h-4 ${isDark ? 'text-slate-200' : 'text-slate-800'}`} />
               </a>
               <a
-                href="https://leetcode.com/u/hariharan102006/"
+                href="https://leetcode.com/u/Hariharan_10102006/"
                 target="_blank"
                 rel="noreferrer"
                 className={`p-2 rounded-lg border transition-colors ${
@@ -166,7 +166,7 @@ export default function Footer({ onOpenResume }) {
             &copy; 2026 {personalInfo.name}. All rights reserved.
           </div>
           <div>
-            Built with React, Vite &amp; Tailwind CSS
+            Built with ❤️ by Hariharan
           </div>
         </div>
       </div>
