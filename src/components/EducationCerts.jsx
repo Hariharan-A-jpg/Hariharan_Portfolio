@@ -50,7 +50,7 @@ export default function EducationCerts() {
               </div>
               <div>
                 <h3 className={`font-display font-bold text-xl ${
-                  isDark ? 'text-white' : 'text-slate-900'
+                  isDark ? 'text-white' : 'text-slate-1000'
                 }`}>
                   Academic Journey
                 </h3>

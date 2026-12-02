@@ -113,19 +113,19 @@ export const projects = [
     problem: "When biased historical data is fed directly into machine learning models, automated systems perpetuate systemic demographic disparities. Most auditing tools only test trained models after deployment, when harm has already occurred.",
     solution: "A proactive pre-training auditing platform with statistical fairness metrics (Disparate Impact, Equal Opportunity, Demographic Parity) that audits historical training datasets and recommends sample balancing before model training commences.",
     outcomes: [
-      { metric: "Pre-Train", label: "Dataset Auditing", detail: "Identifies systemic bias before model weights are trained" },
-      { metric: "2-Stage", label: "Auditing Framework", detail: "Distribution parity inspection + disparity score computation" },
-      { metric: "3+", label: "Fairness Metrics", detail: "Evaluates Disparate Impact, Demographic Parity, & Equal Opportunity" },
-      { metric: "100%", label: "Remediation Guidance", detail: "Actionable re-weighting and sampling mitigation recommendations" }
+      { metric: "Pre-Train", label: "Dataset Auditing"  },
+      { metric: "2-Stage", label: "Auditing Framework" },
+      { metric: "3+", label: "Fairness Metrics",  },
+      { metric: "100%", label: "Remediation Guidance",  }
     ],
     architecture: {
       type: "Two-Stage AI Dataset Auditing Framework",
       steps: [
-        { title: "Dataset Ingestion", detail: "Historical training data ingested and parsed into feature matrices" },
-        { title: "Attribute Isolation", detail: "Sensitive demographic attributes (gender, community, income) extracted" },
-        { title: "Stage 1: Distribution Analysis", detail: "Statistical parity and class balance evaluated across subgroups" },
-        { title: "Stage 2: Disparity Scoring", detail: "Disparate Impact and Equal Opportunity ratios computed" },
-        { title: "Remediation Report", detail: "Generates actionable data re-weighting and balance recommendations" },
+        { title: "Dataset Ingestion"  },
+        { title: "Attribute Isolation" },
+        { title: "Stage 1: Distribution Analysis" },
+        { title: "Stage 2: Disparity Scoring" },
+        { title: "Remediation Report" },
       ]
     },
     challenges: "Handling sparse representations of marginalized demographic groups without introducing synthetic overfitting into the underlying training distribution.",
@@ -151,19 +151,19 @@ export const projects = [
     problem: "Traditional roll-call processes consume 10-15 minutes of every lecture, are prone to human proxy attendance, and generate fragmented paper logs that make administrative analytics tedious.",
     solution: "An automated edge vision device deployed with Raspberry Pi and custom face embeddings that silently verifies students upon entrance, logging real-time verified records to the database with zero teacher intervention.",
     outcomes: [
-      { metric: "100%", label: "Elimination of Proxy Attendance", detail: "Biometric 128D facial vector matching eliminates buddy punching" },
-      { metric: "< 2s", label: "Verification Latency", detail: "Near-instantaneous inference per entering student on edge hardware" },
-      { metric: "15 min", label: "Lecture Time Saved", detail: "Zero manual attendance taking required by professors per class" },
-      { metric: "Zero", label: "Administrative Paperwork", detail: "Real-time automated sync to administrative reporting database" }
+      { metric: "100%", label: "Elimination of Proxy Attendance"  },
+      { metric: "< 2s", label: "Verification Latency"  },
+      { metric: "15 min", label: "Lecture Time Saved" },
+      { metric: "Zero", label: "Administrative Paperwork" }
     ],
     architecture: {
       type: "Edge-to-Server Pipeline",
       steps: [
-        { title: "Camera Feed", detail: "Raspberry Pi Camera Module captures video frames in real-time" },
-        { title: "Face Detection", detail: "Haar-Cascade / MTCNN isolates faces and normalizes landmarks" },
-        { title: "Feature Extraction", detail: "Deep metric embedding generator produces 128D facial vectors" },
-        { title: "Vector Matching", detail: "Cosine distance classifier validates identity against student database" },
-        { title: "Attendance Record", detail: "Database commit with timestamp, student ID, and confidence score" },
+        { title: "Camera Feed" },
+        { title: "Face Detection" },
+        { title: "Feature Extraction" },
+        { title: "Vector Matching" },
+        { title: "Attendance Record" },
       ]
     },
     challenges: "Optimizing frame-rate processing latency on constrained Raspberry Pi hardware and mitigating varying classroom lighting conditions using histogram equalization.",
@@ -189,18 +189,18 @@ export const projects = [
     problem: "Citizens frequently miss out on critical government subsidies and welfare programs due to fragmented information, bureaucratic language, and complicated eligibility rules.",
     solution: "A unified, accessible Flutter application that translates user demographics into direct scheme matches with plain-language eligibility summaries and 1-click official links.",
     outcomes: [
-      { metric: "50+", label: "Welfare Schemes Indexed", detail: "State schemes covering agriculture, education, health, and pensions" },
-      { metric: "1-Click", label: "Official Submission Link", detail: "Direct connection to authentic Tamil Nadu government portal pages" },
-      { metric: "100%", label: "Eligibility Pre-screened", detail: "Citizen profile matches rule criteria before application submission" },
-      { metric: "Zero", label: "Bureaucratic Jargon", detail: "Simplified vernacular terms and clear document submission checklists" }
+      { metric: "50+", label: "Welfare Schemes Indexed" },
+      { metric: "1-Click", label: "Official Submission Link" },
+      { metric: "100%", label: "Eligibility Pre-screened" },
+      { metric: "Zero", label: "Bureaucratic Jargon" }
     ],
     architecture: {
       type: "Client-Service Interaction",
       steps: [
-        { title: "Citizen Intake", detail: "Flutter UI captures demographic and economic criteria" },
-        { title: "Attribute Normalization", detail: "Dart service structures data into standardized query payloads" },
-        { title: "Scheme Match Engine", detail: "Eligibility filter evaluates criteria rules against Tamil Nadu scheme database" },
-        { title: "Personalized Feed", detail: "Ranked results delivered with document requirements and portal URLs" },
+        { title: "Citizen Intake" },
+        { title: "Attribute Normalization" },
+        { title: "Scheme Match Engine" },
+        { title: "Personalized Feed" },
       ]
     },
     challenges: "Structuring dynamic, non-standardized government eligibility rules across agriculture, education, and social security into a queryable deterministic engine.",
@@ -226,18 +226,18 @@ export const projects = [
     problem: "University internship coordinators struggle to manually verify hundreds of students scattered across companies, resulting in late issue detection and unreliable manual tracking.",
     solution: "A modern MERN web portal that centralizes student progress logs and leverages ML models to identify at-risk students, ensuring proactive academic intervention and flawless auditability.",
     outcomes: [
-      { metric: "360°", label: "Student Tracking Visibility", detail: "Centralized weekly submissions, mentor reviews, and milestone audits" },
-      { metric: "Early", label: "At-Risk Early Detection", detail: "Predictive ML heuristic flagging lagging progress weeks before deadlines" },
-      { metric: "90%", label: "Less Coordinator Overhead", detail: "Eliminated manual spreadsheet tracking across student cohorts" },
-      { metric: "Instant", label: "Compliance Verification", detail: "Exportable institutional compliance reports for university boards" }
+      { metric: "360°", label: "Student Tracking Visibility"},
+      { metric: "Early", label: "At-Risk Early Detection" },
+      { metric: "90%", label: "Less Coordinator Overhead" },
+      { metric: "Instant", label: "Compliance Verification" }
     ],
     architecture: {
       type: "Full-Stack MERN + Analytics Flow",
       steps: [
-        { title: "Frontend Dashboard", detail: "React.js role-based UI for students, mentors, and administrators" },
-        { title: "API Gateway", detail: "Express.js & Node.js REST services handling authentication and submissions" },
-        { title: "Persistent Store", detail: "MongoDB tracking weekly logs, evaluations, and project milestones" },
-        { title: "Analytics Pipeline", detail: "ML heuristic engine computing engagement scores and completion trends" },
+        { title: "Frontend Dashboard" },
+        { title: "API Gateway" },
+        { title: "Persistent Store" },
+        { title: "Analytics Pipeline" },
       ]
     },
     challenges: "Building a flexible evaluation metric capable of equitably comparing diverse internship formats (corporate vs. research vs. startup).",
@@ -264,19 +264,19 @@ export const projects = [
     problem: "Early-stage founders spend weeks manually assembling market research, competitor matrices, and financial projections, often with biased conclusions and fragmented data.",
     solution: "An interconnected collective of autonomous AI agents operating in an asynchronous pipeline, cross-verifying assumptions and producing comprehensive venture blueprints in minutes.",
     outcomes: [
-      { metric: "5+", label: "Autonomous Agents", detail: "Dedicated AI agents coordinating idea, market, competitor, & financial tasks" },
-      { metric: "10x", label: "Faster Research Velocity", detail: "Compresses weeks of secondary market analysis into unified dossiers" },
-      { metric: "Zero", label: "Solo-Model Hallucinations", detail: "Adversarial cross-agent validation ensures grounded strategic conclusions" },
-      { metric: "Full", label: "End-to-End Blueprint", detail: "Executable venture dossiers with TAM calculations and GTM roadmap" }
+      { metric: "5+", label: "Autonomous Agents" },
+      { metric: "10x", label: "Faster Research Velocity"},
+      { metric: "Zero", label: "Solo-Model Hallucinations" },
+      { metric: "Full", label: "End-to-End Blueprint" }
     ],
     architecture: {
       type: "Multi-Agent Coordinated Graph",
       steps: [
-        { title: "Venture Prompt", detail: "Founder provides initial problem statement and target audience" },
-        { title: "Validation Agent", detail: "Critiques premise and runs initial feasibility scoring" },
-        { title: "Research & Competitor Agents", detail: "Parallel agents map existing market players and market size" },
-        { title: "Strategy Synthesis Agent", detail: "Consolidates findings into actionable go-to-market strategies" },
-        { title: "Executive Output", detail: "Generates comprehensive, multi-section Startup OS dossier" },
+        { title: "Venture Prompt" },
+        { title: "Validation Agent" },
+        { title: "Research & Competitor Agents" },
+        { title: "Strategy Synthesis Agent" },
+        { title: "Executive Output" },
       ]
     },
     challenges: "Preventing hallucinations across cross-agent message passing and maintaining shared contextual state across autonomous asynchronous sub-tasks.",
@@ -291,59 +291,75 @@ export const skillCategories = [
   {
     category: "Programming",
     icon: "Terminal",
-    
+    description: "Core languages for algorithmic problem solving, backend services, and cross-platform apps.",
     skills: [
-      { name: "Java", focus: "OOP, Enterprise Architecture, Data Structures" },
-      { name: "Python", focus: "AI/ML Workflows, Agent Systems, Scripting" },
-      { name: "C", focus: "Low-level Systems, Memory Management" },
-      { name: "C++", focus: "Algorithms, Performance-critical logic" },
-      { name: "Dart", focus: "Flutter Mobile & Cross-platform Development" },
+      { name: "Java", focus: "OOP, Enterprise Architecture, Data Structures", usedIn: ["Core CS", "Oracle Java Certified"] },
+      { name: "Python", focus: "AI/ML Workflows, Agent Systems, Flask & OpenCV", usedIn: ["BiasMitra", "Seamless Attendance", "AI-powered Startup OS"] },
+      { name: "C", focus: "Low-level Systems, Memory Management", usedIn: ["Systems & Foundations"] },
+      { name: "C++", focus: "Algorithms, Performance-critical Logic", usedIn: ["Competitive Coding / DSA"] },
+      { name: "Dart", focus: "Flutter Mobile & Cross-platform Development", usedIn: ["Ungal Thittam"] },
     ],
   },
   {
-    category: "Web Development",
+    category: "Web & 3D Frontend",
     icon: "Globe",
-    
+    description: "Modern full-stack frameworks, REST APIs, and interactive 3D/motion web experiences.",
     skills: [
-      { name: "React.js", focus: "Component Architecture, State, Hooks, Modern UI" },
-      { name: "Node.js", focus: "Asynchronous Runtime, Microservices, Event Loop" },
-      { name: "Express.js", focus: "RESTful API Design, Middleware, Routing" },
-      { name: "Flask", focus: "Python Lightweight Web Services & ML Model Serving" },
-      { name: "HTML", focus: "Semantic Web Structure, SEO, Accessibility" },
-      { name: "CSS", focus: "Responsive Layouts, Modern Styling, Flex/Grid" },
-      { name: "REST APIs", focus: "Endpoint Architecture, JSON Serialization, CRUD" },
+      { name: "React.js", focus: "Component Architecture, Hooks, Modern Interactive UI", usedIn: ["Trackify", "EduCentro Internship", "Portfolio"] },
+      { name: "Node.js", focus: "Asynchronous Runtime, Microservices, Event Loop", usedIn: ["Trackify", "EduCentro Internship"] },
+      { name: "Express.js", focus: "RESTful API Design, Middleware, Routing", usedIn: ["Trackify", "EduCentro Internship"] },
+      { name: "Flask", focus: "Python Lightweight Web Services & ML Model Serving", usedIn: ["BiasMitra"] },
+      { name: "Tailwind CSS", focus: "Utility-First Design Systems, Responsive Bento Grids", usedIn: ["Trackify", "Portfolio"] },
+      { name: "Three.js", focus: "WebGL 3D Scenes, React Three Fiber & Interactive Visuals", usedIn: ["Portfolio 3D Assistant & Hero"] },
+      { name: "HTML", focus: "Semantic Web Structure, SEO, Accessibility", usedIn: ["Web Applications"] },
+      { name: "CSS", focus: "Responsive Layouts, Modern Styling, Flex/Grid", usedIn: ["Web Applications"] },
+      { name: "REST APIs", focus: "Endpoint Architecture, JSON Serialization, CRUD", usedIn: ["Trackify", "Ungal Thittam", "BiasMitra"] },
+    ],
+  },
+  {
+    category: "AI, ML & Mobile",
+    icon: "Cpu",
+    description: "Applied computer vision, dataset auditing, agentic orchestration, and cross-platform mobile.",
+    skills: [
+      { name: "OpenCV", focus: "Real-Time Face Detection & Edge Vision Pipelines", usedIn: ["Seamless Attendance using AI"] },
+      { name: "Pandas", focus: "Dataframe Wrangling, Parity Analysis & Feature Engineering", usedIn: ["BiasMitra"] },
+      { name: "Scikit-Learn", focus: "Statistical Fairness Metrics, Classification & Heuristics", usedIn: ["BiasMitra", "Trackify"] },
+      { name: "Flutter", focus: "Cross-Platform Mobile UI & Citizen Welfare Workflows", usedIn: ["Ungal Thittam"] },
+      { name: "Agentic AI", focus: "Multi-Agent Workflows, State & Autonomous Task Delegation", usedIn: ["AI-powered Startup OS (Aptitude Guru)"] },
+      { name: "Prompt Engineering", focus: "Structured Grounding, RAG Context & Multi-Step Reasoning", usedIn: ["AI-powered Startup OS", "Portfolio AI Assistant"] },
     ],
   },
   {
     category: "Core Concepts",
     icon: "Brain",
-    
+    description: "Computer science fundamentals underpinning reliable software engineering.",
     skills: [
-      { name: "Data Structures & Algorithms", focus: "Time & Space Complexity, Trees, Graphs, Sorting" },
-      { name: "DBMS", focus: "Relational Modeling, Normalization, Query Optimization" },
-      { name: "AI & ML", focus: "Computer Vision, Model Training, Predictive Heuristics" },
-      { name: "Operating Systems", focus: "Process Scheduling, Threading, Virtual Memory" },
-      { name: "OOP", focus: "Encapsulation, Inheritance, Polymorphism, Abstraction" },
+      { name: "Data Structures & Algorithms", focus: "Time & Space Complexity, Trees, Graphs, Sorting", usedIn: ["LeetCode & Problem Solving"] },
+      { name: "DBMS", focus: "Relational Modeling, Normalization, Query Optimization", usedIn: ["Trackify", "Seamless Attendance"] },
+      { name: "AI & ML", focus: "Computer Vision, Model Training, Predictive Heuristics", usedIn: ["BiasMitra", "Seamless Attendance", "Trackify"] },
+      { name: "Operating Systems", focus: "Process Scheduling, Threading, Virtual Memory", usedIn: ["Edge & Backend Systems"] },
+      { name: "OOP", focus: "Encapsulation, Inheritance, Polymorphism, Abstraction", usedIn: ["Java & Dart Systems"] },
     ],
   },
   {
     category: "Databases",
     icon: "Database",
-   
+    description: "Relational and document stores powering full-stack applications.",
     skills: [
-      { name: "MySQL", focus: "Relational Tables, ACID Transactions, Foreign Keys" },
-      { name: "PostgreSQL", focus: "Advanced Relational Queries, Indexing, JSONB" },
-      { name: "MongoDB", focus: "NoSQL Document Storage, Aggregation Pipelines, Mongoose" },
+      { name: "MySQL", focus: "Relational Tables, ACID Transactions, Foreign Keys", usedIn: ["Relational Backends"] },
+      { name: "PostgreSQL", focus: "Advanced Relational Queries, Indexing, JSONB", usedIn: ["Structured Data Services"] },
+      { name: "MongoDB", focus: "NoSQL Document Storage, Aggregation Pipelines, Mongoose", usedIn: ["Trackify", "EduCentro Internship"] },
     ],
   },
   {
-    category: "Deployment",
+    category: "Cloud & Tooling",
     icon: "Cloud",
-    
+    description: "Cloud deployment platforms, version control, and production delivery workflows.",
     skills: [
-      { name: "Vercel", focus: "Serverless Frontend & API Deployment, Edge Network" },
-      { name: "Render", focus: "Cloud Web Services, Background Workers, Managed DBs" },
-      { name: "AWS Deployment", focus: "Hands-on experience deploying frontend & backend applications" },
+      { name: "AWS Deployment", focus: "Hands-on experience deploying frontend & backend applications", usedIn: ["EduCentro Internship"] },
+      { name: "Vercel", focus: "Serverless Frontend & API Deployment, Edge Network", usedIn: ["Portfolio & Web Apps"] },
+      { name: "Render", focus: "Cloud Web Services, Background Workers, Managed DBs", usedIn: ["Full-Stack Services"] },
+      { name: "Git & GitHub", focus: "Version Control, Branching Workflows & Collaborative Reviews", usedIn: ["All Projects"] },
     ],
   },
 ];

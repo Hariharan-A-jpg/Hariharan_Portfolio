@@ -18,14 +18,7 @@ export default function Experience() {
         
         {/* Section Header */}
         <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
-          <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider mb-4 border ${
-            isDark
-              ? 'bg-blue-500/10 border-blue-500/20 text-blue-400'
-              : 'bg-blue-50 border-blue-200 text-blue-700'
-          }`}>
-            <Building2 className="w-3.5 h-3.5" />
-            <span>Work &amp; Applied Projects</span>
-          </div>
+          
           <h2 className={`font-display font-bold text-3xl sm:text-4xl tracking-tight ${
             isDark ? 'text-white' : 'text-slate-900'
           }`}>

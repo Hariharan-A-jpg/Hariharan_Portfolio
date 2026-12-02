@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, ArrowUpRight, AlertCircle, CheckCircle2, TrendingUp, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowUpRight, AlertCircle, CheckCircle2, TrendingUp } from 'lucide-react';
 import { projects } from '../data/portfolioData';
 import { useTheme } from '../context/themeContext';
 import ProjectLivePreview from './ProjectLivePreview';
@@ -57,20 +57,14 @@ export default function Projects({ onOpenProject, selectedCategory, onSelectCate
 
         {/* Section Header */}
         <AnimatedSection className="text-center max-w-3xl mx-auto mb-10">
-          <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider mb-4 border ${isDark
-              ? 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400'
-              : 'bg-sky-50 border-sky-200 text-sky-700'
-            }`}>
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Interactive 3D Project Stage</span>
-          </div>
+          
           <h2 className={`font-display font-extrabold text-3xl sm:text-5xl tracking-tight ${isDark ? 'text-white' : 'text-slate-900'
             }`}>
             Featured Engineering Showcase
           </h2>
           <p className={`text-sm sm:text-base mt-3 max-w-xl mx-auto ${isDark ? 'text-slate-400' : 'text-slate-600'
             }`}>
-            Explore intelligent applications through the interactive 3D showcase. Select any project to inspect live simulations, architecture, and outcomes.
+           
           </p>
           <div className="w-16 h-1 bg-gradient-to-r from-cyan-500 to-indigo-500 mx-auto mt-4 rounded-full" />
 

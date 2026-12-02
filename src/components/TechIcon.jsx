@@ -41,6 +41,8 @@ const TECH_IMAGE_MAP = {
   'Pandas': `${DEVICON_BASE}/pandas/pandas-original.svg`,
   'Scikit-Learn': `${DEVICON_BASE}/scikitlearn/scikitlearn-original.svg`,
   'JSON': `${DEVICON_BASE}/json/json-original.svg`,
+  'Three.js': `${DEVICON_BASE}/threejs/threejs-original.svg`,
+  'Git & GitHub': `${DEVICON_BASE}/git/git-original.svg`,
 };
 
 function renderFallbackIcon(name, className) {
@@ -67,8 +69,8 @@ export default function TechIcon({ name, className = 'w-5 h-5', containerClass =
   const [imgError, setImgError] = useState(false);
   const src = TECH_IMAGE_MAP[name];
 
-  // Express, Flask, and Vercel icons are dark monochrome by default; invert in dark mode via CSS class if needed
-  const isMonochromeDark = name === 'Express.js' || name === 'Flask' || name === 'Vercel';
+  // Express, Flask, Vercel, and Three.js icons are dark monochrome by default; invert in dark mode
+  const isMonochromeDark = name === 'Express.js' || name === 'Flask' || name === 'Vercel' || name === 'Three.js';
 
   if (src && !imgError) {
     return (

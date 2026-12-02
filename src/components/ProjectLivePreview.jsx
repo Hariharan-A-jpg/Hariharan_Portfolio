@@ -205,7 +205,7 @@ export default function ProjectLivePreview({ project }) {
             <TrendingUp className="w-3.5 h-3.5 text-blue-400" />
             <span>Latest: Week 8 Architecture Sprint submitted</span>
           </div>
-          <span className="text-emerald-400 text-[11px] font-bold">Approved by Industry Mentor</span>
+         
         </div>
       </div>
     );

@@ -12,27 +12,27 @@ export default function About() {
     {
       icon: Code2,
       title: "Full-Stack Development",
-      description: "Building responsive, component-driven client interfaces and high-throughput REST APIs using React.js, Node.js, Express.js, and MongoDB.",
+      
       tag: "Full Stack",
     },
     {
       icon: Cloud,
       title: "AWS Cloud Deployment",
-      description: "Assisting in deploying and configuring web frontend and backend services on Amazon Web Services and modern edge hosting platforms.",
+     
       tag: "Cloud Infrastructure",
     },
     {
       icon: Sparkles,
       title: "Agentic & Applied AI",
-      description: "Designing autonomous multi-agent pipelines for strategic problem-solving and real-time computer vision on embedded IoT hardware.",
+      
       tag: "Autonomous Systems",
     },
   ];
 
   const quickStats = [
     { label: "Institution", value: "Sri Eshwar College", sub: "B.E. CSE (AI & ML)" },
-    { label: "Academic Standing", value: "7.65 CGPA", sub: "Up to 5th Semester" },
-    { label: "Industry Work", value: "2 Experiences", sub: "EduCentro & Aptitude Guru" },
+    
+    { label: "Industry Work", value: "2 Experiences"  },
     { label: "Certifications", value: "4 Credentials", sub: "AWS, IBM, NPTEL, Udemy" },
   ];
 
@@ -148,7 +148,7 @@ export default function About() {
         </AnimatedSection>
 
         {/* Quick Verified Academic & Experience Metrics */}
-        <AnimatedSection delay={0.35} className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <AnimatedSection delay={0.35} className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
           {quickStats.map((item, idx) => (
             <motion.div
               key={idx}
