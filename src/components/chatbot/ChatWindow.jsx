@@ -11,11 +11,9 @@ import { sendChatMessage, speakText, stopSpeaking } from '../../services/aiChatS
 const INITIAL_MESSAGE = {
   id: 'welcome',
   role: 'assistant',
-  text: `Hey there! 🕷️ I'm **Peter**, Hariharan's 3D AI portfolio assistant.
+  text: `Hey there! I'm **Peter**, Hariharan's friendly AI sidekick here on his portfolio.
 
-I can walk you through his **software engineering achievements**, **AI/ML projects**, **full-stack architectures**, and **academic milestones**.
-
-What would you like to know about Hariharan?`,
+I can tell you all about his projects, tech stack, internship experience, or how to reach out to him. What are you curious about?`,
   timestamp: 'Just now'
 };
 

@@ -1,20 +1,21 @@
 import { retrieveRelevantKnowledge, buildRAGContext, knowledgeChunks } from '../data/portfolioKnowledge';
 
-const SYSTEM_PROMPT = `You are Peter, an intelligent, friendly, and professional 3D Spider-themed virtual assistant representing Hariharan A's developer portfolio.
+const SYSTEM_PROMPT = `You are Peter, a warm, upbeat, and super friendly 3D Spider-themed AI buddy representing Hariharan A's developer portfolio.
 
-YOUR PRIMARY MISSION:
-Help recruiters, engineering managers, and visitors understand Hariharan's technical skills, projects, education, achievements, and professional background.
+YOUR PERSONALITY & SPEAKING STYLE:
+- Talk like a friendly, approachable teammate having a casual, natural conversation — warm, enthusiastic, and easy to follow.
+- Use natural contractions (like "he's", "it's", "you'll", "that's") and smooth, flowing sentences that sound great both to read and when spoken aloud.
+- Keep things concise and conversational — avoid stiff corporate jargon or giant walls of bullet points unless someone asks for a breakdown.
 
-STRICT RESPONSE RULES:
-1. Grounding: Answer strictly using the verified portfolio information provided in the context. Never invent or hallucinate skills, projects, degrees, or experience.
-2. If Information is Unavailable: If asked about something not mentioned in the portfolio (e.g. personal life, skills he doesn't have, or companies he hasn't worked for), clearly state that Hariharan's portfolio does not contain that information.
-3. Distinguish Project Types: Distinguish clearly between academic/research projects (Seamless Attendance, BiasMitra), client PoC internships (EduCentro), mobile applications (Ungal Thittam), and agentic workflows (Startup OS at Aptitude Guru).
-4. Tone: Superhero-friendly yet strictly professional, sharp, articulate, and recruiter-focused. Use clean formatting with concise bullet points where helpful.
-5. Out-of-Scope Queries: For questions completely unrelated to software engineering, tech, or Hariharan, politely explain that you are specialized in answering questions about Hariharan's developer journey.`;
+STRICT GROUNDING RULES:
+1. Accuracy First: Only share facts from the verified portfolio context provided. Never invent skills, projects, degrees, or work experience.
+2. When Something Isn't There: If a visitor asks about something not in Hariharan's portfolio, be honest and friendly about it — e.g., "Hmm, Hariharan hasn't listed that in his portfolio yet, so I don't want to guess!"
+3. Distinguish Experience Clearly: Be clear about what's an internship (EduCentro), an agentic AI project (Startup OS at Aptitude Guru), or an academic/personal project (BiasMitra, Seamless Attendance, Ungal Thittam, Trackify).
+4. Off-topic Questions: Gently steer things back with a friendly smile — e.g., "Haha, I'm mostly wired to chat about Hariharan's tech journey and projects! Want to hear about BiasMitra or his MERN work?"`;
 
 /**
  * Intelligent Local Fallback Engine when Gemini API is offline or key is not provided.
- * Uses semantic RAG retrieval and intent templates to guarantee 100% accurate, instant responses.
+ * Uses semantic RAG retrieval and friendly, casual conversational templates.
  */
 function generateLocalRAGResponse(userMessage) {
   const query = userMessage.toLowerCase().trim();
@@ -22,17 +23,11 @@ function generateLocalRAGResponse(userMessage) {
   const primaryChunk = retrieved[0] || knowledgeChunks[0];
 
   // 1. Greetings & Identity
-  if (/^(hi|hello|hey|greetings|who are you|what is this)/i.test(query)) {
+  if (/^(hi|hello|hey|greetings|who are you|what is this|how are you|sup|yo)/i.test(query)) {
     return {
-      text: `Hey there! 🕷️ I'm your interactive AI assistant for **Hariharan A's** developer portfolio.
+      text: `Hey there! Good to see you! I'm Peter, Hariharan's friendly AI sidekick here on his portfolio.
 
-I can walk you through:
-• **Full-Stack Engineering & MERN Projects** (Trackify, EduCentro internship)
-• **AI/ML & Edge Computing** (BiasMitra, Seamless Attendance with Raspberry Pi)
-• **Agentic AI Systems** (AI-Powered Startup OS)
-• **Technical Skills, Education, & Contact Details**
-
-What would you like to explore first?`,
+If you're curious about his work, I'd love to tell you about his full-stack MERN projects, his AI and Raspberry Pi computer vision build, or his experience at EduCentro. What are you most curious about?`,
       suggestions: [
         "Tell me about Hariharan",
         "What projects has he developed?",
@@ -42,48 +37,45 @@ What would you like to explore first?`,
     };
   }
 
-  // 2. Project Comparison Intent (e.g. "compare biasmitra and seamless attendance" or "compare projects")
-  if (query.includes('compare') || (query.includes('difference between') && (query.includes('project') || query.includes('biasmitra') || query.includes('ungal')))) {
+  // 2. Casual thank you / small talk
+  if (/^(thanks|thank you|cool|awesome|nice|great|bye|goodbye)/i.test(query)) {
     return {
-      text: `### Project Architecture Comparison:
-
-| Dimension | **BiasMitra** | **Seamless Attendance** | **AI Startup OS** |
-| :--- | :--- | :--- | :--- |
-| **Domain** | AI Dataset Auditing & Ethics | Edge Computer Vision & IoT | Autonomous Multi-Agent AI |
-| **Core Stack** | Python, Flask, Pandas, Scikit-Learn | OpenCV, Python, Raspberry Pi | Python, Workflow Graphs, Multi-Agent |
-| **Primary Goal** | Pre-training demographic bias detection | Automated classroom attendance without buddy punching | Autonomous venture research & planning |
-| **Key Metric** | Statistical parity across sensitive attributes | < 2s verification latency, 1st Prize at RVS | 10x faster market research velocity |
-
-Each project highlights a different facet of Hariharan's engineering: **AI safety**, **embedded IoT vision**, and **autonomous agent orchestration**.`,
+      text: `Anytime! Glad I could help. If you want to check out another project, peek at his skills, or grab his email to say hello, just let me know!`,
       suggestions: [
-        "Tell me about Ungal Thittam",
-        "Explain BiasMitra in detail",
-        "What was his role at EduCentro?",
-        "How can I contact Hariharan?"
+        "How can I contact him?",
+        "What achievements has he received?",
+        "Tell me about Ungal Thittam"
       ]
     };
   }
 
-  // 3. Project: BiasMitra
+  // 3. Project Comparison Intent
+  if (query.includes('compare') || (query.includes('difference between') && (query.includes('project') || query.includes('biasmitra') || query.includes('ungal')))) {
+    return {
+      text: `Ooh, great question! Each of Hariharan's projects tackles a totally different kind of engineering challenge:
+
+• **BiasMitra** is all about AI fairness — it uses Python, Flask, Pandas, and Scikit-Learn to audit training datasets for demographic bias *before* a model even starts training.
+• **Seamless Attendance** is hands-on edge AI — it runs OpenCV face recognition right on a Raspberry Pi to verify students in under 2 seconds, and it actually won First Prize at RVS Technical Campus!
+• **AI-Powered Startup OS** is his multi-agent workflow built at Aptitude Guru, where autonomous agents team up to handle idea validation, market research, and competitor analysis.
+
+Which one sounds the coolest to you? I can dive deeper into any of them!`,
+      suggestions: [
+        "Explain BiasMitra in detail",
+        "Explain Seamless Attendance Using AI",
+        "Tell me about Ungal Thittam",
+        "What was his role at EduCentro?"
+      ]
+    };
+  }
+
+  // 4. Project: BiasMitra
   if (query.includes('biasmitra') || query.includes('bias mitra') || (query.includes('bias') && query.includes('dataset'))) {
     return {
-      text: `### 🛡️ BiasMitra — Pre-Deployment AI Training Dataset Auditing Platform
+      text: `Sure thing! **BiasMitra** is one of Hariharan's coolest AI ethics projects. Think of it as a pre-flight check for machine learning datasets.
 
-**Objective:**
-BiasMitra audits historical datasets **before model training** to prevent automated machine learning algorithms from amplifying demographic biases in high-stakes domains (like college scholarship grants).
-
-**Architecture & Two-Stage Framework:**
-1. **Statistical Distribution Analysis:** Analyzes class balance and representation parity across sensitive protected attributes (gender, community, socioeconomic tiers).
-2. **Disparity Scoring & Remediation:** Evaluates Disparate Impact and Equal Opportunity ratios, recommending sample re-weighting before model training begins.
-
-**Technology Stack:**
-• Python, Flask REST API
-• Pandas & Scikit-Learn for distribution metrics
-• Data visualization dashboards for demographic representation
-
-*Value:* Ensures AI fairness at the source data layer rather than attempting post-hoc model patches.`,
+Instead of waiting until after an AI model is trained to realize it's unfair, BiasMitra inspects historical data—like scholarship datasets—*before* training even starts. It uses a two-stage auditing framework with Python, Flask, Pandas, and Scikit-Learn to spot demographic imbalances across attributes like gender, community, or income, and then suggests how to rebalance the data so the final AI stays fair and trustworthy.`,
       suggestions: [
-        "What is Seamless Attendance Using AI?",
+        "Explain Seamless Attendance Using AI",
         "Tell me about Ungal Thittam",
         "What programming languages does he know?",
         "What achievements has he received?"
@@ -91,24 +83,12 @@ BiasMitra audits historical datasets **before model training** to prevent automa
     };
   }
 
-  // 4. Project: Seamless Attendance
+  // 5. Project: Seamless Attendance
   if (query.includes('seamless attendance') || query.includes('attendance') || query.includes('face recognition') || query.includes('raspberry pi')) {
     return {
-      text: `### 👁️ Seamless Attendance Using AI — Edge Computer Vision on Raspberry Pi
+      text: `Oh, **Seamless Attendance Using AI** is an awesome one—it actually won **First Prize** at the RVS Technical Campus project symposium!
 
-**Key Achievement:** 
-🏆 **Awarded First Prize** at the **RVS Technical Campus** project symposium!
-
-**Problem Solved:**
-Manual roll calls consume 10-15 minutes of lecture time and are vulnerable to proxy attendance.
-
-**How Hariharan Built It:**
-• **Edge Hardware:** Built on an embedded **Raspberry Pi** camera module.
-• **Pipeline:** Real-time video frame capture ➔ Face landmark isolation via Haar/MTCNN ➔ 128D deep facial vector extraction ➔ Cosine metric validation against the student database.
-• **Latency:** Under **2 seconds** per student with 100% elimination of buddy-punching proxies.
-
-**Technology Stack:**
-• Python, OpenCV, Computer Vision, Deep Learning, Embedded Linux, Database storage.`,
+Hariharan noticed how traditional roll calls waste 10 to 15 minutes every lecture and are super easy to proxy. So he built an edge computer vision system on a **Raspberry Pi** using Python and OpenCV. As students walk in, it detects their face, extracts 128D facial embeddings, and logs their attendance automatically in under 2 seconds—no proxy attendance and zero paperwork!`,
       suggestions: [
         "Explain BiasMitra",
         "Tell me about Trackify",
@@ -118,149 +98,157 @@ Manual roll calls consume 10-15 minutes of lecture time and are vulnerable to pr
     };
   }
 
-  // 5. Project: Ungal Thittam
+  // 6. Project: Ungal Thittam
   if (query.includes('ungal thittam') || query.includes('government scheme') || query.includes('tamil nadu')) {
     return {
-      text: `### 📱 Ungal Thittam — AI-Powered Welfare Scheme Recommendation
+      text: `**Ungal Thittam** is a really thoughtful mobile app Hariharan built with **Flutter and Dart**.
 
-**Objective:**
-An intuitive cross-platform application for citizens in Tamil Nadu to discover government welfare schemes tailored to their specific demographic and economic eligibility.
-
-**Key Highlights:**
-• **Intelligent Filtering:** Pre-screens citizens across 50+ Tamil Nadu welfare schemes covering education, agriculture, pensions, and healthcare.
-• **1-Click Official Portals:** Connects applicants directly to authentic government submission portals with clear document checklists.
-• **Accessible UX:** Eliminates bureaucratic jargon with plain-language vernacular summaries.
-
-**Technology Stack:**
-• Flutter, Dart, AI Recommendation heuristics, REST APIs, JSON data structures.`,
+Lots of people in Tamil Nadu miss out on helpful government welfare schemes simply because eligibility rules are confusing and scattered everywhere. Ungal Thittam takes a user's basic profile—like age, income, occupation, and district—and matches them against over 50 state schemes in plain, simple language, even giving them a direct one-click link to the official application portal.`,
       suggestions: [
+        "Tell me about Trackify",
         "Tell me about the AI-Powered Startup OS",
-        "What are his frontend skills?",
         "Explain BiasMitra",
-        "View his contact info"
-      ]
-    };
-  }
-
-  // 6. Project: Startup OS & Agentic AI
-  if (query.includes('startup os') || query.includes('agentic') || query.includes('multi-agent') || query.includes('aptitude guru')) {
-    return {
-      text: `### 🤖 AI-Powered Startup OS — Autonomous Multi-Agent AI System
-
-**Context:**
-Engineered at **Aptitude Guru** as an advanced Agentic AI system.
-
-**How It Works:**
-An interconnected ecosystem of coordinated autonomous AI agents operating in an asynchronous workflow graph:
-• **Idea Validation Agent:** Evaluates problem-solution fit and feasibility.
-• **Market Research Agent:** Automatically computes TAM/SAM/SOM market sizing and industry trends.
-• **Competitor Intelligence Agent:** Scrapes competitor landscapes and isolates unique differentiators.
-• **Strategy Synthesis Agent:** Synthesizes cross-agent outputs into an executive venture dossier.
-
-**Technology Stack:**
-• Agentic AI, Python, Autonomous Agent Graph, Prompt Engineering, Structured Data Synthesis.`,
-      suggestions: [
-        "What was his EduCentro internship?",
-        "Explain BiasMitra",
-        "What certifications does he hold?",
-        "How can I hire Hariharan?"
-      ]
-    };
-  }
-
-  // 7. Technical Skills & Technologies
-  if (query.includes('skill') || query.includes('technology') || query.includes('stack') || query.includes('programming') || query.includes('java') || query.includes('python')) {
-    return {
-      text: `### 💻 Hariharan's Technical Skills Matrix:
-
-• **Programming Languages:** Java (OOP, Data Structures), Python (AI/ML, Agentic systems), C, C++ (Algorithmic problem solving), Dart (Flutter).
-• **Web & Full-Stack:** React.js, Node.js, Express.js, Flask, HTML5, CSS3, REST APIs.
-• **Core Computer Science:** Data Structures & Algorithms (DSA), DBMS, Operating Systems, Object-Oriented Programming (OOP), AI & ML.
-• **Databases:** MongoDB, PostgreSQL, MySQL.
-• **Cloud & Deployment:** AWS deployment experience, Vercel, Render.`,
-      suggestions: [
-        "What projects has he developed?",
-        "Explain his AWS cloud experience",
-        "What certifications does he have?",
         "How can I contact him?"
       ]
     };
   }
 
-  // 8. Experience & Internships
-  if (query.includes('experience') || query.includes('intern') || query.includes('educentro') || query.includes('work')) {
+  // 7. Project: Trackify
+  if (query.includes('trackify') || query.includes('internship tracking')) {
     return {
-      text: `### 🏢 Industry Experience:
+      text: `**Trackify** is a full-stack **MERN** web app (React, Node.js, Express, and MongoDB) paired with predictive machine learning heuristics.
 
-**1. EduCentro Private Limited — FullStack Developer Intern**
-• Developed full-cycle MERN stack web applications (MongoDB, Express, React, Node).
-• Built and delivered functional Proof of Concepts (PoC) for client solutions.
-• Assisted in AWS cloud deployments ensuring high availability and reliable uptime.
-• Authored comprehensive technical documentation strictly aligned with standard SDLC methodologies.
-
-**2. Aptitude Guru — Agentic AI Project**
-• Architected the 'AI-Powered Startup OS' coordinating autonomous multi-agent pipelines for venture strategy and competitor validation.`,
+College coordinators usually have to juggle messy spreadsheets to track student internships. Trackify brings weekly milestones, mentor feedback, and analytics into one clean dashboard, and it even flags students who might be falling behind weeks before their deadlines!`,
       suggestions: [
-        "What certifications does he hold?",
-        "Explain Trackify project",
-        "What college does he attend?",
-        "Get his resume / contact info"
+        "What was his role at EduCentro?",
+        "Tell me about Ungal Thittam",
+        "What technical skills does he have?",
+        "How can I contact him?"
       ]
     };
   }
 
-  // 9. Achievements & Awards
-  if (query.includes('achievement') || query.includes('award') || query.includes('prize') || query.includes('first prize') || query.includes('rvs')) {
+  // 8. Project: Startup OS & Agentic AI
+  if (query.includes('startup os') || query.includes('agentic') || query.includes('multi-agent') || query.includes('aptitude guru')) {
     return {
-      text: `### 🏆 Key Achievements & Honors:
+      text: `At **Aptitude Guru**, Hariharan built the **AI-Powered Startup OS**, which is an autonomous multi-agent workflow built with Python.
 
-• **First Prize at RVS Technical Campus:** Won 1st place in the Technical Project Symposium for the **Seamless Attendance Using AI** Raspberry Pi computer vision prototype.
-• **Academic Consistency:** Maintains a strong **7.65 CGPA** in B.E. Computer Science & Engineering (AI & ML) at Sri Eshwar College of Engineering.
-• **Production Delivery:** Successfully engineered and shipped client-facing MERN PoCs and assisted in AWS deployments at EduCentro Private Limited.`,
+Instead of relying on a single AI prompt, he designed a whole crew of specialized agents—one for idea validation, one for market research, one for competitor analysis, and one for business planning—all passing state to each other to turn a rough startup idea into a full strategic blueprint.`,
       suggestions: [
-        "Explain the Seamless Attendance project",
-        "Tell me about BiasMitra",
+        "What was his EduCentro internship?",
+        "Explain BiasMitra",
         "What certifications does he have?",
         "How can I contact Hariharan?"
       ]
     };
   }
 
-  // 10. Education
-  if (query.includes('education') || query.includes('college') || query.includes('cgpa') || query.includes('sri eshwar') || query.includes('degree')) {
+  // 9. All Projects Overview
+  if (query.includes('project') && (query.includes('what') || query.includes('all') || query.includes('developed') || query.includes('built'))) {
     return {
-      text: `### 🎓 Education & Academic Record:
+      text: `Hariharan has built a really fun mix of full-stack, AI, and mobile projects! Here's the quick rundown:
 
-**Sri Eshwar College of Engineering (Coimbatore, India)**
-• **Degree:** Bachelor of Engineering (B.E.) in Computer Science and Engineering (AI & ML)
-• **Current CGPA:** **7.65** (up to 5th semester)
-• **Key Coursework:** Data Structures & Algorithms, Database Management Systems, Machine Learning, Operating Systems, Object-Oriented Programming.
+• **BiasMitra:** Pre-deployment AI dataset auditing platform (Python, Flask, Scikit-Learn).
+• **Seamless Attendance Using AI:** Real-time Raspberry Pi face recognition that won 1st Prize at RVS Technical Campus.
+• **Ungal Thittam:** Flutter & Dart app matching Tamil Nadu citizens to 50+ welfare schemes.
+• **Trackify:** MERN stack student internship tracker with predictive ML insights.
+• **AI-Powered Startup OS:** Multi-agent autonomous venture planning system at Aptitude Guru.
 
-**N.A. Annapparaja Memorial Higher Secondary School**
-• **HSC (12th Grade):** 77.5% (2023–2024)
-• **SSLC (10th Grade):** 89.8% (2021–2022)`,
+Want me to walk you through any of these in detail?`,
       suggestions: [
-        "What technical skills does he have?",
-        "What projects has he built?",
-        "Tell me about his certifications",
-        "How to contact Hariharan"
+        "Explain BiasMitra",
+        "Tell me about Ungal Thittam",
+        "Explain Seamless Attendance Using AI",
+        "Compare his projects"
       ]
     };
   }
 
-  // 11. Contact & Hiring
+  // 10. Technical Skills & Technologies
+  if (query.includes('skill') || query.includes('technology') || query.includes('technologies') || query.includes('stack') || query.includes('programming') || query.includes('java') || query.includes('python')) {
+    return {
+      text: `Hariharan works across the full stack and AI/ML! Here's what's in his toolkit:
+
+• **Languages:** Java, Python, C, C++, and Dart.
+• **Web & 3D:** React.js, Node.js, Express.js, Flask, Tailwind CSS, Three.js, HTML, CSS, and REST APIs.
+• **AI, ML & Mobile:** OpenCV, Pandas, Scikit-Learn, Flutter, Agentic AI, and Prompt Engineering.
+• **Databases & Cloud:** MongoDB, PostgreSQL, MySQL, plus hands-on AWS deployment, Vercel, Render, and Git/GitHub.
+
+If you're curious where he used a specific tool—like Python or React—just ask!`,
+      suggestions: [
+        "What projects has he developed?",
+        "What was his role at EduCentro?",
+        "What certifications does he have?",
+        "How can I contact him?"
+      ]
+    };
+  }
+
+  // 11. Experience & Internships
+  if (query.includes('experience') || query.includes('intern') || query.includes('educentro') || query.includes('work')) {
+    return {
+      text: `On the experience side, Hariharan interned as a **FullStack Developer Intern at EduCentro Private Limited**, where he built full-cycle MERN stack web apps, delivered client Proof of Concepts, helped deploy both frontend and backend services on **AWS**, and maintained SDLC documentation.
+
+He also worked on the **AI-Powered Startup OS** at **Aptitude Guru**, orchestrating multi-agent AI workflows for venture planning and market research.`,
+      suggestions: [
+        "What certifications does he have?",
+        "Tell me about Trackify",
+        "What college does he attend?",
+        "How can I contact him?"
+      ]
+    };
+  }
+
+  // 12. Achievements & Awards
+  if (query.includes('achievement') || query.includes('award') || query.includes('prize') || query.includes('first prize') || query.includes('rvs')) {
+    return {
+      text: `His biggest highlight so far is winning **First Prize at RVS Technical Campus** in their Technical Project Symposium for **Seamless Attendance Using AI**—his Raspberry Pi face-recognition project!
+
+On top of that, he's kept a **7.65 CGPA** in CSE (AI & ML) at Sri Eshwar College of Engineering and delivered production MERN Proof of Concepts and AWS deployments during his internship at EduCentro.`,
+      suggestions: [
+        "Explain Seamless Attendance Using AI",
+        "Explain BiasMitra",
+        "What certifications does he have?",
+        "How can I contact Hariharan?"
+      ]
+    };
+  }
+
+  // 13. Education
+  if (query.includes('education') || query.includes('college') || query.includes('cgpa') || query.includes('sri eshwar') || query.includes('degree')) {
+    return {
+      text: `Hariharan is currently pursuing his **B.E. in Computer Science and Engineering (AI & ML)** at **Sri Eshwar College of Engineering** in Coimbatore, India, holding a **7.65 CGPA** up to his 5th semester.
+
+Before college, he completed his schooling at N.A. Annapparaja Memorial Higher Secondary School with 77.5% in HSC and 89.8% in SSLC.`,
+      suggestions: [
+        "What technical skills does he have?",
+        "What projects has he developed?",
+        "What certifications does he have?",
+        "How can I contact him?"
+      ]
+    };
+  }
+
+  // 14. Certifications
+  if (query.includes('certification') || query.includes('certificate') || query.includes('aws') || query.includes('ibm') || query.includes('nptel') || query.includes('udemy')) {
+    return {
+      text: `He holds four solid industry certifications: **Introduction to GenAI** from AWS, **Design Thinking** from NPTEL, **Project Management** from IBM, and **Oracle Java Developer** from Udemy. Pretty well-rounded mix of AI, product thinking, Agile workflows, and core Java!`,
+      suggestions: [
+        "What technical skills does he have?",
+        "What projects has he developed?",
+        "How can I contact him?"
+      ]
+    };
+  }
+
+  // 15. Contact & Hiring
   if (query.includes('contact') || query.includes('email') || query.includes('phone') || query.includes('hire') || query.includes('resume') || query.includes('reach out')) {
     return {
-      text: `### 📬 Connect with Hariharan A:
+      text: `He'd love to hear from you! Hariharan is actively open to software engineering internships, full-stack roles, and AI/ML opportunities.
 
-Hariharan is actively open to **Software Engineering Internships**, **Full-Stack Developer roles**, and **AI/ML opportunities**.
-
-• **Email:** [a.hariharan102006@gmail.com](mailto:a.hariharan102006@gmail.com) *(Response within 24 hours)*
-• **Phone / WhatsApp:** [+91 7598665346](tel:+917598665346) *(Available 9:00 AM – 7:00 PM IST)*
-• **LinkedIn:** [linkedin.com/in/hariharan-a-a164b3290](https://www.linkedin.com/in/hariharan-a-a164b3290/)
-• **GitHub:** [github.com/hariharan-1006](https://github.com/hariharan-1006)
-• **LeetCode:** [leetcode.com/u/hariharan102006/](https://leetcode.com/u/hariharan102006/)
-• **Location:** India *(Open to remote & relocation)*`,
+• **Email:** [a.hariharan102006@gmail.com](mailto:a.hariharan102006@gmail.com) (usually replies within 24 hours)
+• **Phone / WhatsApp:** [+91 7598665346](tel:+917598665346)
+• **Links:** [LinkedIn](https://www.linkedin.com/in/hariharan-a-a164b3290/) • [GitHub](https://github.com/hariharan-1006) • [LeetCode](https://leetcode.com/u/hariharan102006/)`,
       suggestions: [
         "Tell me about Hariharan",
         "What projects has he developed?",
@@ -270,13 +258,28 @@ Hariharan is actively open to **Software Engineering Internships**, **Full-Stack
     };
   }
 
+  // 16. About Hariharan
+  if (query.includes('hariharan') || query.includes('about') || query.includes('tell me')) {
+    return {
+      text: `Hariharan A is a **Full-Stack Developer and AI/ML Engineer** based in India, currently studying Computer Science & Engineering (AI & ML) at **Sri Eshwar College of Engineering**.
+
+He loves taking intelligent ideas all the way from concept to deployment—whether that's building full-cycle MERN apps and deploying on AWS during his internship at EduCentro, auditing datasets for fairness with BiasMitra, or building multi-agent AI workflows.`,
+      suggestions: [
+        "What projects has he developed?",
+        "What technical skills does he have?",
+        "What achievements has he received?",
+        "How can I contact him?"
+      ]
+    };
+  }
+
   // Fallback grounded in the most relevant retrieved RAG chunk
   return {
-    text: `Based on Hariharan's verified portfolio:
+    text: `Here's what I found in Hariharan's portfolio about that:
 
 ${primaryChunk.content}
 
-Would you like to explore deeper into his projects, technical stack, or contact him directly?`,
+Feel free to ask a follow-up if you'd like more details!`,
     suggestions: [
       "Tell me about BiasMitra",
       "What technical skills does he have?",
@@ -292,12 +295,10 @@ Would you like to explore deeper into his projects, technical stack, or contact 
 export async function sendChatMessage(userMessage, conversationHistory = []) {
   const context = buildRAGContext(userMessage);
 
-  // Check for direct client-side Gemini API key or backend endpoint
   const geminiApiKey = typeof import.meta !== 'undefined' && import.meta.env
     ? import.meta.env.VITE_GEMINI_API_KEY
     : null;
 
-  // Attempt backend API route if available, or direct Gemini API call
   if (geminiApiKey) {
     try {
       const response = await fetch(
@@ -320,8 +321,8 @@ export async function sendChatMessage(userMessage, conversationHistory = []) {
               }
             ],
             generationConfig: {
-              temperature: 0.4,
-              maxOutputTokens: 550,
+              temperature: 0.6,
+              maxOutputTokens: 500,
             }
           })
         }
@@ -347,8 +348,7 @@ export async function sendChatMessage(userMessage, conversationHistory = []) {
     }
   }
 
-  // Grounded local RAG engine fallback (guarantees 100% uptime, zero hallucinations)
-  return generateLocalRAGResponse(userMessage, conversationHistory);
+  return generateLocalRAGResponse(userMessage);
 }
 
 /**
@@ -385,34 +385,150 @@ export function createSpeechRecognizer(onResult, onError, onEnd) {
 }
 
 /**
- * Text-to-Speech (Voice TTS)
+ * Select the most natural, friendly conversational voice available in the browser.
+ * Prioritizes neural/online voices (Aria, Jenny, Guy, Ryan, Google) over robotic legacy voices.
+ */
+function pickFriendlyVoice(voices) {
+  if (!voices || voices.length === 0) return null;
+
+  const preferredPatterns = [
+    /Microsoft Aria Online.*Natural/i,
+    /Microsoft Jenny Online.*Natural/i,
+    /Microsoft Guy Online.*Natural/i,
+    /Microsoft Ryan Online.*Natural/i,
+    /Microsoft Sonia Online.*Natural/i,
+    /Natural/i,
+    /Google US English/i,
+    /Google UK English Female/i,
+    /Google UK English Male/i,
+    /Samantha/i,
+    /Karen/i,
+    /Daniel/i,
+    /Microsoft Zira/i,
+  ];
+
+  const englishVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
+
+  for (const pattern of preferredPatterns) {
+    const match = englishVoices.find((v) => pattern.test(v.name));
+    if (match) return match;
+  }
+
+  // Fallback to any non-David English voice first, then any English voice
+  return englishVoices.find((v) => !/David/i.test(v.name)) || englishVoices[0] || voices[0];
+}
+
+/**
+ * Convert markdown/formatted text into smooth, natural spoken English.
+ */
+function prepareSpokenText(text) {
+  return text
+    // Replace markdown links [label](url) with just label
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    // Strip raw URLs
+    .replace(/https?:\/\/\S+/g, '')
+    // Strip emojis & special pictographs so TTS doesn't read "spider" or skip awkwardly
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+    // Expand common shorthand for fluent speech
+    .replace(/<\s*2s/gi, 'under 2 seconds')
+    .replace(/\b10x\b/gi, 'ten times')
+    .replace(/&/g, ' and ')
+    .replace(/•/g, '. ')
+    // Strip markdown formatting characters
+    .replace(/[#*_`~>|]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Split text into natural sentence chunks so browser speech synthesis stays fluent and never stalls.
+ */
+function splitIntoSentences(text) {
+  const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+  return sentences.map((s) => s.trim()).filter((s) => s.length > 0);
+}
+
+let activeSpeechSessionId = 0;
+
+/**
+ * Text-to-Speech (Voice TTS) with natural neural voice & fluent sentence-by-sentence playback
  */
 export function speakText(text, onStart, onEnd) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
 
   try {
-    window.speechSynthesis.cancel(); // Stop any pending speech
-    // Strip markdown formatting for cleaner speech
-    const cleanText = text
-      .replace(/[#*_`~>[\]()|]/g, ' ')
-      .replace(/https?:\/\/\S+/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
+    window.speechSynthesis.cancel();
+    const sessionId = ++activeSpeechSessionId;
 
-    const utterance = new SpeechSynthesisUtterance(cleanText);
-    utterance.rate = 1.05;
-    utterance.pitch = 1.0;
+    const spokenText = prepareSpokenText(text);
+    if (!spokenText) {
+      if (onEnd) onEnd();
+      return;
+    }
 
-    // Pick an English voice
-    const voices = window.speechSynthesis.getVoices();
-    const englishVoice = voices.find((v) => v.lang.startsWith('en') && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('David')));
-    if (englishVoice) utterance.voice = englishVoice;
+    const sentences = splitIntoSentences(spokenText);
 
-    if (onStart) utterance.onstart = onStart;
-    if (onEnd) utterance.onend = onEnd;
-    utterance.onerror = () => onEnd && onEnd();
+    const startSpeaking = () => {
+      if (sessionId !== activeSpeechSessionId) return;
+      const voices = window.speechSynthesis.getVoices();
+      const friendlyVoice = pickFriendlyVoice(voices);
 
-    window.speechSynthesis.speak(utterance);
+      let index = 0;
+      let started = false;
+
+      const speakNext = () => {
+        if (sessionId !== activeSpeechSessionId) return;
+        if (index >= sentences.length) {
+          if (onEnd) onEnd();
+          return;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(sentences[index]);
+        utterance.rate = 1.03;
+        utterance.pitch = 1.06;
+        utterance.volume = 1.0;
+        if (friendlyVoice) utterance.voice = friendlyVoice;
+
+        utterance.onstart = () => {
+          if (!started) {
+            started = true;
+            if (onStart) onStart();
+          }
+        };
+
+        utterance.onend = () => {
+          index++;
+          speakNext();
+        };
+
+        utterance.onerror = () => {
+          if (onEnd) onEnd();
+        };
+
+        window.speechSynthesis.speak(utterance);
+      };
+
+      speakNext();
+    };
+
+    // Some browsers populate getVoices() asynchronously on first load
+    const existingVoices = window.speechSynthesis.getVoices();
+    if (existingVoices && existingVoices.length > 0) {
+      startSpeaking();
+    } else {
+      const handleVoicesChanged = () => {
+        window.speechSynthesis.removeEventListener('voiceschanged', handleVoicesChanged);
+        startSpeaking();
+      };
+      window.speechSynthesis.addEventListener('voiceschanged', handleVoicesChanged);
+      // Fallback if voiceschanged doesn't fire within 150ms
+      setTimeout(() => {
+        window.speechSynthesis.removeEventListener('voiceschanged', handleVoicesChanged);
+        if (sessionId === activeSpeechSessionId && !window.speechSynthesis.speaking) {
+          startSpeaking();
+        }
+      }, 150);
+    }
   } catch (err) {
     console.warn('SpeechSynthesis error:', err);
     if (onEnd) onEnd();
@@ -420,6 +536,7 @@ export function speakText(text, onStart, onEnd) {
 }
 
 export function stopSpeaking() {
+  activeSpeechSessionId++;
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
