@@ -3,6 +3,7 @@ import { personalInfo } from '../data/portfolioData';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, LeetCodeIcon } from './BrandIcons';
 import { useTheme } from '../context/themeContext';
+import { FunnyCoffeeMug, FunnyBugSticker } from './animations/FunnyAnimations';
 
 export default function Footer({ onOpenResume }) {
   const { isDark } = useTheme();
@@ -159,12 +160,18 @@ export default function Footer({ onOpenResume }) {
         </div>
 
         {/* Bottom bar */}
-        <div className={`pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono ${
+        <div className={`pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] font-mono ${
           isDark ? 'text-slate-500' : 'text-slate-500'
         }`}>
           <div>
             &copy; 2026 {personalInfo.name}. All rights reserved.
           </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <FunnyCoffeeMug />
+            <FunnyBugSticker />
+          </div>
+
           <div>
             Built with ❤️ by Hariharan
           </div>
