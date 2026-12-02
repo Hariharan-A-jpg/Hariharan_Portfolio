@@ -45,6 +45,9 @@ export default function Projects({ onOpenProject, selectedCategory, onSelectCate
   // Keyboard navigation for 3D carousel
   useEffect(() => {
     const handleKeyDown = (e) => {
+      if (document.body.dataset.arcadeOpen === 'true') return;
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (e.key === 'ArrowRight') handleNext();
       if (e.key === 'ArrowLeft') handlePrev();
     };

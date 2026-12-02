@@ -12,6 +12,7 @@ import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
 import EducationCerts from './components/EducationCerts';
+import PlaygroundSection from './components/playground/PlaygroundSection';
 import Contact from './components/Contact';
 import BackToTop from './components/BackToTop';
 import Footer from './components/Footer';
@@ -82,6 +83,7 @@ function PortfolioContent() {
         />
         <Skills />
         <EducationCerts />
+        <PlaygroundSection />
         <Contact />
       </main>
 

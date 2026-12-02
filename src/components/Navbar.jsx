@@ -15,7 +15,7 @@ export default function Navbar({ onOpenResume, onOpenCommandPalette }) {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 40);
 
-      const sections = ['hero', 'about', 'experience', 'projects', 'skills', 'education', 'contact'];
+      const sections = ['hero', 'about', 'experience', 'projects', 'skills', 'education', 'playground', 'contact'];
       const scrollPos = window.scrollY + 200;
 
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -37,6 +37,7 @@ export default function Navbar({ onOpenResume, onOpenCommandPalette }) {
     { name: 'Projects', href: '#projects', id: 'projects' },
     { name: 'Skills', href: '#skills', id: 'skills' },
     { name: 'Education & Certs', href: '#education', id: 'education' },
+    { name: 'Arcade', href: '#playground', id: 'playground' },
     { name: 'Contact', href: '#contact', id: 'contact' },
   ];
 

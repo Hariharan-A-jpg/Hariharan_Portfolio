@@ -31,6 +31,7 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume, onOpenPr
       { id: 'nav-projects', group: 'Navigation', label: 'Featured Projects', icon: Compass, run: () => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }) },
       { id: 'nav-skills', group: 'Navigation', label: 'Technical Skills', icon: Compass, run: () => document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' }) },
       { id: 'nav-education', group: 'Navigation', label: 'Education & Certifications', icon: Compass, run: () => document.getElementById('education')?.scrollIntoView({ behavior: 'smooth' }) },
+      { id: 'nav-playground', group: 'Navigation', label: 'Arcade Playground', icon: Compass, run: () => document.getElementById('playground')?.scrollIntoView({ behavior: 'smooth' }) },
       { id: 'nav-contact', group: 'Navigation', label: 'Contact & Inquiry Form', icon: Compass, run: () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }) },
     ];
 
