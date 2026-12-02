@@ -6,6 +6,7 @@ import ProjectLivePreview from './ProjectLivePreview';
 import AnimatedSection from './animations/AnimatedSection';
 import MagneticButton from './animations/MagneticButton';
 import TechIcon from './TechIcon';
+import { SectionDoodle } from './animations/TechDoodles';
 
 export default function Projects({ onOpenProject, selectedCategory, onSelectCategory }) {
   const [prevCategory, setPrevCategory] = useState(selectedCategory);
@@ -53,6 +54,8 @@ export default function Projects({ onOpenProject, selectedCategory, onSelectCate
 
   return (
     <section id="projects" className="py-20 lg:py-28 relative overflow-hidden">
+      <SectionDoodle variant="orbit-loop" className="hidden lg:block absolute top-16 left-10" />
+      <SectionDoodle variant="terminal" className="hidden lg:block absolute top-20 right-12" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}

@@ -4,40 +4,21 @@ import { personalInfo } from '../data/portfolioData';
 import { Code2, Cloud, Sparkles, GraduationCap, CheckCircle2 } from 'lucide-react';
 import { useTheme } from '../context/themeContext';
 import AnimatedSection from './animations/AnimatedSection';
+import { SectionDoodle } from './animations/TechDoodles';
 
 export default function About() {
   const { isDark } = useTheme();
 
   const pillars = [
-    {
-      icon: Code2,
-      title: "Full-Stack Development",
-      
-      tag: "Full Stack",
-    },
-    {
-      icon: Cloud,
-      title: "AWS Cloud Deployment",
-     
-      tag: "Cloud Infrastructure",
-    },
-    {
-      icon: Sparkles,
-      title: "Agentic & Applied AI",
-      
-      tag: "Autonomous Systems",
-    },
+    
   ];
 
   const quickStats = [
-    { label: "Institution", value: "Sri Eshwar College", sub: "B.E. CSE (AI & ML)" },
-    
-    { label: "Industry Work", value: "2 Experiences"  },
-    { label: "Certifications", value: "4 Credentials", sub: "AWS, IBM, NPTEL, Udemy" },
-  ];
+     ];
 
   return (
-    <section id="about" className="py-20 lg:py-28 relative">
+    <section id="about" className="py-20 lg:py-28 relative overflow-hidden">
+      <SectionDoodle variant="sparkles" className="hidden md:block absolute top-14 right-10 lg:right-20" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}

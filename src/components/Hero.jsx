@@ -6,6 +6,7 @@ import { useTheme } from '../context/themeContext';
 import HeroVisual from './HeroVisual';
 import InteractiveName from './InteractiveName';
 import MagneticButton from './animations/MagneticButton';
+import { HeroDoodles } from './animations/TechDoodles';
 
 export default function Hero({ onOpenResume, onSelectCategory }) {
   const [copied, setCopied] = useState(false);
@@ -35,6 +36,9 @@ export default function Hero({ onOpenResume, onSelectCategory }) {
       id="hero"
       className="relative min-h-screen pt-28 pb-16 lg:pt-36 lg:pb-24 flex flex-col justify-center overflow-hidden bg-grid-pattern"
     >
+      {/* Decorative Developer & AI Doodles */}
+      <HeroDoodles />
+
       {/* Ambient background light orbs */}
       <div className={`absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] blur-[120px] pointer-events-none -z-10 ${isDark
         ? 'bg-gradient-to-tr from-indigo-600/20 via-blue-600/15 to-transparent'

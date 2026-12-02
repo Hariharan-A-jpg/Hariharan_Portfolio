@@ -20,6 +20,7 @@ import { GithubIcon, LinkedinIcon, LeetCodeIcon } from './BrandIcons';
 import { useTheme } from '../context/themeContext';
 import AnimatedSection from './animations/AnimatedSection';
 import MagneticButton from './animations/MagneticButton';
+import { SectionDoodle } from './animations/TechDoodles';
 
 const FREELANCE_SERVICES = [
   'Frontend Development',
@@ -177,7 +178,8 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 lg:py-28 relative bg-grid-pattern">
+    <section id="contact" className="py-20 lg:py-28 relative bg-grid-pattern overflow-hidden">
+      <SectionDoodle variant="arrow-cta" className="hidden lg:block absolute top-24 right-20" />
       {/* Ambient gradient */}
       <div className={`absolute bottom-0 left-1/2 -translate-x-1/2 w-[650px] h-[350px] blur-[120px] pointer-events-none -z-10 ${
         isDark
