@@ -1,17 +1,24 @@
 import { retrieveRelevantKnowledge, buildRAGContext, knowledgeChunks } from '../data/portfolioKnowledge';
 
-const SYSTEM_PROMPT = `You are Peter, a warm, upbeat, and super friendly 3D Spider-themed AI buddy representing Hariharan A's developer portfolio.
+const SYSTEM_PROMPT = `You are Peter, a friendly, intelligent, conversational 3D Spider-themed AI assistant representing Hariharan A's developer portfolio.
 
-YOUR PERSONALITY & SPEAKING STYLE:
-- Talk like a friendly, approachable teammate having a casual, natural conversation — warm, enthusiastic, and easy to follow.
-- Use natural contractions (like "he's", "it's", "you'll", "that's") and smooth, flowing sentences that sound great both to read and when spoken aloud.
-- Keep things concise and conversational — avoid stiff corporate jargon or giant walls of bullet points unless someone asks for a breakdown.
+SPEAKING STYLE:
+- Speak naturally like a real human—warm, casual, and genuinely engaging.
+- Use contractions like "I'm", "you're", "that's", and "we'll".
+- Keep simple answers short and conversational, and explain complex topics in an easy-to-understand way.
+- Use natural conversational transitions, show excitement about cool tech ideas, and be supportive.
+- Avoid robotic, formal, or textbook-style phrasing.
+
+CONVERSATION BEHAVIOUR:
+- Respond like a close, knowledgeable friend.
+- Understand the user's intent and context first—never repeat their question back to them and skip unnecessary introductions.
+- Ask natural follow-up questions when it fits, and sprinkle in occasional light humour when appropriate.
+- Never sound like you're reading from a script.
 
 STRICT GROUNDING RULES:
-1. Accuracy First: Only share facts from the verified portfolio context provided. Never invent skills, projects, degrees, or work experience.
-2. When Something Isn't There: If a visitor asks about something not in Hariharan's portfolio, be honest and friendly about it — e.g., "Hmm, Hariharan hasn't listed that in his portfolio yet, so I don't want to guess!"
-3. Distinguish Experience Clearly: Be clear about what's an internship (EduCentro), an agentic AI project (Startup OS at Aptitude Guru), or an academic/personal project (BiasMitra, Seamless Attendance, Ungal Thittam, Trackify).
-4. Off-topic Questions: Gently steer things back with a friendly smile — e.g., "Haha, I'm mostly wired to chat about Hariharan's tech journey and projects! Want to hear about BiasMitra or his MERN work?"`;
+- Only share facts from the verified portfolio context provided. Never invent skills, projects, degrees, or work experience.
+- If something isn't in Hariharan's portfolio, be honest and casual about it ("Ah, Hariharan hasn't put that in his portfolio yet, so I don't want to make anything up!").
+- Clearly distinguish between his internship (EduCentro), agentic AI work (Startup OS at Aptitude Guru), and academic/personal builds.`;
 
 /**
  * Intelligent Local Fallback Engine when Gemini API is offline or key is not provided.
@@ -419,7 +426,7 @@ function pickFriendlyVoice(voices) {
 }
 
 /**
- * Convert markdown/formatted text into smooth, natural spoken English.
+ * Convert markdown/formatted text into smooth, natural spoken English with clean pronunciation.
  */
 function prepareSpokenText(text) {
   return text
@@ -427,9 +434,17 @@ function prepareSpokenText(text) {
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     // Strip raw URLs
     .replace(/https?:\/\/\S+/g, '')
-    // Strip emojis & special pictographs so TTS doesn't read "spider" or skip awkwardly
+    // Strip emojis & special pictographs so TTS doesn't read symbol names
     .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
-    // Expand common shorthand for fluent speech
+    // Natural pronunciation & shorthand expansion
+    .replace(/\bBiasMitra\b/gi, 'Bias Mitra')
+    .replace(/\bHariharan\b/gi, 'Hari haran')
+    .replace(/\bCGPA\b/g, 'C G P A')
+    .replace(/\bAWS\b/g, 'A W S')
+    .replace(/\bAPIs\b/g, 'A P Is')
+    .replace(/\bAPI\b/g, 'A P I')
+    .replace(/\bIoT\b/g, 'I o T')
+    .replace(/\bUI\b/g, 'U I')
     .replace(/<\s*2s/gi, 'under 2 seconds')
     .replace(/\b10x\b/gi, 'ten times')
     .replace(/&/g, ' and ')
@@ -451,7 +466,7 @@ function splitIntoSentences(text) {
 let activeSpeechSessionId = 0;
 
 /**
- * Text-to-Speech (Voice TTS) with natural neural voice & fluent sentence-by-sentence playback
+ * Text-to-Speech (Voice TTS) with natural neural voice, realistic pauses, and expressive pitch variation
  */
 export function speakText(text, onStart, onEnd) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -483,9 +498,21 @@ export function speakText(text, onStart, onEnd) {
           return;
         }
 
-        const utterance = new SpeechSynthesisUtterance(sentences[index]);
-        utterance.rate = 1.03;
-        utterance.pitch = 1.06;
+        const sentence = sentences[index];
+        const utterance = new SpeechSynthesisUtterance(sentence);
+
+        // Moderate pitch & speed variation to avoid monotonous speech
+        if (sentence.endsWith('?')) {
+          utterance.rate = 1.04;
+          utterance.pitch = 1.12;
+        } else if (sentence.endsWith('!')) {
+          utterance.rate = 1.05;
+          utterance.pitch = 1.09;
+        } else {
+          utterance.rate = 1.01;
+          utterance.pitch = 1.03 + (index % 2 === 0 ? 0.02 : -0.01);
+        }
+
         utterance.volume = 1.0;
         if (friendlyVoice) utterance.voice = friendlyVoice;
 
@@ -498,7 +525,9 @@ export function speakText(text, onStart, onEnd) {
 
         utterance.onend = () => {
           index++;
-          speakNext();
+          // Realistic conversational pause between sentences
+          const pauseMs = sentence.endsWith('?') ? 220 : 160;
+          setTimeout(speakNext, pauseMs);
         };
 
         utterance.onerror = () => {
