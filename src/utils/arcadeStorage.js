@@ -2,6 +2,9 @@ const STORAGE_KEYS = {
   snakeBest: 'arcade_snake_best_score',
   codeBreakerBest: 'arcade_codebreaker_best_score',
   typingBestWpm: 'arcade_typing_best_wpm',
+  digitalVaultBest: 'arcade_digital_vault_best_score',
+  digitalVaultFastest: 'arcade_digital_vault_fastest_sec',
+  digitalVaultProgress: 'arcade_digital_vault_progress',
   soundEnabled: 'arcade_sound_enabled',
 };
 
@@ -62,6 +65,7 @@ export function getAllBestScores() {
     snake: readNumberScore(STORAGE_KEYS.snakeBest, 0),
     codeBreaker: readNumberScore(STORAGE_KEYS.codeBreakerBest, 0),
     typingRush: readNumberScore(STORAGE_KEYS.typingBestWpm, 0),
+    digitalVault: readNumberScore(STORAGE_KEYS.digitalVaultBest, 0),
   };
 }
 
@@ -70,6 +74,7 @@ export function updateBestScore(gameId, score) {
     snake: STORAGE_KEYS.snakeBest,
     codeBreaker: STORAGE_KEYS.codeBreakerBest,
     typingRush: STORAGE_KEYS.typingBestWpm,
+    digitalVault: STORAGE_KEYS.digitalVaultBest,
   };
   const key = keyMap[gameId];
   if (!key) return 0;
@@ -80,6 +85,55 @@ export function updateBestScore(gameId, score) {
     return nextVal;
   }
   return currentBest;
+}
+
+export function readFastestVaultTime() {
+  return readNumberScore(STORAGE_KEYS.digitalVaultFastest, 0);
+}
+
+export function updateFastestVaultTime(elapsedSeconds) {
+  const sec = Math.floor(Number(elapsedSeconds));
+  if (!Number.isFinite(sec) || sec <= 0) return readFastestVaultTime();
+  const current = readFastestVaultTime();
+  if (current === 0 || sec < current) {
+    writeNumberScore(STORAGE_KEYS.digitalVaultFastest, sec);
+    return sec;
+  }
+  return current;
+}
+
+export function readVaultProgress() {
+  if (!isStorageAvailable()) return null;
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.digitalVaultProgress);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    if (typeof parsed.stageIndex !== 'number' || typeof parsed.remainingSec !== 'number') {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+export function writeVaultProgress(state) {
+  if (!isStorageAvailable()) return;
+  try {
+    window.localStorage.setItem(STORAGE_KEYS.digitalVaultProgress, JSON.stringify(state));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function clearVaultProgress() {
+  if (!isStorageAvailable()) return;
+  try {
+    window.localStorage.removeItem(STORAGE_KEYS.digitalVaultProgress);
+  } catch {
+    // Ignore storage errors
+  }
 }
 
 export { STORAGE_KEYS };

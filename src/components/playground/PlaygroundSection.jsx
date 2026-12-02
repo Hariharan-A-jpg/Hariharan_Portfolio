@@ -1,6 +1,6 @@
 import React, { useState, useCallback, lazy, Suspense } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Gamepad2, Play, Trophy, Terminal, Keyboard, Zap, Sparkles } from 'lucide-react';
+import { Gamepad2, Play, Trophy, Terminal, Keyboard, Zap, Sparkles, Lock } from 'lucide-react';
 import { useTheme } from '../../context/themeContext';
 import AnimatedSection from '../animations/AnimatedSection';
 import SoundToggle from './SoundToggle';
@@ -15,6 +15,7 @@ import {
 const SnakeGame = lazy(() => import('./games/SnakeGame'));
 const CodeBreakerGame = lazy(() => import('./games/CodeBreakerGame'));
 const TypingRushGame = lazy(() => import('./games/TypingRushGame'));
+const DigitalVaultGame = lazy(() => import('./games/digitalVault/DigitalVaultGame'));
 
 const GAMES = [
   {
@@ -58,6 +59,20 @@ const GAMES = [
     pillBgDark: 'bg-sky-500/10 border-sky-500/30 text-sky-300',
     buttonClass: 'bg-sky-600 hover:bg-sky-700 text-white shadow-sky-500/20',
     icon: Keyboard,
+  },
+  {
+    id: 'digitalVault',
+    number: '04',
+    title: 'The Digital Vault',
+    description: 'Find clues. Escape the system.',
+    tag: 'ESCAPE CHALLENGE.',
+    metricLabel: 'Best Score',
+    metricSuffix: ' pts',
+    accentText: 'text-violet-600 dark:text-violet-400',
+    pillBg: 'bg-violet-50 border-violet-200 text-violet-700',
+    pillBgDark: 'bg-violet-500/10 border-violet-500/30 text-violet-300',
+    buttonClass: 'bg-violet-600 hover:bg-violet-700 text-white shadow-violet-500/20',
+    icon: Lock,
   },
 ];
 
@@ -121,6 +136,34 @@ function CardArtwork({ gameId, isDark }) {
           </div>
           <div className="pl-3 text-emerald-300">// fix: use strict ===</div>
           <div>{'}'}</div>
+        </div>
+      </div>
+    );
+  }
+
+  if (gameId === 'digitalVault') {
+    return (
+      <div
+        className={`relative h-32 rounded-xl border overflow-hidden p-3 flex items-center justify-between gap-3 ${
+          isDark
+            ? 'bg-[#0B1317] border-violet-500/20'
+            : 'bg-slate-50 border-slate-200/90'
+        }`}
+        aria-hidden="true"
+      >
+        <div className="flex flex-col gap-1.5 font-mono text-[10px]">
+          <span className={isDark ? 'text-violet-300' : 'text-violet-700'}>STAGE 01 → 05</span>
+          <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>PIN: 42••</span>
+          <span className="text-emerald-600 dark:text-emerald-400">VAULT: LOCKED</span>
+        </div>
+        <div
+          className={`w-16 h-16 rounded-2xl border-2 flex items-center justify-center ${
+            isDark
+              ? 'border-violet-500/40 bg-violet-500/10 text-violet-300'
+              : 'border-violet-200 bg-white text-violet-600 shadow-2xs'
+          }`}
+        >
+          <Lock className="w-7 h-7" />
         </div>
       </div>
     );
@@ -257,8 +300,8 @@ export default function PlaygroundSection() {
           <div className="w-16 h-1 bg-gradient-to-r from-indigo-500 to-sky-500 mx-auto mt-6 rounded-full" />
         </AnimatedSection>
 
-        {/* 3 Game Selection Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Game Selection Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
           {GAMES.map((game, index) => {
             const Icon = game.icon;
             const bestVal = bestScores[game.id] || 0;
@@ -409,6 +452,16 @@ export default function PlaygroundSection() {
               bestWpm={bestScores.typingRush}
               soundEnabled={soundEnabled}
               onBestWpm={(wpm) => handleScoreUpdate('typingRush', wpm)}
+              onActiveChange={setHasActiveProgress}
+              visibilityPauseToken={visibilityPauseToken}
+              onBackToArcade={handleCloseModal}
+            />
+          )}
+          {activeGameId === 'digitalVault' && (
+            <DigitalVaultGame
+              bestScore={bestScores.digitalVault}
+              soundEnabled={soundEnabled}
+              onBestScore={(score) => handleScoreUpdate('digitalVault', score)}
               onActiveChange={setHasActiveProgress}
               visibilityPauseToken={visibilityPauseToken}
               onBackToArcade={handleCloseModal}
