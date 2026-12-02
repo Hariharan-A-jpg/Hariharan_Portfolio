@@ -221,6 +221,124 @@ export default function PortfolioPreloader({ onFinish }) {
                 strokeLinejoin="round"
               />
             </motion.svg>
+
+            {/* Floating 2D Code Window Doodle (Top-Right) */}
+            <motion.svg
+              width="106"
+              height="80"
+              viewBox="0 0 106 80"
+              fill="none"
+              className="hidden md:block absolute top-24 right-14 opacity-35"
+              animate={{ y: [0, -8, 0], rotate: [2, -2, 2] }}
+              transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <rect x="8" y="8" width="90" height="62" rx="11" fill="rgba(79,70,229,0.06)" stroke="#4f46e5" strokeWidth="2" />
+              <line x1="8" y1="23" x2="98" y2="23" stroke="#4f46e5" strokeWidth="1.6" />
+              <circle cx="19" cy="15.5" r="2.2" fill="#ef4444" />
+              <circle cx="27" cy="15.5" r="2.2" fill="#f59e0b" />
+              <circle cx="35" cy="15.5" r="2.2" fill="#10b981" />
+              <motion.rect
+                x="18"
+                y="32"
+                width="36"
+                height="4.5"
+                rx="2.2"
+                fill="#4f46e5"
+                animate={{ width: [24, 44, 24] }}
+                transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+              />
+              <motion.rect
+                x="18"
+                y="42"
+                width="58"
+                height="4.5"
+                rx="2.2"
+                fill="#0284c7"
+                animate={{ width: [46, 66, 46] }}
+                transition={{ duration: 3.3, repeat: Infinity, ease: 'easeInOut' }}
+              />
+              <rect x="18" y="52" width="28" height="4.5" rx="2.2" fill="#4f46e5" fillOpacity="0.55" />
+              <motion.rect
+                x="50"
+                y="51"
+                width="5.5"
+                height="6.5"
+                rx="1.2"
+                fill="#0284c7"
+                animate={{ opacity: [1, 0, 1] }}
+                transition={{ duration: 0.9, repeat: Infinity }}
+              />
+            </motion.svg>
+
+            {/* Self-Drawing 2D Dashed Circuit Loop (Bottom-Left) */}
+            <motion.svg
+              width="160"
+              height="80"
+              viewBox="0 0 160 80"
+              fill="none"
+              className="hidden md:block absolute bottom-24 left-12 opacity-35"
+              animate={{ x: [0, 5, 0], y: [0, -4, 0] }}
+              transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <motion.path
+                d="M12 60C38 18 72 74 106 32C122 14 138 22 148 38"
+                stroke="#0284c7"
+                strokeWidth="2"
+                strokeDasharray="5 5"
+                strokeLinecap="round"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 1.4, ease: 'easeOut' }}
+              />
+              <circle cx="12" cy="60" r="4" stroke="#4f46e5" strokeWidth="2" />
+              <motion.circle
+                cx="148"
+                cy="38"
+                r="4.5"
+                fill="#4f46e5"
+                fillOpacity="0.35"
+                stroke="#4f46e5"
+                strokeWidth="2"
+                animate={{ scale: [1, 1.35, 1] }}
+                transition={{ duration: 2.2, repeat: Infinity }}
+                style={{ transformOrigin: '148px 38px' }}
+              />
+            </motion.svg>
+
+            {/* Drifting 2D Micro-Shapes (+, circle, diamond, squiggle) */}
+            <motion.svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="absolute top-1/3 left-[16%] opacity-35"
+              animate={{ rotate: [0, 90, 0], y: [0, -12, 0] }}
+              transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <path d="M12 4V20M4 12H20" stroke="#4f46e5" strokeWidth="2.2" strokeLinecap="round" />
+            </motion.svg>
+            <motion.svg
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none"
+              className="absolute bottom-1/3 right-[18%] opacity-35"
+              animate={{ rotate: [0, -45, 0], y: [0, 10, 0] }}
+              transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <rect x="6" y="6" width="10" height="10" rx="2" transform="rotate(45 11 11)" stroke="#0284c7" strokeWidth="2" />
+            </motion.svg>
+            <motion.svg
+              width="48"
+              height="18"
+              viewBox="0 0 48 18"
+              fill="none"
+              className="hidden sm:block absolute top-[28%] right-[24%] opacity-30"
+              animate={{ x: [0, 8, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <path d="M3 10C10 3 16 15 24 9C32 3 38 14 45 8" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" />
+            </motion.svg>
           </div>
 
           {/* ================= TOP HEADER BAR ================= */}
@@ -281,6 +399,75 @@ export default function PortfolioPreloader({ onFinish }) {
                     transition={{ duration: 1.4, ease: 'easeOut' }}
                     className="absolute w-40 h-40 rounded-full border-2 border-indigo-400/50 pointer-events-none"
                   />
+                )}
+
+                {/* Scene-Reactive 2D Doodle Icon */}
+                {(activeScene.id === 'question' || activeScene.id === 'reality') && (
+                  <motion.svg
+                    aria-hidden="true"
+                    width="44"
+                    height="44"
+                    viewBox="0 0 44 44"
+                    fill="none"
+                    className="mb-4 opacity-80"
+                    initial={{ scale: 0.7, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 0.85, y: [0, -4, 0] }}
+                    transition={{ y: { duration: 2.4, repeat: Infinity, ease: 'easeInOut' }, duration: 0.35 }}
+                  >
+                    <path
+                      d="M22 8C15.9 8 11 12.9 11 19C11 22.9 13 26.3 16 28.2V31C16 32.1 16.9 33 18 33H26C27.1 33 28 32.1 28 31V28.2C31 26.3 33 22.9 33 19C33 12.9 28.1 8 22 8Z"
+                      fill="rgba(79,70,229,0.08)"
+                      stroke="#4f46e5"
+                      strokeWidth="2"
+                      strokeLinejoin="round"
+                    />
+                    <path d="M18 36H26" stroke="#0284c7" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M22 3V5M7 19H5M39 19H37M10.5 7.5L12 9M33.5 7.5L32 9" stroke="#0284c7" strokeWidth="1.8" strokeLinecap="round" />
+                  </motion.svg>
+                )}
+
+                {(activeScene.id === 'philosophy' || activeScene.id === 'explanation') && (
+                  <motion.svg
+                    aria-hidden="true"
+                    width="44"
+                    height="44"
+                    viewBox="0 0 44 44"
+                    fill="none"
+                    className="mb-4 opacity-80"
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
+                  >
+                    <circle cx="22" cy="22" r="7" stroke="#4f46e5" strokeWidth="2.2" />
+                    <path
+                      d="M22 6V10M22 34V38M6 22H10M34 22H38M10.7 10.7L13.5 13.5M30.5 30.5L33.3 33.3M33.3 10.7L30.5 13.5M13.5 30.5L10.7 33.3"
+                      stroke="#0284c7"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                  </motion.svg>
+                )}
+
+                {activeScene.isFinal && (
+                  <motion.svg
+                    aria-hidden="true"
+                    width="52"
+                    height="44"
+                    viewBox="0 0 52 44"
+                    fill="none"
+                    className="mb-4 opacity-85"
+                    initial={{ x: -16, y: 8, opacity: 0 }}
+                    animate={{ x: [0, 6, 0], y: [0, -5, 0], opacity: 0.9 }}
+                    transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                  >
+                    <path
+                      d="M6 22L44 8L32 36L24 25L6 22Z"
+                      fill="rgba(79,70,229,0.1)"
+                      stroke="#4f46e5"
+                      strokeWidth="2"
+                      strokeLinejoin="round"
+                    />
+                    <path d="M44 8L24 25V34L30 28" stroke="#0284c7" strokeWidth="1.8" strokeLinejoin="round" />
+                  </motion.svg>
                 )}
 
                 {activeScene.isMajor ? (
