@@ -1,15 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Terminal,
-  Globe,
   Brain,
-  Database,
-  Cloud,
-  Code2,
-  Cpu,
   Search,
-  LayoutGrid,
   Orbit,
   Sparkles,
   Layers,
@@ -20,18 +13,8 @@ import { useTheme } from '../context/themeContext';
 import AnimatedSection from './animations/AnimatedSection';
 import TechIcon from './TechIcon';
 
-const CATEGORY_META = {
-  'Programming': { icon: Terminal, accent: 'indigo', span: 'lg:col-span-5' },
-  'Web & 3D Frontend': { icon: Globe, accent: 'sky', span: 'lg:col-span-7' },
-  'AI, ML & Mobile': { icon: Cpu, accent: 'purple', span: 'lg:col-span-7' },
-  'Core Concepts': { icon: Brain, accent: 'emerald', span: 'lg:col-span-5' },
-  'Databases': { icon: Database, accent: 'amber', span: 'lg:col-span-5' },
-  'Cloud & Tooling': { icon: Cloud, accent: 'cyan', span: 'lg:col-span-7' },
-};
-
 export default function Skills() {
   const [activeCategory, setActiveCategory] = useState('All');
-  const [viewMode, setViewMode] = useState('bento'); // 'bento' | 'constellation'
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSkill, setSelectedSkill] = useState(() => ({
     ...skillCategories[1].skills[0], // Default: React.js
@@ -106,7 +89,7 @@ export default function Skills() {
           <div className="w-16 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 mx-auto mt-4 rounded-full" />
         </AnimatedSection>
 
-        {/* Controls Bar: Search + View Mode Switcher + Category Pills */}
+        {/* Controls Bar: Search + Category Pills */}
         <AnimatedSection delay={0.1} className="max-w-6xl mx-auto mb-8 space-y-4">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             {/* Search Input */}
@@ -136,46 +119,6 @@ export default function Skills() {
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
-            </div>
-
-            {/* View Switcher: Bento Matrix vs Interactive Constellation */}
-            <div
-              className={`inline-flex items-center p-1 rounded-xl border self-start sm:self-auto ${
-                isDark
-                  ? 'bg-[#0c1020]/80 border-white/[0.08]'
-                  : 'bg-white border-slate-200 shadow-2xs'
-              }`}
-              role="group"
-              aria-label="Skills view mode"
-            >
-              <button
-                type="button"
-                onClick={() => setViewMode('bento')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
-                  viewMode === 'bento'
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : isDark
-                      ? 'text-slate-400 hover:text-white'
-                      : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <LayoutGrid className="w-3.5 h-3.5" />
-                <span>Bento Matrix</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('constellation')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
-                  viewMode === 'constellation'
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : isDark
-                      ? 'text-slate-400 hover:text-white'
-                      : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <Orbit className="w-3.5 h-3.5" />
-                <span>Constellation</span>
-              </button>
             </div>
           </div>
 
@@ -307,120 +250,6 @@ export default function Skills() {
             >
               Reset Filters
             </button>
-          </div>
-        ) : viewMode === 'bento' ? (
-          /* ================= BENTO MATRIX VIEW ================= */
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 max-w-6xl mx-auto">
-            {filteredCategories.map((catGroup, idx) => {
-              const meta = CATEGORY_META[catGroup.category] || {
-                icon: Code2,
-                span: 'lg:col-span-6',
-              };
-              const CategoryIcon = meta.icon;
-              const colSpan =
-                activeCategory !== 'All' || filteredCategories.length === 1
-                  ? 'lg:col-span-12'
-                  : meta.span;
-
-              return (
-                <AnimatedSection
-                  key={catGroup.category}
-                  delay={idx * 0.06}
-                  className={`${colSpan} p-5 sm:p-6 rounded-2xl border transition-all flex flex-col justify-between ${
-                    isDark
-                      ? 'bg-[#0c1020]/75 border-white/[0.07] shadow-xl'
-                      : 'bg-white border-slate-200/90 shadow-sm hover:shadow-md'
-                  }`}
-                >
-                  <div>
-                    {/* Category Header */}
-                    <div
-                      className={`flex items-center justify-between gap-3 mb-4 pb-3.5 border-b ${
-                        isDark ? 'border-white/[0.06]' : 'border-slate-100'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`w-9 h-9 rounded-xl flex items-center justify-center border shrink-0 ${
-                            isDark
-                              ? 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400'
-                              : 'bg-indigo-50 border-indigo-100 text-indigo-600'
-                          }`}
-                        >
-                          <CategoryIcon className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <h3
-                            className={`font-display font-bold text-base sm:text-lg ${
-                              isDark ? 'text-white' : 'text-slate-900'
-                            }`}
-                          >
-                            {catGroup.category}
-                          </h3>
-                          <p
-                            className={`text-[11px] font-sans line-clamp-1 ${
-                              isDark ? 'text-slate-400' : 'text-slate-500'
-                            }`}
-                          >
-                            {catGroup.description}
-                          </p>
-                        </div>
-                      </div>
-
-                      <span
-                        className={`text-[11px] font-mono px-2.5 py-0.5 rounded-full border shrink-0 ${
-                          isDark
-                            ? 'bg-white/[0.03] text-indigo-300 border-white/[0.06]'
-                            : 'bg-indigo-50 text-indigo-700 border-indigo-100'
-                        }`}
-                      >
-                        {catGroup.skills.length}
-                      </span>
-                    </div>
-
-                    {/* Interactive Tech Tiles */}
-                    <div className="flex flex-wrap gap-2.5">
-                      {catGroup.skills.map((skill) => {
-                        const isSelected = selectedSkill?.name === skill.name;
-                        return (
-                          <motion.button
-                            key={skill.name}
-                            type="button"
-                            whileHover={{ y: -2, scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                            onClick={() =>
-                              setSelectedSkill({ ...skill, category: catGroup.category })
-                            }
-                            className={`group flex items-center gap-2.5 px-3 py-2 rounded-xl border text-left transition-all cursor-pointer ${
-                              isSelected
-                                ? isDark
-                                  ? 'bg-indigo-500/20 border-indigo-400 text-white shadow-[0_0_15px_rgba(99,102,241,0.25)]'
-                                  : 'bg-indigo-50 border-indigo-500 text-indigo-900 shadow-xs ring-1 ring-indigo-500/30'
-                                : isDark
-                                  ? 'bg-[#080b16] border-white/[0.07] text-slate-300 hover:border-indigo-500/40 hover:text-white'
-                                  : 'bg-slate-50/80 border-slate-200/90 text-slate-700 hover:bg-white hover:border-indigo-300 hover:text-slate-900 shadow-2xs'
-                            }`}
-                          >
-                            <div
-                              className={`w-7 h-7 rounded-lg flex items-center justify-center border shrink-0 ${
-                                isDark
-                                  ? 'bg-white/[0.04] border-white/[0.08]'
-                                  : 'bg-white border-slate-200/80'
-                              }`}
-                            >
-                              <TechIcon name={skill.name} className="w-4 h-4" />
-                            </div>
-                            <span className="font-display font-semibold text-xs sm:text-sm">
-                              {skill.name}
-                            </span>
-                          </motion.button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </AnimatedSection>
-              );
-            })}
           </div>
         ) : (
           /* ================= INTERACTIVE CONSTELLATION VIEW ================= */
