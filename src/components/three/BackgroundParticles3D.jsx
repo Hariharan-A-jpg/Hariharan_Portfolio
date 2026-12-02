@@ -16,8 +16,8 @@ function ParticleField({ count = 55, isDark }) {
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
 
-    const primaryColor = isDark ? new THREE.Color('#84a93c') : new THREE.Color('#6366f1');
-    const secondaryColor = isDark ? new THREE.Color('#556b2f') : new THREE.Color('#0ea5e9');
+    const primaryColor = isDark ? new THREE.Color('#3569A3') : new THREE.Color('#6366f1');
+    const secondaryColor = isDark ? new THREE.Color('#204A7A') : new THREE.Color('#0ea5e9');
 
     for (let i = 0; i < count; i++) {
       const r1 = pseudoRandom(i + 1);

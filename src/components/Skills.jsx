@@ -60,7 +60,7 @@ export default function Skills() {
     <section
       id="skills"
       className={`py-20 lg:py-28 relative transition-colors ${
-        isDark ? 'bg-[#060705]/60' : 'bg-slate-100/40'
+        isDark ? 'bg-[#0D110F]/60' : 'bg-slate-100/40'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -123,7 +123,7 @@ export default function Skills() {
                 transition={{ duration: 0.2 }}
                 className={`p-5 sm:p-6 rounded-2xl border flex flex-col md:flex-row md:items-center justify-between gap-4 ${
                   isDark
-                    ? 'bg-gradient-to-r from-indigo-950/50 via-[#0d100a] to-cyan-950/30 border-indigo-500/30 shadow-lg'
+                    ? 'bg-gradient-to-r from-indigo-950/50 via-[#172B35] to-cyan-950/30 border-indigo-500/30 shadow-lg'
                     : 'bg-gradient-to-r from-indigo-50/80 via-white to-sky-50/70 border-indigo-200/90 shadow-sm'
                 }`}
               >
@@ -131,7 +131,7 @@ export default function Skills() {
                   <div
                     className={`w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 ${
                       isDark
-                        ? 'bg-[#080a07] border-indigo-500/30'
+                        ? 'bg-[#172B35] border-indigo-500/30'
                         : 'bg-white border-indigo-200 shadow-xs'
                     }`}
                   >
@@ -197,7 +197,7 @@ export default function Skills() {
         {filteredCategories.length === 0 ? (
           <div
             className={`max-w-6xl mx-auto p-12 rounded-2xl border text-center ${
-              isDark ? 'bg-[#0d100a]/60 border-white/[0.07]' : 'bg-white border-slate-200'
+              isDark ? 'bg-[#172B35]/60 border-white/[0.07]' : 'bg-white border-slate-200'
             }`}
           >
             <p className="font-mono text-sm text-slate-500">
@@ -219,7 +219,7 @@ export default function Skills() {
           <AnimatedSection
             className={`max-w-6xl mx-auto p-6 sm:p-10 rounded-3xl border relative overflow-hidden ${
               isDark
-                ? 'bg-[#080a07]/90 border-white/[0.08] shadow-2xl'
+                ? 'bg-[#172B35]/90 border-white/[0.08] shadow-2xl'
                 : 'bg-white border-slate-200/90 shadow-sm'
             }`}
           >

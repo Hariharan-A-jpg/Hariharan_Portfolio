@@ -10,7 +10,7 @@ export default function Footer({ onOpenResume }) {
   return (
     <footer className={`border-t py-12 relative text-xs transition-colors ${
       isDark
-        ? 'border-white/[0.08] bg-[#040504] text-slate-400'
+        ? 'border-white/[0.08] bg-[#0D110F] text-slate-400'
         : 'border-slate-200 bg-slate-50 text-slate-600'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

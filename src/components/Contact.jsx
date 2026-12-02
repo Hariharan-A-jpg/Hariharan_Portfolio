@@ -217,7 +217,7 @@ export default function Contact() {
         <AnimatedSection delay={0.1} className="max-w-6xl mx-auto mb-8">
           <div className={`p-5 sm:p-6 rounded-2xl border transition-all ${
             isDark
-              ? 'bg-[#0d100a]/80 border-white/[0.08]'
+              ? 'bg-[#172B35]/80 border-white/[0.08]'
               : 'bg-white border-slate-200/90 shadow-sm'
           }`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
@@ -284,7 +284,7 @@ export default function Contact() {
               whileHover={{ y: -3, transition: { duration: 0.2 } }}
               className={`p-6 rounded-2xl border transition-all duration-300 shadow-sm group ${
                 isDark
-                  ? 'bg-[#0d100a]/90 border-white/[0.08] hover:border-indigo-500/40'
+                  ? 'bg-[#172B35]/90 border-white/[0.08] hover:border-indigo-500/40'
                   : 'bg-white border-slate-200/90 hover:border-indigo-300 hover:shadow-md'
               }`}
             >
@@ -339,7 +339,7 @@ export default function Contact() {
               whileHover={{ y: -3, transition: { duration: 0.2 } }}
               className={`p-6 rounded-2xl border transition-all duration-300 shadow-sm group ${
                 isDark
-                  ? 'bg-[#0d100a]/90 border-white/[0.08] hover:border-cyan-500/40'
+                  ? 'bg-[#172B35]/90 border-white/[0.08] hover:border-cyan-500/40'
                   : 'bg-white border-slate-200/90 hover:border-sky-300 hover:shadow-md'
               }`}
             >
@@ -400,7 +400,7 @@ export default function Contact() {
             {/* Professional Profiles */}
             <div className={`p-6 rounded-2xl border space-y-4 shadow-sm ${
               isDark
-                ? 'bg-[#0d100a]/90 border-white/[0.08]'
+                ? 'bg-[#172B35]/90 border-white/[0.08]'
                 : 'bg-white border-slate-200/90'
             }`}>
               <span className={`text-xs font-mono uppercase tracking-wider block font-semibold ${
@@ -508,7 +508,7 @@ export default function Contact() {
           <AnimatedSection delay={0.25} className="lg:col-span-7">
             <div className={`p-6 sm:p-8 rounded-2xl border shadow-sm h-full flex flex-col justify-between ${
               isDark
-                ? 'bg-[#0d100a]/90 border-white/[0.08]'
+                ? 'bg-[#172B35]/90 border-white/[0.08]'
                 : 'bg-white border-slate-200/90'
             }`}>
               <div>
@@ -607,7 +607,7 @@ export default function Contact() {
                         }`}
                       >
                         {PROJECT_TYPES.map((pt) => (
-                          <option key={pt} value={pt} className={isDark ? 'bg-[#0d100a] text-white' : 'bg-white text-slate-900'}>
+                          <option key={pt} value={pt} className={isDark ? 'bg-[#172B35] text-white' : 'bg-white text-slate-900'}>
                             {pt}
                           </option>
                         ))}

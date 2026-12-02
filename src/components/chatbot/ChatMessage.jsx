@@ -144,7 +144,7 @@ export default function ChatMessage({ message, onSpeak }) {
         className={`relative max-w-[92%] sm:max-w-[85%] rounded-2xl p-3 sm:p-4 text-left transition-all shadow-sm ${
           isAssistant
             ? isDark
-              ? 'bg-[#11150d] border border-white/[0.08] text-slate-200'
+              ? 'bg-[#1C3A51] border border-white/[0.08] text-slate-200'
               : 'bg-white border border-slate-200/90 text-slate-800 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.05)]'
             : 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-br-xs shadow-indigo-500/20 shadow-md'
         }`}

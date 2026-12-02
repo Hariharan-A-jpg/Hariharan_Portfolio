@@ -30,19 +30,19 @@ export default function TechMarquee() {
       aria-label="Core Technology Stack"
       className={`relative w-full overflow-hidden py-5 border-y transition-colors ${
         isDark
-          ? 'border-white/[0.06] bg-[#070806]/70'
+          ? 'border-white/[0.06] bg-[#0D110F]/70'
           : 'border-slate-200/80 bg-white/75'
       }`}
     >
       {/* Edge fade masks */}
       <div
         className={`pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10 bg-gradient-to-r ${
-          isDark ? 'from-[#050605] to-transparent' : 'from-[#f8fafc] to-transparent'
+          isDark ? 'from-[#0D110F] to-transparent' : 'from-[#f8fafc] to-transparent'
         }`}
       />
       <div
         className={`pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10 bg-gradient-to-l ${
-          isDark ? 'from-[#050605] to-transparent' : 'from-[#f8fafc] to-transparent'
+          isDark ? 'from-[#0D110F] to-transparent' : 'from-[#f8fafc] to-transparent'
         }`}
       />
 

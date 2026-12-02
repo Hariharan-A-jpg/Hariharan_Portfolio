@@ -69,7 +69,7 @@ export default function EducationCerts() {
                   whileHover={{ y: -3, transition: { duration: 0.2 } }}
                   className={`relative p-6 rounded-2xl border transition-all duration-300 ${
                     isDark
-                      ? 'bg-[#0d100a]/70 border-white/[0.08] hover:border-indigo-500/30 shadow-lg'
+                      ? 'bg-[#172B35]/70 border-white/[0.08] hover:border-indigo-500/30 shadow-lg'
                       : 'bg-white border-slate-200/90 hover:border-indigo-300 shadow-sm hover:shadow-md'
                   }`}
                 >
@@ -161,7 +161,7 @@ export default function EducationCerts() {
                   whileHover={{ y: -3, transition: { duration: 0.2 } }}
                   className={`p-5 rounded-2xl border transition-all duration-300 group ${
                     isDark
-                      ? 'bg-[#0d100a]/70 border-white/[0.08] hover:border-emerald-500/40 shadow-md'
+                      ? 'bg-[#172B35]/70 border-white/[0.08] hover:border-emerald-500/40 shadow-md'
                       : 'bg-white border-slate-200/90 hover:border-emerald-300 shadow-sm hover:shadow-md'
                   }`}
                 >

@@ -42,7 +42,7 @@ export default function ResumeModal({ isOpen, onClose }) {
 
       {/* Modal Container */}
       <div className={`relative w-full max-w-4xl max-h-[92vh] overflow-y-auto my-auto border rounded-2xl shadow-2xl z-10 p-6 sm:p-10 space-y-8 print:max-w-none print:max-h-none print:bg-white print:text-black print:border-none print:shadow-none print:p-8 ${isDark
-          ? 'bg-[#0a0d08] text-slate-200 border-white/[0.12]'
+          ? 'bg-[#172B35] text-slate-200 border-white/[0.12]'
           : 'bg-white text-slate-800 border-slate-200'
         }`}>
 

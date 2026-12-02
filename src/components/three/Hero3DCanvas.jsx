@@ -27,8 +27,8 @@ function TechGeometry({ isDark }) {
     }
   });
 
-  const primaryWire = isDark ? '#84a93c' : '#5540FF';
-  const secondaryWire = isDark ? '#a3c460' : '#22B8FF';
+  const primaryWire = isDark ? '#3569A3' : '#5540FF';
+  const secondaryWire = isDark ? '#5b94d1' : '#22B8FF';
 
   return (
     <group ref={groupRef}>
@@ -117,7 +117,7 @@ export default function Hero3DCanvas({ className = '' }) {
           >
             <ambientLight intensity={isDark ? 0.6 : 0.8} />
             <directionalLight position={[5, 5, 5]} intensity={isDark ? 0.8 : 1.2} />
-            <pointLight position={[-4, -3, -2]} color={isDark ? '#84a93c' : '#22B8FF'} intensity={0.5} />
+            <pointLight position={[-4, -3, -2]} color={isDark ? '#3569A3' : '#22B8FF'} intensity={0.5} />
             <TechGeometry isDark={isDark} />
           </Canvas>
         </Suspense>

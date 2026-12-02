@@ -12,7 +12,7 @@ export default function Experience() {
 
   return (
     <section id="experience" className={`py-20 lg:py-28 relative transition-colors ${
-      isDark ? 'bg-[#060705]/60' : 'bg-slate-100/40'
+      isDark ? 'bg-[#0D110F]/60' : 'bg-slate-100/40'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -49,10 +49,10 @@ export default function Experience() {
                   className={`relative rounded-2xl p-6 sm:p-8 transition-all duration-300 cursor-pointer border ${
                     isSelected
                       ? isDark
-                        ? 'bg-gradient-to-br from-[#11150d] to-[#0a0d08] border-indigo-500/40 shadow-[0_10px_35px_-10px_rgba(99,102,241,0.25)]'
+                        ? 'bg-gradient-to-br from-[#1C3A51] to-[#172B35] border-indigo-500/40 shadow-[0_10px_35px_-10px_rgba(99,102,241,0.25)]'
                         : 'bg-white border-indigo-200/90 shadow-[0_10px_30px_-5px_rgba(79,70,229,0.1)]'
                       : isDark
-                        ? 'bg-[#0a0c08]/70 border-white/[0.07] hover:border-white/[0.15] hover:bg-[#0d100a]'
+                        ? 'bg-[#172B35]/70 border-white/[0.07] hover:border-white/[0.15] hover:bg-[#172B35]'
                         : 'bg-white/80 border-slate-200 hover:border-slate-300 hover:bg-white shadow-sm'
                   }`}
                 >

@@ -43,7 +43,7 @@ function PortfolioContent() {
   return (
     <div className={`relative min-h-screen transition-colors duration-300 ${
       isDark
-        ? 'bg-[#050605] text-stone-300 selection:bg-[#6b8e23]/35 selection:text-[#d9ebaa]'
+        ? 'bg-[#0D110F] text-slate-300 selection:bg-[#204A7A]/40 selection:text-[#b7d6f5]'
         : 'bg-[#f8fafc] text-slate-700 selection:bg-indigo-500/20 selection:text-indigo-900'
     }`}>
       {/* Premium Full-Screen Opening Intro / Preloader Animation */}

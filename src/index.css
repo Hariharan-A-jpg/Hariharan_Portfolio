@@ -36,14 +36,14 @@ html.light body {
   color: #334155;
 }
 
-/* Dark Theme — Black & Olive Green */
+/* Dark Theme — Chaos Black & Oceanic Blue Palette */
 html.dark {
   color-scheme: dark;
 }
 
 html.dark body {
-  background-color: #050605;
-  color: #d4d9ce;
+  background-color: #0D110F;
+  color: #d8e4ef;
 }
 
 body {
@@ -66,10 +66,10 @@ html.light .glass-panel {
 }
 
 html.dark .glass-panel {
-  background: rgba(10, 13, 8, 0.82);
+  background: rgba(23, 43, 53, 0.84);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(132, 169, 60, 0.16);
+  border: 1px solid rgba(53, 105, 163, 0.25);
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.85);
 }
 
@@ -85,13 +85,13 @@ html.light .glass-card:hover {
 }
 
 html.dark .glass-card {
-  background: linear-gradient(135deg, rgba(16, 20, 13, 0.85) 0%, rgba(8, 10, 7, 0.92) 100%);
-  border: 1px solid rgba(132, 169, 60, 0.15);
+  background: linear-gradient(135deg, rgba(23, 43, 53, 0.88) 0%, rgba(13, 17, 15, 0.94) 100%);
+  border: 1px solid rgba(28, 58, 81, 0.85);
 }
 
 html.dark .glass-card:hover {
-  border-color: rgba(132, 169, 60, 0.45);
-  box-shadow: 0 10px 30px -10px rgba(132, 169, 60, 0.18);
+  border-color: rgba(53, 105, 163, 0.75);
+  box-shadow: 0 10px 30px -10px rgba(53, 105, 163, 0.28);
 }
 
 /* Scrollbar */
@@ -113,14 +113,14 @@ html.dark ::-webkit-scrollbar {
   width: 8px;
 }
 html.dark ::-webkit-scrollbar-track {
-  background: #050605;
+  background: #0D110F;
 }
 html.dark ::-webkit-scrollbar-thumb {
-  background: #2b341c;
+  background: #1C3A51;
   border-radius: 4px;
 }
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #556b2f;
+  background: #3569A3;
 }
 
 /* Background grid patterns */
@@ -133,39 +133,39 @@ html.light .bg-grid-pattern {
 
 html.dark .bg-grid-pattern {
   background-image: 
-    linear-gradient(to right, rgba(132, 169, 60, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(132, 169, 60, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(53, 105, 163, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(53, 105, 163, 0.065) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
-/* Dark Mode: Black & Olive Green Accent Mapping */
+/* Dark Mode: Chaos Black / Oceanic Noir / Theatre Blue / Mega Blue Accent Mapping */
 html.dark .bg-indigo-600 {
-  background-color: #556b2f;
+  background-color: #204A7A;
 }
 html.dark .bg-indigo-600:hover,
 html.dark .hover\:bg-indigo-700:hover {
-  background-color: #6b8e23;
+  background-color: #3569A3;
 }
 html.dark .bg-indigo-500\/10 {
-  background-color: rgba(132, 169, 60, 0.12);
+  background-color: rgba(32, 74, 122, 0.22);
 }
 html.dark .bg-indigo-500\/15 {
-  background-color: rgba(132, 169, 60, 0.16);
+  background-color: rgba(32, 74, 122, 0.28);
 }
 html.dark .bg-indigo-500\/20,
 html.dark .bg-indigo-500\/25 {
-  background-color: rgba(132, 169, 60, 0.22);
+  background-color: rgba(53, 105, 163, 0.28);
 }
 html.dark .text-indigo-500,
 html.dark .text-indigo-400,
 html.dark .text-cyan-400,
 html.dark .text-purple-400 {
-  color: #a3c460;
+  color: #5b94d1;
 }
 html.dark .text-indigo-300,
 html.dark .text-cyan-300,
 html.dark .text-purple-300 {
-  color: #c2db8a;
+  color: #8abae8;
 }
 html.dark .border-indigo-500,
 html.dark .border-indigo-400,
@@ -173,16 +173,16 @@ html.dark .border-indigo-500\/40,
 html.dark .border-indigo-500\/30,
 html.dark .border-indigo-500\/25,
 html.dark .border-indigo-500\/20 {
-  border-color: rgba(132, 169, 60, 0.38);
+  border-color: rgba(53, 105, 163, 0.5);
 }
 html.dark .from-indigo-500,
 html.dark .from-indigo-600\/20,
 html.dark .from-indigo-600\/15 {
-  --tw-gradient-from: rgba(107, 142, 35, 0.22);
+  --tw-gradient-from: rgba(32, 74, 122, 0.35);
 }
 html.dark .to-cyan-400,
 html.dark .to-indigo-500 {
-  --tw-gradient-to: #84a93c;
+  --tw-gradient-to: #3569A3;
 }
 
 @keyframes pulseSlow {

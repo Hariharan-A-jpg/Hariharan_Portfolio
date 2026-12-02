@@ -44,7 +44,7 @@ export default function SpiderAssistant() {
                 exit={{ opacity: 0, scale: 0.85, x: 10 }}
                 className={`hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl border shadow-xl backdrop-blur-md max-w-xs text-xs font-sans ${
                   isDark
-                    ? 'bg-[#11150d]/95 border-rose-500/30 text-slate-200'
+                    ? 'bg-[#1C3A51]/95 border-rose-500/30 text-slate-200'
                     : 'bg-white/95 border-rose-200 text-slate-800 shadow-[0_10px_25px_-5px_rgba(225,29,72,0.18)]'
                 }`}
               >
@@ -95,7 +95,7 @@ export default function SpiderAssistant() {
               {/* Main Circular Character Stage */}
               <div className={`relative w-16 h-16 sm:w-18 sm:h-18 rounded-full p-1 border-2 shadow-2xl flex items-center justify-center overflow-hidden transition-all ${
                 isDark
-                  ? 'bg-gradient-to-b from-[#141a0e] to-[#070906] border-rose-500/50'
+                  ? 'bg-gradient-to-b from-[#172B35] to-[#0D110F] border-rose-500/50'
                   : 'bg-gradient-to-b from-white to-rose-50 border-rose-400'
               }`}>
                 {/* 3D Superhero Character */}
@@ -104,7 +104,7 @@ export default function SpiderAssistant() {
                 </div>
 
                 {/* Status Indicator Pip */}
-                <div className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white dark:border-[#070906] flex items-center justify-center shadow-xs">
+                <div className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0D110F] flex items-center justify-center shadow-xs">
                   <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
                 </div>
               </div>

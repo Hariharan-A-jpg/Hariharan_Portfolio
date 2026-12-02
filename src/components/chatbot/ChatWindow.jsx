@@ -116,7 +116,7 @@ export default function ChatWindow({ onClose }) {
       transition={{ type: 'spring', damping: 25, stiffness: 280 }}
       className={`fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 w-[94vw] sm:w-[420px] h-[580px] sm:h-[620px] max-h-[88vh] rounded-3xl border shadow-2xl flex flex-col overflow-hidden backdrop-blur-xl ${
         isDark
-          ? 'bg-[#080a07]/95 border-rose-500/30 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.85)]'
+          ? 'bg-[#172B35]/95 border-rose-500/30 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.85)]'
           : 'bg-white/95 border-rose-200 shadow-[0_20px_50px_-10px_rgba(225,29,72,0.18)]'
       }`}
     >
@@ -206,7 +206,7 @@ export default function ChatWindow({ onClose }) {
 
         {/* Loading Indicator */}
         {isLoading && (
-          <div className="flex items-center gap-2 px-3 py-2 rounded-2xl max-w-[140px] bg-slate-100 dark:bg-[#11150d] text-slate-500 dark:text-slate-400 text-xs font-mono">
+          <div className="flex items-center gap-2 px-3 py-2 rounded-2xl max-w-[140px] bg-slate-100 dark:bg-[#1C3A51] text-slate-500 dark:text-slate-400 text-xs font-mono">
             <span>Thinking</span>
             <span className="flex gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-bounce" style={{ animationDelay: '0ms' }} />
@@ -229,7 +229,7 @@ export default function ChatWindow({ onClose }) {
 
       {/* ================= FOOTER / INPUT ================= */}
       <div className={`p-3 border-t ${
-        isDark ? 'bg-[#070806] border-white/[0.06]' : 'bg-slate-50/80 border-slate-200'
+        isDark ? 'bg-[#0D110F] border-white/[0.06]' : 'bg-slate-50/80 border-slate-200'
       }`}>
         <ChatInput
           onSendMessage={handleSendMessage}
