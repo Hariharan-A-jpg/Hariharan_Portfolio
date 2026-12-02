@@ -1,6 +1,20 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Mail, Phone, Copy, Check, Send, MessageSquare, Sparkles, ArrowRight, Briefcase } from 'lucide-react';
+import {
+  Mail,
+  Phone,
+  Copy,
+  Check,
+  Send,
+  MessageSquare,
+  Sparkles,
+  ArrowRight,
+  Briefcase,
+  Loader2,
+  AlertCircle,
+  CheckCircle2,
+  ShieldCheck,
+} from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon, LeetCodeIcon } from './BrandIcons';
 import { useTheme } from '../context/themeContext';
@@ -15,6 +29,20 @@ const FREELANCE_SERVICES = [
   'Custom Web Applications',
 ];
 
+const PROJECT_TYPES = [
+  ...FREELANCE_SERVICES,
+  'Internship / Full-Time Role',
+  'Collaboration / Other',
+];
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function generateChallenge() {
+  const a = Math.floor(Math.random() * 7) + 2; // 2..8
+  const b = Math.floor(Math.random() * 7) + 1; // 1..7
+  return { a, b };
+}
+
 export default function Contact() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
@@ -26,9 +54,14 @@ export default function Contact() {
     name: '',
     email: '',
     subject: '',
+    projectType: 'Full-Stack Web Development',
     message: '',
+    website: '', // Honeypot field
   });
-  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [challenge, setChallenge] = useState(() => generateChallenge());
+  const [challengeAnswer, setChallengeAnswer] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState({ type: null, message: '' });
 
   const handleCopyEmail = async () => {
     try {
@@ -50,23 +83,97 @@ export default function Contact() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
+    if (isSubmitting) return; // Prevent duplicate submissions
 
-    // Generate prefilled mailto
-    const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(
-      formData.subject || `Inquiry from ${formData.name}`
-    )}&body=${encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    )}`;
+    const cleanName = formData.name.trim();
+    const cleanEmail = formData.email.trim();
+    const cleanSubject = formData.subject.trim();
+    const cleanMessage = formData.message.trim();
 
-    window.location.href = mailtoUrl;
-    setFormSubmitted(true);
-    setTimeout(() => {
-      setFormSubmitted(false);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    }, 4000);
+    if (cleanName.length < 2) {
+      setSubmitStatus({ type: 'error', message: 'Please enter your full name (at least 2 characters).' });
+      return;
+    }
+    if (!EMAIL_REGEX.test(cleanEmail)) {
+      setSubmitStatus({ type: 'error', message: 'Please enter a valid email address.' });
+      return;
+    }
+    if (cleanSubject.length < 2) {
+      setSubmitStatus({ type: 'error', message: 'Please enter a subject for your inquiry.' });
+      return;
+    }
+    if (cleanMessage.length < 10) {
+      setSubmitStatus({ type: 'error', message: 'Please share at least 10 characters in your message.' });
+      return;
+    }
+    if (Number(challengeAnswer) !== challenge.a + challenge.b) {
+      setSubmitStatus({ type: 'error', message: 'Human verification answer is incorrect. Please try again.' });
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitStatus({ type: null, message: '' });
+
+    const apiBase =
+      typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL
+        ? import.meta.env.VITE_API_URL.replace(/\/$/, '')
+        : '';
+
+    try {
+      const response = await fetch(`${apiBase}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: cleanName,
+          email: cleanEmail,
+          subject: cleanSubject,
+          projectType: formData.projectType,
+          message: cleanMessage,
+          website: formData.website,
+          humanCheck: {
+            a: challenge.a,
+            b: challenge.b,
+            answer: Number(challengeAnswer),
+          },
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        setSubmitStatus({
+          type: 'error',
+          message: data.error || 'Could not send your message. Please try again or email directly.',
+        });
+        return;
+      }
+
+      setSubmitStatus({
+        type: 'success',
+        message: data.message || 'Message sent! Hariharan will get back to you within 24 hours.',
+      });
+
+      // Clear form after successful submission
+      setFormData({
+        name: '',
+        email: '',
+        subject: '',
+        projectType: 'Full-Stack Web Development',
+        message: '',
+        website: '',
+      });
+      setChallengeAnswer('');
+      setChallenge(generateChallenge());
+    } catch {
+      setSubmitStatus({
+        type: 'error',
+        message: `Unable to reach the email server right now. You can email directly at ${personalInfo.email}.`,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -145,6 +252,7 @@ export default function Contact() {
                     onClick={() => {
                       setFormData((prev) => ({
                         ...prev,
+                        projectType: service,
                         subject: `Freelance Inquiry: ${service}`,
                       }));
                       document.getElementById('contact-message')?.focus();
@@ -460,23 +568,63 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  <div>
-                    <label className={`block text-xs font-mono mb-1.5 ${
-                      isDark ? 'text-slate-400' : 'text-slate-600 font-medium'
-                    }`} htmlFor="contact-subject">
-                      Subject / Topic
-                    </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className={`block text-xs font-mono mb-1.5 ${
+                        isDark ? 'text-slate-400' : 'text-slate-600 font-medium'
+                      }`} htmlFor="contact-subject">
+                        Subject *
+                      </label>
+                      <input
+                        id="contact-subject"
+                        type="text"
+                        required
+                        value={formData.subject}
+                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                        placeholder="e.g. Full-Stack Web App / Freelance"
+                        className={`w-full px-4 py-3 rounded-xl border text-sm font-sans transition-colors ${
+                          isDark
+                            ? 'bg-black/40 border-white/[0.08] focus:border-indigo-500 text-white placeholder-slate-600'
+                            : 'bg-slate-50 border-slate-200 focus:bg-white focus:border-indigo-500 text-slate-900 placeholder-slate-400'
+                        }`}
+                      />
+                    </div>
+
+                    <div>
+                      <label className={`block text-xs font-mono mb-1.5 ${
+                        isDark ? 'text-slate-400' : 'text-slate-600 font-medium'
+                      }`} htmlFor="contact-project-type">
+                        Project Type *
+                      </label>
+                      <select
+                        id="contact-project-type"
+                        value={formData.projectType}
+                        onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
+                        className={`w-full px-4 py-3 rounded-xl border text-sm font-sans transition-colors cursor-pointer ${
+                          isDark
+                            ? 'bg-black/40 border-white/[0.08] focus:border-indigo-500 text-white'
+                            : 'bg-slate-50 border-slate-200 focus:bg-white focus:border-indigo-500 text-slate-900'
+                        }`}
+                      >
+                        {PROJECT_TYPES.map((pt) => (
+                          <option key={pt} value={pt} className={isDark ? 'bg-[#0c1020] text-white' : 'bg-white text-slate-900'}>
+                            {pt}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Honeypot anti-spam field (hidden from users) */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="contact-website">Website</label>
                     <input
-                      id="contact-subject"
+                      id="contact-website"
                       type="text"
-                      value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      placeholder="e.g. Full-Stack / AI Developer Role"
-                      className={`w-full px-4 py-3 rounded-xl border text-sm font-sans transition-colors ${
-                        isDark
-                          ? 'bg-black/40 border-white/[0.08] focus:border-indigo-500 text-white placeholder-slate-600'
-                          : 'bg-slate-50 border-slate-200 focus:bg-white focus:border-indigo-500 text-slate-900 placeholder-slate-400'
-                      }`}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={(e) => setFormData({ ...formData, website: e.target.value })}
                     />
                   </div>
 
@@ -501,20 +649,75 @@ export default function Contact() {
                     />
                   </div>
 
-                  <MagneticButton strength={0.2}>
-                    <button
-                      type="submit"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
-                    >
-                      <Send className="w-4 h-4" />
-                      <span>Send Inquiry</span>
-                    </button>
-                  </MagneticButton>
+                  {/* Human Verification & Submit Row */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                    <div className={`inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border text-xs font-mono ${
+                      isDark ? 'bg-white/[0.03] border-white/[0.08] text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-700'
+                    }`}>
+                      <ShieldCheck className="w-4 h-4 text-indigo-500 shrink-0" />
+                      <label htmlFor="contact-human-check" className="whitespace-nowrap">
+                        Verify: {challenge.a} + {challenge.b} =
+                      </label>
+                      <input
+                        id="contact-human-check"
+                        type="number"
+                        required
+                        value={challengeAnswer}
+                        onChange={(e) => setChallengeAnswer(e.target.value)}
+                        placeholder="?"
+                        className={`w-14 px-2 py-1 rounded-lg border text-center font-mono text-xs outline-none ${
+                          isDark
+                            ? 'bg-black/40 border-white/[0.1] focus:border-indigo-500 text-white'
+                            : 'bg-white border-slate-300 focus:border-indigo-500 text-slate-900'
+                        }`}
+                      />
+                    </div>
 
-                  {formSubmitted && (
-                    <p className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-medium pt-2 animate-fade-in">
-                      ✓ Opening your email client to dispatch the message directly!
-                    </p>
+                    <MagneticButton strength={0.2}>
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl text-sm font-semibold text-white shadow-md transition-all duration-200 ${
+                          isSubmitting
+                            ? 'bg-indigo-400 cursor-not-allowed'
+                            : 'bg-indigo-600 hover:bg-indigo-700 hover:shadow-lg cursor-pointer'
+                        }`}
+                      >
+                        {isSubmitting ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                            <span>Sending...</span>
+                          </>
+                        ) : (
+                          <>
+                            <Send className="w-4 h-4" />
+                            <span>Send Inquiry</span>
+                          </>
+                        )}
+                      </button>
+                    </MagneticButton>
+                  </div>
+
+                  {submitStatus.type === 'success' && (
+                    <div className={`flex items-center gap-2 p-3.5 rounded-xl border text-xs font-mono ${
+                      isDark
+                        ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                        : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                    }`}>
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                      <span>{submitStatus.message}</span>
+                    </div>
+                  )}
+
+                  {submitStatus.type === 'error' && (
+                    <div className={`flex items-center gap-2 p-3.5 rounded-xl border text-xs font-mono ${
+                      isDark
+                        ? 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                        : 'bg-rose-50 border-rose-200 text-rose-800'
+                    }`}>
+                      <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
+                      <span>{submitStatus.message}</span>
+                    </div>
                   )}
                 </form>
               </div>
