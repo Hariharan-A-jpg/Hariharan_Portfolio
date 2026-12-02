@@ -1,72 +1,67 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { useTheme } from '../context/themeContext';
 import { Sparkles } from 'lucide-react';
 
 export default function InteractiveName() {
   const { isDark } = useTheme();
-  const [activeLetter, setActiveLetter] = useState(null);
-
-  const letters = 'HARIHARAN'.split('');
+  const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <div className="relative inline-block select-none py-1">
+    <div className="relative inline-block select-none py-2">
       {/* Background ambient text glow */}
-      <div className={`absolute -inset-2 rounded-2xl blur-2xl opacity-40 pointer-events-none transition-all duration-500 ${activeLetter !== null
-          ? isDark
-            ? 'bg-gradient-to-r from-indigo-500 via-cyan-400 to-purple-600 opacity-60 scale-105'
-            : 'bg-gradient-to-r from-indigo-300 via-sky-300 to-purple-300 opacity-50 scale-105'
-          : isDark
-            ? 'bg-indigo-600/20'
-            : 'bg-indigo-400/10'
-        }`} />
+      <div
+        className={`absolute -inset-2 rounded-2xl blur-2xl pointer-events-none transition-all duration-500 ${
+          isHovered
+            ? isDark
+              ? 'bg-gradient-to-r from-[#204A7A] via-[#3569A3] to-[#5b94d1] opacity-55 scale-105'
+              : 'bg-gradient-to-r from-indigo-300 via-sky-300 to-purple-300 opacity-50 scale-105'
+            : isDark
+              ? 'bg-[#204A7A]/25 opacity-40'
+              : 'bg-indigo-400/10 opacity-40'
+        }`}
+      />
 
-      {/* Interactive Letters Container */}
-      <div className="relative flex flex-wrap items-baseline gap-x-1 sm:gap-x-2 font-display font-black tracking-tight text-5xl sm:text-7xl lg:text-8xl">
-        {letters.map((char, index) => {
-          const isHovered = activeLetter === index;
-          const isAdjacent = activeLetter !== null && Math.abs(activeLetter - index) === 1;
-
-          return (
-            <span
-              key={index}
-              onMouseEnter={() => setActiveLetter(index)}
-              onMouseLeave={() => setActiveLetter(null)}
-              className={`inline-block transition-all duration-200 cursor-pointer ${isHovered
-                  ? '-translate-y-3 scale-115 text-indigo-500 drop-shadow-[0_10px_20px_rgba(99,102,241,0.5)]'
-                  : isAdjacent
-                    ? '-translate-y-1 scale-105 opacity-95'
-                    : 'translate-y-0 scale-100 opacity-100'
-                } ${isDark
-                  ? isHovered
-                    ? 'text-transparent bg-clip-text bg-gradient-to-t from-cyan-400 via-indigo-300 to-white'
-                    : 'text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-100 to-indigo-200'
-                  : isHovered
-                    ? 'text-transparent bg-clip-text bg-gradient-to-t from-indigo-600 via-indigo-500 to-cyan-600'
-                    : 'text-transparent bg-clip-text bg-gradient-to-b from-slate-950 via-slate-900 to-indigo-900'
-                }`}
-            >
-              {char}
-            </span>
-          );
-        })}
-
-        {/* Surname "A" with accent ring */}
+      {/* Calligraphic Script Name */}
+      <motion.h1
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        whileHover={{ y: -3, scale: 1.02 }}
+        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        className="relative flex flex-wrap items-baseline gap-x-3 sm:gap-x-4 font-script font-normal tracking-normal leading-[1.15] text-6xl sm:text-8xl lg:text-[6.25rem] pr-4 cursor-pointer"
+      >
         <span
-          onMouseEnter={() => setActiveLetter(99)}
-          onMouseLeave={() => setActiveLetter(null)}
-          className={`inline-flex items-center justify-center ml-2 sm:ml-3 text-3xl sm:text-5xl lg:text-6xl font-extrabold transition-all duration-300 cursor-pointer ${activeLetter === 99
-              ? '-translate-y-2 scale-110 text-cyan-400 rotate-6'
-              : 'text-indigo-500'
-            }`}
+          className={`inline-block px-1 py-1 transition-all duration-300 ${
+            isDark
+              ? isHovered
+                ? 'text-transparent bg-clip-text bg-gradient-to-r from-[#b7d6f5] via-white to-[#8abae8] drop-shadow-[0_6px_22px_rgba(53,105,163,0.45)]'
+                : 'text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-100 to-[#b7d6f5]'
+              : isHovered
+                ? 'text-transparent bg-clip-text bg-gradient-to-r from-indigo-700 via-indigo-500 to-sky-600 drop-shadow-[0_6px_18px_rgba(79,70,229,0.25)]'
+                : 'text-transparent bg-clip-text bg-gradient-to-b from-slate-950 via-slate-900 to-indigo-900'
+          }`}
+        >
+          Hariharan
+        </span>
+
+        <span
+          className={`inline-block px-1 py-1 transition-all duration-300 ${
+            isDark
+              ? isHovered
+                ? 'text-[#8abae8] rotate-3'
+                : 'text-[#5b94d1]'
+              : isHovered
+                ? 'text-sky-600 rotate-3'
+                : 'text-indigo-600'
+          }`}
         >
           A.
         </span>
-      </div>
+      </motion.h1>
 
       {/* Interactive Micro-hint */}
       <div className="flex items-center gap-1.5 mt-1 text-[11px] font-mono text-slate-400 dark:text-slate-500">
         <Sparkles className="w-3 h-3 text-indigo-500 animate-pulse" />
-
       </div>
     </div>
   );
