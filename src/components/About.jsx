@@ -4,7 +4,7 @@ import { personalInfo } from '../data/portfolioData';
 import { Code2, Cloud, Sparkles, GraduationCap, CheckCircle2 } from 'lucide-react';
 import { useTheme } from '../context/themeContext';
 import AnimatedSection from './animations/AnimatedSection';
-import { SectionDoodle } from './animations/TechDoodles';
+import { SectionDoodle, DoodleUnderline } from './animations/TechDoodles';
 
 export default function About() {
   const { isDark } = useTheme();
@@ -34,7 +34,7 @@ export default function About() {
             }`}>
             About Hariharan
           </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-indigo-500 to-cyan-400 mx-auto mt-4 rounded-full" />
+          <DoodleUnderline />
         </AnimatedSection>
 
         {/* Primary Resume Quote Box with Integrated Portrait Avatar */}

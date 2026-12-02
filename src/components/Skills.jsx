@@ -12,6 +12,7 @@ import { skillCategories } from '../data/portfolioData';
 import { useTheme } from '../context/themeContext';
 import AnimatedSection from './animations/AnimatedSection';
 import TechIcon from './TechIcon';
+import { SectionDoodle, DoodleUnderline } from './animations/TechDoodles';
 
 export default function Skills() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -59,10 +60,11 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className={`py-20 lg:py-28 relative transition-colors ${
+      className={`py-20 lg:py-28 relative overflow-hidden transition-colors ${
         isDark ? 'bg-[#0D110F]/60' : 'bg-slate-100/40'
       }`}
     >
+      <SectionDoodle variant="code-window" className="hidden lg:block absolute top-14 left-12" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <AnimatedSection className="text-center max-w-3xl mx-auto mb-10">
@@ -75,7 +77,7 @@ export default function Skills() {
             Skills &amp; Technologies
           </h2>
           
-          <div className="w-16 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 mx-auto mt-4 rounded-full" />
+          <DoodleUnderline />
         </AnimatedSection>
 
         {/* Controls Bar: Search + Category Pills */}
